@@ -14,9 +14,9 @@ npm run dev        # http://localhost:3000
 
 ## Deploy
 
-**Cloudflare Pages** (primary): Workers & Pages → Create → Pages → Connect to Git → `Selephius/corner`
-- Framework preset: *None* · Build command: `npm run build` · Output directory: `out`
-- Node version comes from `.nvmrc` (22). No base path needed.
+**Cloudflare Workers** (primary): Workers & Pages → Create application → Import a repository → `Selephius/corner`
+- Build command: `npm run build` · Deploy command: `npx wrangler deploy`
+- `wrangler.jsonc` serves the static export in `out/` as Worker static assets. Node version from `.nvmrc` (22).
 
 **GitHub Pages** (mirror): `.github/workflows/pages.yml` builds with `PAGES_BASE_PATH=/corner` on every push to `main`.
 

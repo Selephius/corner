@@ -1,0 +1,11 @@
+// Cloudflare Workers — serves the static export in ./out (no server code).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "corner",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
