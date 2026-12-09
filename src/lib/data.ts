@@ -360,16 +360,25 @@ export function getChampions() {
     .sort((a, b) => (a.sex === b.sex ? divIndex(b.division) - divIndex(a.division) : a.sex === "M" ? -1 : 1));
 }
 
-/** Hypothetical #1 vs #2 matchups per division, by rating. */
+const haveMet = (a: Fighter, b: Fighter) => a.bouts.some((x) => x.opponent.slug === b.slug);
+
+/**
+ * Hypothetical matchups: in every division, the highest-rated pair among the top 5
+ * that has never fought each other (rematches are not dream fights).
+ */
 export function getDreamFights() {
   return WEIGHT_CLASSES.flatMap((w) => {
-    const top = getRankings(w.slug, 2).map((r) => r.fighter);
-    if (top.length < 2) return [];
-    const [a, b] = top;
-    const pA = winProbability(a, b);
-    const stars = Math.max(1, Math.min(5, Math.round(((a.rating + b.rating) / 2 - 1550) / 60)));
-    return [{ id: `${w.slug}-${a.slug}-${b.slug}`, division: w.name, a, b, pA, stars }];
-  }).sort((x, y) => y.stars - x.stars || (y.a.rating + y.b.rating) - (x.a.rating + x.b.rating));
+    const top = getRankings(w.slug, 5).map((r) => r.fighter);
+    for (let i = 0; i < top.length; i++)
+      for (let j = i + 1; j < top.length; j++) {
+        const [a, b] = [top[i], top[j]];
+        if (haveMet(a, b)) continue;
+        const pA = winProbability(a, b);
+        const stars = Math.max(1, Math.min(5, Math.round(((a.rating + b.rating) / 2 - 1550) / 60)));
+        return [{ id: `${w.slug}-${a.slug}-${b.slug}`, division: w.name, a, b, pA, stars }];
+      }
+    return [];
+  }).sort((x, y) => y.stars - x.stars || y.a.rating + y.b.rating - (x.a.rating + x.b.rating));
 }
 
 export { compareFighters };

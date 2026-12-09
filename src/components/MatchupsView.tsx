@@ -21,8 +21,8 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
         <div>
           <h1 className="font-display text-5xl uppercase">Dream Fights</h1>
           <p className="mt-1 max-w-2xl text-sm text-mute">
-            The two highest-rated active fighters in every division, head to head. Hypothetical matchups with model win probabilities — not
-            announced fights.
+            The best fights that have never happened: the highest-rated pair in every division who have not met yet. Hypothetical matchups with
+            model win probabilities — not announced fights.
           </p>
         </div>
         <div className="flex gap-1 text-sm">
