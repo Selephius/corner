@@ -12,6 +12,14 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
+## Deploy
+
+**Cloudflare Pages** (primary): Workers & Pages → Create → Pages → Connect to Git → `Selephius/corner`
+- Framework preset: *None* · Build command: `npm run build` · Output directory: `out`
+- Node version comes from `.nvmrc` (22). No base path needed.
+
+**GitHub Pages** (mirror): `.github/workflows/pages.yml` builds with `PAGES_BASE_PATH=/corner` on every push to `main`.
+
 ## Structure
 
 | Path | What |
