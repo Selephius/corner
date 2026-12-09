@@ -135,6 +135,8 @@ export function stubRating(priorBouts: number, notes: string | null, rounds: num
   return r;
 }
 const STUB_RD = 120;
+// reserved / historic ISO codes that have no flag
+const LEGACY_CODES: Record<string, string> = { UK: "GB", FX: "FR", YU: "RS", SU: "RU", CS: "RS", DD: "DE" };
 
 // Major titles: the four bodies plus the historic ones legends won before / alongside them.
 const MAJOR_TITLE = /\b(WBA|WBC|IBF|WBO|NBA|NYSAC|The Ring|world|undisputed|lineal)\b/i;
@@ -305,7 +307,7 @@ function build() {
     const st = state.get(s) ?? { rating: sf?.seed ?? 1500, rd: 200, vol: 0.06 };
     const hist = history.get(s)!;
     if (hist.length === 0) hist.push({ date: monthsAgo(AS_OF, 12), rating: st.rating, rd: st.rd, change: 0 });
-    hist.push({ date: AS_OF, rating: st.rating, rd: st.rd, change: 0 });
+    if (!w?.legend) hist.push({ date: AS_OF, rating: st.rating, rd: st.rd, change: 0 }); // legends' charts end with their career
 
     const wins = fb.filter((b) => b.result === "W");
     const record: Fighter["record"] = fb.length
@@ -328,7 +330,7 @@ function build() {
       name: w?.name ?? `${sf!.first} ${sf!.last}`,
       nick: sf?.nick ?? w?.nickname,
       aliases: sf?.aliases ?? [],
-      country: sf?.country ?? w?.country ?? "",
+      country: LEGACY_CODES[sf?.country ?? w?.country ?? ""] ?? sf?.country ?? w?.country ?? "",
       sex: w?.sex ?? sf?.sex ?? "M",
       dob: w?.dob ?? sf?.dob ?? null,
       age: ageOn(w?.dob ?? sf?.dob, AS_OF),

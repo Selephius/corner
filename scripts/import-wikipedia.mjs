@@ -76,7 +76,7 @@ const COUNTRY = (() => {
       const code = String.fromCharCode(a, b);
       try {
         const n = dn.of(code);
-        if (n && n !== code) m.set(fold(n), code);
+        if (n && n !== code && !m.has(fold(n))) m.set(fold(n), code); // first code wins: GB before UK, FR before FX
       } catch {}
     }
   const extra = {
@@ -84,7 +84,7 @@ const COUNTRY = (() => {
     "northern ireland": "GB", uk: "GB", "great britain": "GB", russia: "RU", "south korea": "KR", "north korea": "KP",
     "czech republic": "CZ", czechia: "CZ", "the netherlands": "NL", "ivory coast": "CI", "democratic republic of the congo": "CD",
     "dr congo": "CD", "republic of the congo": "CG", turkey: "TR", "türkiye": "TR", "puerto rico": "PR", "hong kong": "HK",
-    macau: "MO", "soviet union": "RU", ussr: "RU", "kingdom of saudi arabia": "SA", uae: "AE", "bosnia and herzegovina": "BA",
+    macau: "MO", "soviet union": "RU", ussr: "RU", yugoslavia: "RS", "kingdom of saudi arabia": "SA", uae: "AE", "bosnia and herzegovina": "BA",
   };
   for (const [k, v] of Object.entries(extra)) m.set(fold(k), v);
   return m;
