@@ -55,7 +55,7 @@ export function CompareView({ options }: { options: { slug: string; name: string
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-5xl uppercase">Tale of the Tape</h1>
+        <h1 className="font-display text-4xl uppercase sm:text-5xl">Tale of the Tape</h1>
         <p className="mt-1 text-sm text-mute">Pick two fighters to compare physicals, form, common opponents and model win probability.</p>
       </div>
       <FighterPicker options={options} a={sp.a} b={sp.b} />
@@ -74,10 +74,10 @@ export function CompareView({ options }: { options: { slug: string; name: string
       {data && data.a.slug !== data.b.slug && (
         <>
           <Card>
-            <div className="p-6">
-              <div className="mb-3 flex items-center justify-between text-sm font-semibold">
-                <span className="flex items-center gap-2"><Avatar name={data.a.name} image={data.a.image?.src} size={44} /> {flag(data.a.country)} {data.a.name} <span className="text-blood">{Math.round(data.pA * 100)}%</span></span>
-                <span className="flex items-center gap-2"><span className="text-sky-400">{Math.round((1 - data.pA) * 100)}%</span> {data.b.name} {flag(data.b.country)} <Avatar name={data.b.name} image={data.b.image?.src} size={44} /></span>
+            <div className="p-4 sm:p-6">
+              <div className="mb-3 flex items-start justify-between gap-3 text-sm font-semibold">
+                <span className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2"><Avatar name={data.a.name} image={data.a.image?.src} size={44} /> {flag(data.a.country)} {data.a.name} <span className="text-blood">{Math.round(data.pA * 100)}%</span></span>
+                <span className="flex min-w-0 flex-col-reverse items-end gap-1 text-right sm:flex-row sm:items-center sm:gap-2"><span className="text-sky-400">{Math.round((1 - data.pA) * 100)}%</span> {data.b.name} {flag(data.b.country)} <Avatar name={data.b.name} image={data.b.image?.src} size={44} /></span>
               </div>
               <div className="flex h-3 overflow-hidden rounded-full bg-panel-2">
                 <div className="bg-blood" style={{ width: `${data.pA * 100}%` }} />
@@ -85,13 +85,13 @@ export function CompareView({ options }: { options: { slug: string; name: string
               </div>
               <p className="mt-2 text-center text-xs text-mute">Model win probability from Glicko-2 ratings and rating deviations. Not betting advice.</p>
             </div>
-            <table className="w-full text-center">
+            <table className="w-full table-fixed text-center text-sm sm:text-base">
               <tbody>
                 {tape(data.a, data.b).map((r) => (
                   <tr key={r.label} className="border-t border-line">
-                    <td className={`w-2/5 px-4 py-3 tabular ${r.better === "a" ? "font-bold text-white" : "text-mute"}`}>{r.a}</td>
-                    <td className="w-1/5 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-mute">{r.label}</td>
-                    <td className={`w-2/5 px-4 py-3 tabular ${r.better === "b" ? "font-bold text-white" : "text-mute"}`}>{r.b}</td>
+                    <td className={`w-2/5 px-2 py-3 tabular break-words sm:px-4 ${r.better === "a" ? "font-bold text-white" : "text-mute"}`}>{r.a}</td>
+                    <td className="w-1/5 px-1 py-3 text-[10px] font-semibold uppercase tracking-wider text-mute sm:px-4 sm:text-xs">{r.label}</td>
+                    <td className={`w-2/5 px-2 py-3 tabular break-words sm:px-4 ${r.better === "b" ? "font-bold text-white" : "text-mute"}`}>{r.b}</td>
                   </tr>
                 ))}
               </tbody>

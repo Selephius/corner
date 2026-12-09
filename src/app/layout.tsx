@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Inter } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
@@ -10,6 +10,14 @@ import { SITE_URL } from "@/lib/site";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover", // use the full screen on phones with a notch; content is padded with safe-area insets
+  themeColor: "#0b0b0d",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,12 +40,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${anton.variable} ${inter.variable}`}>
       <body className="min-h-screen">
-        <header className="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <header className="safe-x sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
+          <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:h-16 lg:gap-8">
             <Logo />
-            <nav className="hidden gap-6 text-sm font-semibold uppercase tracking-wider text-mute md:flex">
+            <nav aria-label="Main" className="hidden gap-6 text-sm font-semibold uppercase tracking-wider text-mute lg:flex">
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="hover:text-white">
+                <Link key={n.href} href={n.href} className="whitespace-nowrap hover:text-white">
                   {n.label}
                 </Link>
               ))}
@@ -46,14 +57,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <CommandK items={searchIndex()} />
             </div>
           </div>
-          <nav className="flex gap-5 overflow-x-auto px-4 pb-2 text-xs font-semibold uppercase tracking-wider text-mute md:hidden">
+          <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap gap-x-1 gap-y-1 px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-mute lg:hidden">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href}>{n.label}</Link>
+              <Link key={n.href} href={n.href} className="whitespace-nowrap rounded-md px-2 py-1.5 hover:bg-panel hover:text-white">
+                {n.label}
+              </Link>
             ))}
           </nav>
         </header>
-        <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>
-        <footer className="mt-16 border-t border-line">
+        <main id="main" className="safe-px mx-auto max-w-7xl py-6 sm:py-8">{children}</main>
+        <footer className="safe-x safe-b mt-16 border-t border-line">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-xs text-mute md:flex-row md:justify-between">
             <span>
               <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · Ratings computed with Glicko-2 + boxing modifiers. Independent; not affiliated with WBA, WBC, IBF or WBO.

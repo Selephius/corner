@@ -57,14 +57,15 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
     );
   }, [rows, region, prospects, champs, q]);
 
+  const cls = (meta: unknown) => (meta as { cls?: string } | undefined)?.cls ?? "";
   const columns = useMemo(
     () => [
       h.accessor("rank", {
         header: "#",
         cell: (c) => (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <span className="w-6 font-display text-xl tabular">{c.getValue()}</span>
-            <span className="w-10">
+            <span className="w-8 sm:w-10">
               <Movement m={c.row.original.movement} />
             </span>
           </div>
@@ -75,30 +76,31 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
         cell: (c) => {
           const r = c.row.original;
           return (
-            <Link href={`/fighters/${r.slug}`} className="group flex items-center gap-3">
-              <Avatar name={r.name} image={r.image} size={36} />
+            <Link href={`/fighters/${r.slug}`} className="group flex items-center gap-2 sm:gap-3">
+              <span className="hidden shrink-0 sm:block"><Avatar name={r.name} image={r.image} size={36} /></span>
               <span>
                 <span className="font-semibold group-hover:text-blood"><span title={r.country}>{flag(r.country)}</span> {r.name}</span>
                 {r.titles.length > 0 && (
                   <span className="ml-2 align-middle"><Belts titles={r.titles} /></span>
                 )}
-                {r.nick && <span className="block text-xs text-mute">“{r.nick}”</span>}
+                {r.nick && <span className="hidden text-xs text-mute sm:block">“{r.nick}”</span>}
+                <span className="block text-xs text-mute tabular sm:hidden">{r.record}</span>
               </span>
             </Link>
           );
         },
       }),
-      ...(showDivision ? [h.accessor("division", { header: "Division", cell: (c) => <span className="whitespace-nowrap text-sm text-mute">{c.getValue()}</span> })] : []),
-      h.accessor("age", { header: "Age", cell: (c) => <span className="tabular">{c.getValue() ?? "—"}</span> }),
-      h.accessor("record", { header: "Record", enableSorting: false, cell: (c) => <span className="whitespace-nowrap tabular">{c.getValue()}</span> }),
-      h.accessor("koPct", { header: "KO %", cell: (c) => <span className="tabular">{c.getValue()}%</span> }),
-      h.accessor("form", { header: "Form", enableSorting: false, cell: (c) => <FormDots form={c.getValue()} /> }),
+      ...(showDivision ? [h.accessor("division", { header: "Division", meta: { cls: "hidden md:table-cell" }, cell: (c) => <span className="whitespace-nowrap text-sm text-mute">{c.getValue()}</span> })] : []),
+      h.accessor("age", { header: "Age", meta: { cls: "hidden sm:table-cell" }, cell: (c) => <span className="tabular">{c.getValue() ?? "—"}</span> }),
+      h.accessor("record", { header: "Record", enableSorting: false, meta: { cls: "hidden sm:table-cell" }, cell: (c) => <span className="whitespace-nowrap tabular">{c.getValue()}</span> }),
+      h.accessor("koPct", { header: "KO %", meta: { cls: "hidden lg:table-cell" }, cell: (c) => <span className="tabular">{c.getValue()}%</span> }),
+      h.accessor("form", { header: "Form", enableSorting: false, meta: { cls: "hidden md:table-cell" }, cell: (c) => <FormDots form={c.getValue()} /> }),
       h.accessor("rating", {
         header: "Rating",
         cell: (c) => (
           <span className="tabular">
             <span className="font-display text-xl">{Math.round(c.getValue())}</span>
-            <span className="ml-1 text-xs text-mute">±{Math.round(c.row.original.rd)}</span>
+            <span className="ml-1 hidden text-xs text-mute sm:inline">±{Math.round(c.row.original.rd)}</span>
           </span>
         ),
       }),
@@ -144,7 +146,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
                 {hg.headers.map((hd) => (
                   <th
                     key={hd.id}
-                    className={`px-4 py-3 font-semibold ${hd.column.getCanSort() ? "cursor-pointer select-none hover:text-white" : ""}`}
+                    className={`px-3 py-3 font-semibold sm:px-4 ${cls(hd.column.columnDef.meta)} ${hd.column.getCanSort() ? "cursor-pointer select-none hover:text-white" : ""}`}
                     onClick={hd.column.getToggleSortingHandler()}
                   >
                     {flexRender(hd.column.columnDef.header, hd.getContext())}
@@ -158,7 +160,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
             {table.getRowModel().rows.map((r) => (
               <tr key={r.id} className="border-t border-line hover:bg-panel-2">
                 {r.getVisibleCells().map((c) => (
-                  <td key={c.id} className="px-4 py-3">{flexRender(c.column.columnDef.cell, c.getContext())}</td>
+                  <td key={c.id} className={`px-3 py-3 sm:px-4 ${cls(c.column.columnDef.meta)}`}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>
                 ))}
               </tr>
             ))}

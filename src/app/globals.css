@@ -23,3 +23,44 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   text-shadow: -1.5px 0 rgba(0, 220, 255, 0.75), 1.5px 0 rgba(255, 40, 60, 0.75);
 }
 .tabular { font-variant-numeric: tabular-nums; }
+
+/* ───────────── responsive & accessibility basics ───────────── */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 7rem; }
+img, svg, video { max-width: 100%; }
+/* grid/flex children may shrink below their content (stops wide tables from blowing up the page) */
+.grid > * { min-width: 0; }
+
+/* phones: 16px form fields so iOS doesn't zoom in on focus */
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* big screens and TVs: scale the whole UI (everything is sized in rem) */
+@media (min-width: 1920px) { html { font-size: 112.5%; } }
+@media (min-width: 2560px) { html { font-size: 137.5%; } }
+@media (min-width: 3200px) { html { font-size: 175%; } }
+@media (min-width: 3840px) { html { font-size: 200%; } }
+
+/* notches / rounded corners */
+.safe-x { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.safe-b { padding-bottom: env(safe-area-inset-bottom); }
+
+/* visible keyboard focus (TV remotes and keyboards) */
+:focus-visible { outline: 2px solid var(--color-blood); outline-offset: 2px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--color-blood); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  header, footer, .skip-link { display: none !important; }
+  html, body { background: white !important; color: black !important; }
+}
+/* page gutter that also respects notches */
+.safe-px { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }

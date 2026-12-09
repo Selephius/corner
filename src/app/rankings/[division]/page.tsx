@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RankingsTable } from "@/components/RankingsTable";
+import { DivisionSelect } from "@/components/DivisionSelect";
 import { Card } from "@/components/ui";
 import { WEIGHT_CLASSES, divisionName, getRankings, rankingKeys } from "@/lib/data";
 import { toRows } from "@/lib/rows";
@@ -22,10 +23,11 @@ export default async function RankingsPage({ params }: { params: Promise<{ divis
   const w = WEIGHT_CLASSES.find((x) => x.slug === division);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+    <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8">
+      <DivisionSelect current={division} options={KEYS.map((k) => ({ key: k, name: divisionName(k) }))} />
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-mute">Divisions</h2>
-        <ul className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+        <ul className="flex flex-col gap-1">
           {KEYS.map((k) => (
             <li key={k}>
               <Link
@@ -38,8 +40,8 @@ export default async function RankingsPage({ params }: { params: Promise<{ divis
           ))}
         </ul>
       </aside>
-      <div>
-        <h1 className="font-display text-5xl uppercase">{divisionName(division)}</h1>
+      <div className="min-w-0">
+        <h1 className="font-display text-4xl uppercase sm:text-5xl">{divisionName(division)}</h1>
         <p className="mt-1 text-sm text-mute">
           {w?.limitLb ? `Limit ${w.limitLb} lb (${Math.round(w.limitLb * 0.4536 * 10) / 10} kg) · ` : ""}
           Top {rows.length} · algorithmic rating · movement vs. 6 months ago · inactive (18+ months) fighters hidden

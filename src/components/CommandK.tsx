@@ -55,10 +55,13 @@ export function CommandK({ items }: { items: SearchItem[] }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-3 rounded-lg border border-line bg-panel px-3 py-1.5 text-sm text-mute hover:border-mute"
+        aria-label="Search fighters"
+        className="flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-mute hover:border-mute sm:gap-3 sm:py-1.5"
       >
-        <span>Search fighters…</span>
-        <kbd className="hidden rounded border border-line px-1.5 text-[10px] sm:inline">Ctrl K</kbd>
+        <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 fill-current"><path d="M8.5 2a6.5 6.5 0 0 1 5.18 10.43l4.2 4.2-1.25 1.25-4.2-4.2A6.5 6.5 0 1 1 8.5 2Zm0 1.8a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Z" /></svg>
+        <span className="hidden sm:inline">Search fighters…</span>
+        <span className="sm:hidden">Search</span>
+        <kbd className="hidden rounded border border-line px-1.5 text-[10px] [@media(hover:hover)_and_(pointer:fine)]:sm:inline">Ctrl K</kbd>
       </button>
       {open && (
         <div className="fixed inset-0 z-50 bg-black/70 p-4 pt-[12vh]" onClick={() => setOpen(false)}>
