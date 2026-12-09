@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/rankings/p4p", label: "Rankings" },
   { href: "/organizations", label: "Belts" },
-  { href: "/schedule", label: "Schedule" },
+  { href: "/matchups", label: "Dream Fights" },
   { href: "/compare", label: "Compare" },
   { href: "/methodology", label: "Methodology" },
 ];
@@ -53,7 +53,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>
               <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · Ratings computed with Glicko-2 + boxing modifiers.
             </span>
-            <span>Demo dataset as of {fmtDate(AS_OF)} — not verified, sample fixtures are fictional.</span>
+            <span>
+              Records, bios &amp; photos from{" "}
+              <a href="https://en.wikipedia.org" className="underline hover:text-white" target="_blank" rel="noopener noreferrer">Wikipedia</a> /
+              Wikimedia Commons (
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline hover:text-white" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+              ; photo licences on each profile) · updated {fmtDate(AS_OF)}
+            </span>
           </div>
         </footer>
       </body>

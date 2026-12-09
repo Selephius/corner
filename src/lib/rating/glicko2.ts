@@ -7,7 +7,7 @@
  * margin-of-victory multiplier (KO beats a split decision).
  */
 
-export type Method = "KO" | "TKO" | "RTD" | "UD" | "SD" | "MD" | "DQ" | "TD" | "Draw" | "NC";
+export type Method = "KO" | "TKO" | "RTD" | "UD" | "SD" | "MD" | "PTS" | "DQ" | "TD" | "Draw" | "NC";
 
 export interface RatingState {
   rating: number; // display scale, 1500 = average pro
@@ -31,6 +31,7 @@ export const MOV: Record<Method, number> = {
   TKO: 1.15,
   RTD: 1.15,
   UD: 1.0,
+  PTS: 1.0,
   TD: 0.9,
   SD: 0.85,
   MD: 0.85,

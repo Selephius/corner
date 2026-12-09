@@ -7,7 +7,38 @@ export function flag(code: string) {
     .replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
 }
 
-export function FormDots({ form }: { form: ("W" | "L" | "D")[] }) {
+/** Prefix a public asset path with the deploy base path (GitHub Pages serves under /corner). */
+export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${p}`;
+
+export function Avatar({ name, image, size = 40, className = "" }: { name: string; image?: string | null; size?: number; className?: string }) {
+  const initials = name
+    .split(" ")
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("");
+  return image ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={asset(image)}
+      alt={name}
+      width={size}
+      height={size}
+      loading="lazy"
+      className={`shrink-0 rounded-full border border-line bg-panel-2 object-cover object-top ${className}`}
+      style={{ width: size, height: size }}
+    />
+  ) : (
+    <span
+      className={`grid shrink-0 place-items-center rounded-full border border-line bg-panel-2 font-display text-mute ${className}`}
+      style={{ width: size, height: size, fontSize: size * 0.38 }}
+    >
+      {initials}
+    </span>
+  );
+}
+
+export function FormDots({ form }: { form: ("W" | "L" | "D" | "NC")[] }) {
   if (!form.length) return <span className="text-xs text-mute">—</span>;
   return (
     <span className="inline-flex gap-1" aria-label={`Last ${form.length}: ${form.join(" ")}`}>
@@ -15,8 +46,8 @@ export function FormDots({ form }: { form: ("W" | "L" | "D")[] }) {
         <span
           key={i}
           title={r}
-          className={`grid h-5 w-5 place-items-center rounded-sm font-sans text-[10px] font-bold text-ink ${
-            r === "W" ? "bg-win" : r === "L" ? "bg-loss" : "bg-draw"
+          className={`grid h-5 min-w-5 place-items-center rounded-sm px-0.5 font-sans text-[10px] font-bold text-ink ${
+            r === "W" ? "bg-win" : r === "L" ? "bg-loss" : r === "D" ? "bg-draw" : "bg-zinc-600 text-white"
           }`}
         >
           {r}
@@ -68,7 +99,7 @@ export const fmtDate = (iso: string) =>
 
 export const record = (r: [number, number, number, number]) => `${r[0]}-${r[1]}-${r[2]}`;
 
-export const methodLabel = (m: string, round?: number) => (round ? `${m} R${round}` : m);
+export const methodLabel = (m: string, round?: number | null) => (round && !["UD", "SD", "MD", "PTS", "Draw", "TD"].includes(m) ? `${m} R${round}` : m);
 
 const ORG_COLORS: Record<string, string> = { WBA: "#d4a72c", WBC: "#22a55a", IBF: "#e5262d", WBO: "#3b82f6" };
 

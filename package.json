@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "import:wiki": "node --no-warnings scripts/import-wikipedia.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -22,6 +23,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "cheerio": "^1.2.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }

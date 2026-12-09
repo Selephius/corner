@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Belts, Card, FormDots, Movement, Stars, flag, fmtDate, record } from "@/components/ui";
-import { divisionName, getBiggestMovers, getChampions, getRankings, getUpcoming } from "@/lib/data";
+import { Avatar, Belts, Card, FormDots, Movement, Stars, flag, record } from "@/components/ui";
+import { divisionName, getBiggestMovers, getChampions, getDreamFights, getRankings } from "@/lib/data";
 
 export default function Home() {
   const p4p = getRankings("p4p", 10);
-  const upcoming = getUpcoming().slice(0, 4);
+  const dream = getDreamFights().slice(0, 4);
   const movers = getBiggestMovers(6);
   const champs = getChampions();
 
@@ -37,9 +37,9 @@ export default function Home() {
               <li key={f.slug} className="flex items-center gap-4 border-t border-line px-5 py-3 first:border-t-0 hover:bg-panel-2">
                 <span className="w-7 font-display text-2xl tabular">{rank}</span>
                 <span className="w-10"><Movement m={movement} /></span>
-                <span className="text-xl">{flag(f.country)}</span>
+                <Avatar name={f.name} image={f.image?.src} size={40} />
                 <Link href={`/fighters/${f.slug}`} className="flex-1 hover:text-blood">
-                  <span className="font-semibold">{f.name}</span>
+                  <span className="font-semibold">{flag(f.country)} {f.name}</span>
                   <span className="block text-xs text-mute">{divisionName(f.division)} · {record(f.record)}</span>
                 </Link>
                 <span className="hidden sm:block"><FormDots form={f.form} /></span>
@@ -54,8 +54,9 @@ export default function Home() {
             <ul>
               {movers.map(({ fighter: f, change }) => (
                 <li key={f.slug} className="flex items-center justify-between border-t border-line px-5 py-2.5 first:border-t-0">
-                  <Link href={`/fighters/${f.slug}`} className="hover:text-blood">
-                    {flag(f.country)} <span className="font-medium">{f.name}</span>
+                  <Link href={`/fighters/${f.slug}`} className="flex items-center gap-2 hover:text-blood">
+                    <Avatar name={f.name} image={f.image?.src} size={28} />
+                    <span className="font-medium">{f.name}</span>
                   </Link>
                   <span className={`font-semibold tabular ${change > 0 ? "text-win" : "text-loss"}`}>
                     {change > 0 ? "▲ +" : "▼ "}
@@ -67,17 +68,21 @@ export default function Home() {
             <p className="border-t border-line px-5 py-2 text-[11px] text-mute">Rating change over the last 12 months.</p>
           </Card>
 
-          <Card title="Upcoming" href="/schedule">
+          <Card title="Dream fights" href="/matchups">
             <ul>
-              {upcoming.map((u) => (
-                <li key={u.id} className="border-t border-line px-5 py-3 first:border-t-0">
-                  <div className="flex items-center justify-between text-xs text-mute">
-                    <span>{fmtDate(u.date)} · {u.city}</span>
-                    <Stars n={u.stars} />
-                  </div>
-                  <div className="mt-1 font-semibold">
-                    {u.fighterA.last} <span className="text-mute">vs</span> {u.fighterB.last}
-                  </div>
+              {dream.map((u) => (
+                <li key={u.id} className="border-t border-line first:border-t-0">
+                  <Link href={`/compare?a=${u.a.slug}&b=${u.b.slug}`} className="block px-5 py-3 hover:bg-panel-2">
+                    <div className="flex items-center justify-between text-xs text-mute">
+                      <span>{u.division}</span>
+                      <Stars n={u.stars} />
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-2 font-semibold">
+                      <Avatar name={u.a.name} image={u.a.image?.src} size={28} />
+                      {u.a.name.split(" ").at(-1)} <span className="text-mute">vs</span> {u.b.name.split(" ").at(-1)}
+                      <Avatar name={u.b.name} image={u.b.image?.src} size={28} />
+                    </div>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -90,7 +95,10 @@ export default function Home() {
           {champs.map((f) => (
             <Link key={f.slug} href={`/fighters/${f.slug}`} className="bg-panel p-4 hover:bg-panel-2">
               <div className="text-xs uppercase tracking-wider text-mute">{divisionName(f.division)}</div>
-              <div className="mt-1 font-semibold">{flag(f.country)} {f.name}</div>
+              <div className="mt-2 flex items-center gap-2 font-semibold">
+                <Avatar name={f.name} image={f.image?.src} size={32} />
+                <span>{flag(f.country)} {f.name}</span>
+              </div>
               <div className="mt-2"><Belts titles={f.titles} /></div>
             </Link>
           ))}

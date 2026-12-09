@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Belts, Card, flag } from "@/components/ui";
-import { ORGANIZATIONS, WEIGHT_CLASSES, getOrgChampions } from "@/lib/data";
+import { ORGANIZATIONS, WEIGHT_CLASSES, getOrgChampions, getWomenChampions } from "@/lib/data";
+import { Avatar } from "@/components/ui";
 
 export const metadata = { title: "Sanctioning Bodies & World Champions" };
 
 export default function OrganizationsPage() {
   const byOrg = Object.fromEntries(ORGANIZATIONS.map((o) => [o.code, getOrgChampions(o.code)]));
-  const divisions = [...WEIGHT_CLASSES].reverse();
+  const divisions = WEIGHT_CLASSES.filter((w) => w.sex === "M").reverse();
 
   return (
     <div className="space-y-8">
@@ -72,7 +73,31 @@ export default function OrganizationsPage() {
             </tbody>
           </table>
         </div>
-        <p className="border-t border-line px-5 py-2 text-[11px] text-mute">“—” = vacant or not yet in the demo dataset. Title data as of the dataset date; not verified.</p>
+        <p className="border-t border-line px-5 py-2 text-[11px] text-mute">“—” = vacant. Champions from Wikipedia’s list of current world boxing champions.</p>
+      </Card>
+
+      <Card title="Women’s champions">
+        <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {ORGANIZATIONS.map((o) => {
+            const list = getWomenChampions(o.code);
+            return (
+              <div key={o.code} className="bg-panel p-5">
+                <div className="font-display text-2xl" style={{ color: o.color }}>{o.code}</div>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {list.map((f) => (
+                    <li key={f.slug}>
+                      <Link href={`/fighters/${f.slug}`} className="flex items-center gap-2 hover:text-blood">
+                        <Avatar name={f.name} image={f.image?.src} size={28} /> {flag(f.country)} {f.name}
+                      </Link>
+                    </li>
+                  ))}
+                  {list.length === 0 && <li className="text-mute">No tracked champions yet.</li>}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+        <p className="border-t border-line px-5 py-2 text-[11px] text-mute">Only women already on the CORNER. roster are listed; full women’s divisions are coming.</p>
       </Card>
     </div>
   );
