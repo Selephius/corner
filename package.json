@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "import:wiki": "node --no-warnings scripts/import-wikipedia.mjs"
+    "import:wiki": "node --no-warnings scripts/import-wikipedia.mjs",
+    "prebuild": "node scripts/copy-flags.mjs",
+    "predev": "node scripts/copy-flags.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -24,6 +26,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "cheerio": "^1.2.0",
+    "country-flag-icons": "^1.6.20",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }

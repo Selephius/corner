@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RatingChart } from "@/components/RatingChart";
-import { Belts, Card, FormDots, asset, flag, fmtDate, methodLabel } from "@/components/ui";
+import { Belts, Card, FormDots, Silhouette, asset, flag, fmtDate, methodLabel } from "@/components/ui";
 import { divisionName, getFighter, getFighters, getRankings, type BoutView } from "@/lib/data";
 
 export const generateStaticParams = () => getFighters().map((f) => ({ slug: f.slug }));
@@ -59,9 +59,7 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
             // eslint-disable-next-line @next/next/no-img-element
             <img src={asset(f.image.src)} alt={f.name} className="h-56 w-44 shrink-0 rounded-xl border border-line object-cover object-top md:h-64 md:w-52" />
           ) : (
-            <div className="grid h-40 w-32 shrink-0 place-items-center rounded-xl border border-line bg-panel-2 font-display text-5xl text-mute">
-              {f.name.split(" ").map((x) => x[0]).slice(0, 2).join("")}
-            </div>
+            <Silhouette name={f.name} initials={f.name.split(" ").map((x) => x[0]).slice(0, 2).join("")} size={176} tall className="rounded-xl" />
           )}
           <div className="flex-1">
             <div className="text-sm text-mute">

@@ -2665,7 +2665,14 @@
     "Agit Kabayel (born 23 September 1992) is a German professional boxer. He has held the World Boxing Council (WBC) heavyweight title since June 2026. At regional level, he has held multiple heavyweight championships, including the European title twice between 2017 and 2024.",
     "As of December 2026, Kabayel is ranked as the world's second-best active heavyweight by The Ring and BoxRec."
    ],
-   "image": null,
+   "image": {
+    "src": "/img/fighters/agit-kabayel.jpg",
+    "file": "Agit Kabayel, Eugen Lorenz - 2026290 223602 2026-10-17 Fame Fighting 4 - Sven - 1D X MK II - 4248 - AK8I1680.jpg",
+    "author": "Sven Mandel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agit_Kabayel,_Eugen_Lorenz_-_2026290_223602_2026-10-17_Fame_Fighting_4_-_Sven_-_1D_X_MK_II_-_4248_-_AK8I1680.jpg"
+   },
    "bouts": [
     {
      "no": 28,
@@ -10562,7 +10569,14 @@
    "story": [
     "Xander Yarob Zayas Castro (born September 5, 2002) is a Puerto Rican professional boxer. He was the World Boxing Association (WBA) and World Boxing Organization (WBO) light middleweight champion from January until June 2026."
    ],
-   "image": null,
+   "image": {
+    "src": "/img/fighters/xander-zayas.jpg",
+    "file": "Xander Yarob Zayas Castro.jpg",
+    "author": "https://fansided.com/2022/06/01/xander-zayas-forced-pull-june-11-fight/",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xander_Yarob_Zayas_Castro.jpg"
+   },
    "bouts": [
     {
      "no": 24,
@@ -21964,7 +21978,14 @@
    "story": [
     "Albert Ramón Ramírez Durán (born 7 May 1992), known as Albert Ramírez, is a Venezuelan professional boxer. He has held the WBA interim light-heavyweight title since August 2025."
    ],
-   "image": null,
+   "image": {
+    "src": "/img/fighters/albert-ramirez.jpg",
+    "file": "Albert-ramirez.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert-ramirez.jpg"
+   },
    "bouts": [
     {
      "no": 23,
@@ -25601,7 +25622,14 @@
    "story": [
     "Joshua Kelly (born 7 March 1994) is an English professional boxer. He has held the IBF light-middleweight title since January 2026. He is a former British light-middleweight and Commonwealth welterweight title holder. As an amateur, he competed in the men's welterweight event at the 2016 Summer Olympics and the 2015 European Games, in which he won a bronze medal."
    ],
-   "image": null,
+   "image": {
+    "src": "/img/fighters/josh-kelly.jpg",
+    "file": "Josh Kelly by Gage Skidmore.jpg",
+    "author": "Gage Skidmore",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Josh_Kelly_by_Gage_Skidmore.jpg"
+   },
    "bouts": [
     {
      "no": 21,
