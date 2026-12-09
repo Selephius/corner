@@ -177,7 +177,7 @@ async function champions() {
         const org = head[i];
         if (!ORGS.includes(org) || !c) return;
         const a = $(c).find('a[rel="mw:WikiLink"]').first();
-        if (!a.length) return;
+        if (!a.length || a.hasClass("new") || /redlink/.test(a.attr("href") || "")) return; // no article yet
         // interim / WBA "regular" titles are not the full belt: keep the fighter in the roster, but no belt
         const secondary = SECONDARY.test($(c).text());
         out.push({ org, division, title: titleFromHref(a.attr("href")), name: clean(a.text()), secondary });
@@ -202,7 +202,7 @@ async function femaleChampions() {
         const org = head[i];
         if (!ORGS.includes(org) || !c) return;
         const a = $(c).find('a[rel="mw:WikiLink"]').first();
-        if (!a.length) return;
+        if (!a.length || a.hasClass("new") || /redlink/.test(a.attr("href") || "")) return; // no article yet
         out.push({ org, division: div ? `women-${div}` : "women", title: titleFromHref(a.attr("href")), secondary: SECONDARY.test($(c).text()) });
       });
   });
@@ -425,7 +425,9 @@ async function pageviews(title) {
 }
 
 async function loadFighter(candidates) {
-  for (const title of candidates) {
+  // some very famous fighters keep their record in a separate "Boxing career of …" article
+  const all = [...candidates, ...candidates.map((t) => `Boxing career of ${t}`)];
+  for (const title of all) {
     const html = await restHtml(title);
     if (!html) continue;
     const $ = cheerio.load(html);
@@ -523,7 +525,7 @@ async function main() {
         slug: r.slug,
         wiki: title,
         url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
-        name: clean(summary?.title || title).replace(/\s*\(boxer\)$/, ""),
+        name: clean(summary?.title || title).replace(/\s*\(boxer\)$/, "").replace(/^Boxing career of /, ""),
         description: summary?.description || null,
         sex: r.sex,
         division: champDivision || r.division,
@@ -539,7 +541,7 @@ async function main() {
         views: (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null,
         image:
           (await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null))) ||
-          (r.contender ? null : await commonsPhoto(clean(summary?.title || title), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
+          (r.contender ? null : await commonsPhoto(clean(summary?.title || title).replace(/^Boxing career of /, ""), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
         bouts,
       };
       console.log(`${bouts.length} bouts${fighters[r.slug].image ? ", photo" : ""}`);
@@ -577,6 +579,25 @@ async function main() {
     })).filter((r) => !fighters[r.slug]);
     console.log(`\n• Contenders: ${contenders.length} recent opponents with an article`);
     await importAll(contenders, "contender ");
+
+    // second wave, only for men's divisions that still have fewer than 12 active fighters:
+    // the recent opponents of everyone now in those divisions
+    const activeIn = (d) =>
+      Object.values(fighters).filter((f) => !f.legend && f.division === d && f.bouts.some((b) => Date.now() - Date.parse(b.date) < 548 * 864e5)).length;
+    const thin = new Set(Object.values(fighters).filter((f) => f.sex === "M" && !f.legend).map((f) => f.division).filter((d) => activeIn(d) < 12));
+    if (thin.size) {
+      const known2 = new Set(Object.values(fighters).map((f) => f.wiki));
+      const seen2 = new Map();
+      for (const f of Object.values(fighters)) {
+        if (f.legend || !thin.has(f.division)) continue;
+        for (const b of f.bouts)
+          if (b.date >= since && b.opponentWiki && !known2.has(b.opponentWiki) && !seen.has(b.opponentWiki) && !seen2.has(b.opponentWiki))
+            seen2.set(b.opponentWiki, { sex: f.sex, division: f.division });
+      }
+      const wave2 = [...seen2].map(([t, info]) => ({ slug: slugify(t), candidates: [t], division: info.division, sex: info.sex, seed: false, contender: true })).filter((r) => !fighters[r.slug]);
+      console.log(`\n• Thin divisions (${[...thin].join(", ")}): ${wave2.length} more candidates`);
+      await importAll(wave2, "wave2 ");
+    }
   }
 
   // ── sanity checks before anything is written ───────────────────────────────

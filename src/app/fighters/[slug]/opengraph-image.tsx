@@ -21,19 +21,15 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         </div>
         <div style={{ display: "flex", flex: 1, alignItems: "flex-end", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 780 }}>
-            <div style={{ fontSize: 28, color: "#8b8b96" }}>
-              {divisionName(f.division)}
-              {f.legend ? " · Legend" : ""}
-              {f.titles.length ? ` · ${f.titles.join(" · ")}` : ""}
+            <div style={{ display: "flex", fontSize: 28, color: "#8b8b96" }}>
+              {`${divisionName(f.division)}${f.legend ? " · Legend" : ""}${f.titles.length ? ` · ${f.titles.join(" · ")}` : ""}`}
             </div>
-            <div style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, textTransform: "uppercase", marginTop: 8 }}>{f.name}</div>
-            <div style={{ fontSize: 40, marginTop: 20 }}>
-              {w}-{l}-{d} · {ko} KO
-            </div>
+            <div style={{ display: "flex", fontSize: 96, fontWeight: 900, lineHeight: 1, textTransform: "uppercase", marginTop: 8 }}>{f.name}</div>
+            <div style={{ display: "flex", fontSize: 40, marginTop: 20 }}>{`${w}-${l}-${d} · ${ko} KO`}</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-            <div style={{ fontSize: 24, color: "#8b8b96", textTransform: "uppercase" }}>{f.legend ? "Peak rating" : "Rating"}</div>
-            <div style={{ fontSize: 150, fontWeight: 900, color: f.legend ? "#d4a72c" : "#e5262d", lineHeight: 1 }}>{big}</div>
+            <div style={{ display: "flex", fontSize: 24, color: "#8b8b96", textTransform: "uppercase" }}>{f.legend ? "Peak rating" : "Rating"}</div>
+            <div style={{ display: "flex", fontSize: 150, fontWeight: 900, color: f.legend ? "#d4a72c" : "#e5262d", lineHeight: 1 }}>{big}</div>
           </div>
         </div>
       </div>
