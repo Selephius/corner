@@ -9,7 +9,7 @@ import {
   useReactTable,
   type SortingState,
 } from "@tanstack/react-table";
-import { Belts, FormDots, Movement, flag } from "./ui";
+import { Avatar, Belts, FormDots, Movement, flag } from "./ui";
 
 export interface TableRow {
   rank: number;
@@ -24,8 +24,9 @@ export interface TableRow {
   koPct: number;
   rating: number;
   rd: number;
-  form: ("W" | "L" | "D")[];
+  form: ("W" | "L" | "D" | "NC")[];
   titles: string[];
+  image: string | null;
 }
 
 const REGIONS: Record<string, string[] | null> = {
@@ -75,9 +76,9 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
           const r = c.row.original;
           return (
             <Link href={`/fighters/${r.slug}`} className="group flex items-center gap-3">
-              <span className="text-xl" title={r.country}>{flag(r.country)}</span>
+              <Avatar name={r.name} image={r.image} size={36} />
               <span>
-                <span className="font-semibold group-hover:text-blood">{r.name}</span>
+                <span className="font-semibold group-hover:text-blood"><span title={r.country}>{flag(r.country)}</span> {r.name}</span>
                 {r.titles.length > 0 && (
                   <span className="ml-2 align-middle"><Belts titles={r.titles} /></span>
                 )}

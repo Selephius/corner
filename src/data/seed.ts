@@ -1,11 +1,10 @@
 /**
- * DEMO DATASET — hand-entered from public knowledge, frozen at DATA_AS_OF.
- * Records, titles and bouts are NOT verified and will be out of date.
- * Replace with the Supabase source (or a licensed data feed) before launch.
+ * ROSTER — the fighters CORNER. tracks, with hand-kept metadata (nickname, aliases,
+ * country, division). Records, bouts, titles, photos and stories come from
+ * Wikipedia via `npm run import:wiki` (src/data/wiki.json), which also adds
+ * every current WBA/WBC/IBF/WBO champion automatically.
+ * `record`, `titles` and the physical stats below are only fallbacks.
  */
-import type { Method } from "@/lib/rating/glicko2";
-
-export const DATA_AS_OF = "2025-09-30";
 
 export type Sex = "M" | "F";
 export type Stance = "Orthodox" | "Southpaw" | "Switch";
@@ -89,9 +88,10 @@ export interface SeedFighter {
   reach?: number; // cm
   division: string; // weight class slug
   record: [w: number, l: number, d: number, ko: number];
-  seed: number; // starting rating before the first seeded bout
+  seed: number; // fallback rating when a fighter has no imported bouts
   titles?: OrgCode[]; // belts held (major four only)
   aliases?: string[];
+  wiki?: string; // Wikipedia article title, when "First Last" is ambiguous
 }
 
 // prettier-ignore
@@ -154,58 +154,4 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "amanda-serrano", first: "Amanda", last: "Serrano", nick: "The Real Deal", country: "PR", sex: "F", dob: "1988-10-09", stance: "Southpaw", height: 165, reach: 168, division: "women", record: [47, 3, 1, 31], seed: 1760 },
   { slug: "chantelle-cameron", first: "Chantelle", last: "Cameron", country: "GB", sex: "F", dob: "1991-01-20", stance: "Orthodox", height: 170, reach: 170, division: "women", record: [20, 1, 0, 8], seed: 1720 },
   { slug: "claressa-shields", first: "Claressa", last: "Shields", nick: "GWOAT", country: "US", sex: "F", dob: "1995-03-17", stance: "Orthodox", height: 173, reach: 175, division: "women", record: [16, 0, 0, 3], seed: 1790, titles: ["WBC", "WBA", "IBF", "WBO"] },
-];
-
-export interface SeedBout {
-  date: string;
-  a: string; // winner listed first when there is one
-  b: string;
-  winner: "A" | "B" | "Draw";
-  method: Method;
-  round?: number;
-  rounds: number;
-  event: string;
-  city: string;
-  country: string;
-  division: string;
-  titleFight?: boolean;
-}
-
-// prettier-ignore
-export const BOUTS: SeedBout[] = [
-  { date: "2021-09-25", a: "oleksandr-usyk", b: "anthony-joshua", winner: "A", method: "UD", rounds: 12, event: "Joshua vs. Usyk", city: "London", country: "GB", division: "heavyweight", titleFight: true },
-  { date: "2022-04-30", a: "katie-taylor", b: "amanda-serrano", winner: "A", method: "SD", rounds: 10, event: "Taylor vs. Serrano", city: "New York", country: "US", division: "women", titleFight: true },
-  { date: "2022-05-07", a: "dmitry-bivol", b: "saul-alvarez", winner: "A", method: "UD", rounds: 12, event: "Canelo vs. Bivol", city: "Las Vegas", country: "US", division: "light-heavyweight", titleFight: true },
-  { date: "2022-08-20", a: "oleksandr-usyk", b: "anthony-joshua", winner: "A", method: "SD", rounds: 12, event: "Rage on the Red Sea", city: "Jeddah", country: "SA", division: "heavyweight", titleFight: true },
-  { date: "2022-11-05", a: "dmitry-bivol", b: "gilberto-ramirez", winner: "A", method: "UD", rounds: 12, event: "Bivol vs. Ramírez", city: "Abu Dhabi", country: "AE", division: "light-heavyweight", titleFight: true },
-  { date: "2023-05-20", a: "chantelle-cameron", b: "katie-taylor", winner: "A", method: "MD", rounds: 10, event: "Taylor vs. Cameron", city: "Dublin", country: "IE", division: "women", titleFight: true },
-  { date: "2023-07-25", a: "naoya-inoue", b: "stephen-fulton", winner: "A", method: "TKO", round: 8, rounds: 12, event: "Fulton vs. Inoue", city: "Tokyo", country: "JP", division: "super-bantamweight", titleFight: true },
-  { date: "2023-07-29", a: "terence-crawford", b: "errol-spence-jr", winner: "A", method: "TKO", round: 9, rounds: 12, event: "Spence vs. Crawford", city: "Las Vegas", country: "US", division: "welterweight", titleFight: true },
-  { date: "2023-08-26", a: "oleksandr-usyk", b: "daniel-dubois", winner: "A", method: "KO", round: 9, rounds: 12, event: "Usyk vs. Dubois", city: "Wrocław", country: "PL", division: "heavyweight", titleFight: true },
-  { date: "2023-11-25", a: "katie-taylor", b: "chantelle-cameron", winner: "A", method: "MD", rounds: 10, event: "Taylor vs. Cameron 2", city: "Dublin", country: "IE", division: "women", titleFight: true },
-  { date: "2023-12-26", a: "naoya-inoue", b: "marlon-tapales", winner: "A", method: "KO", round: 10, rounds: 12, event: "Inoue vs. Tapales", city: "Tokyo", country: "JP", division: "super-bantamweight", titleFight: true },
-  { date: "2024-03-08", a: "joseph-parker", b: "zhilei-zhang", winner: "A", method: "MD", rounds: 12, event: "Knockout Chaos", city: "Riyadh", country: "SA", division: "heavyweight" },
-  { date: "2024-05-06", a: "naoya-inoue", b: "luis-nery", winner: "A", method: "TKO", round: 6, rounds: 12, event: "Inoue vs. Nery", city: "Tokyo", country: "JP", division: "super-bantamweight", titleFight: true },
-  { date: "2024-05-18", a: "oleksandr-usyk", b: "tyson-fury", winner: "A", method: "SD", rounds: 12, event: "Ring of Fire", city: "Riyadh", country: "SA", division: "heavyweight", titleFight: true },
-  { date: "2024-09-21", a: "daniel-dubois", b: "anthony-joshua", winner: "A", method: "KO", round: 5, rounds: 12, event: "Joshua vs. Dubois", city: "London", country: "GB", division: "heavyweight", titleFight: true },
-  { date: "2024-10-12", a: "artur-beterbiev", b: "dmitry-bivol", winner: "A", method: "MD", rounds: 12, event: "Beterbiev vs. Bivol", city: "Riyadh", country: "SA", division: "light-heavyweight", titleFight: true },
-  { date: "2024-11-15", a: "katie-taylor", b: "amanda-serrano", winner: "A", method: "UD", rounds: 10, event: "Taylor vs. Serrano 2", city: "Arlington", country: "US", division: "women", titleFight: true },
-  { date: "2024-12-21", a: "oleksandr-usyk", b: "tyson-fury", winner: "A", method: "UD", rounds: 12, event: "Usyk vs. Fury 2", city: "Riyadh", country: "SA", division: "heavyweight", titleFight: true },
-  { date: "2025-02-22", a: "dmitry-bivol", b: "artur-beterbiev", winner: "A", method: "MD", rounds: 12, event: "Beterbiev vs. Bivol 2", city: "Riyadh", country: "SA", division: "light-heavyweight", titleFight: true },
-  { date: "2025-02-22", a: "agit-kabayel", b: "zhilei-zhang", winner: "A", method: "KO", round: 6, rounds: 12, event: "Beterbiev vs. Bivol 2", city: "Riyadh", country: "SA", division: "heavyweight" },
-  { date: "2025-03-01", a: "gervonta-davis", b: "lamont-roach-jr", winner: "Draw", method: "Draw", rounds: 12, event: "Davis vs. Roach", city: "New York", country: "US", division: "lightweight", titleFight: true },
-  { date: "2025-07-19", a: "oleksandr-usyk", b: "daniel-dubois", winner: "A", method: "KO", round: 5, rounds: 12, event: "Usyk vs. Dubois 2", city: "London", country: "GB", division: "heavyweight", titleFight: true },
-  { date: "2025-09-13", a: "terence-crawford", b: "saul-alvarez", winner: "A", method: "UD", rounds: 12, event: "Canelo vs. Crawford", city: "Las Vegas", country: "US", division: "super-middleweight", titleFight: true },
-  { date: "2025-09-14", a: "naoya-inoue", b: "murodjon-akhmadaliev", winner: "A", method: "UD", rounds: 12, event: "Inoue vs. Akhmadaliev", city: "Nagoya", country: "JP", division: "super-bantamweight", titleFight: true },
-];
-
-/** Fictional fixtures for the schedule page — clearly labelled as sample matchups in the UI. */
-// prettier-ignore
-export const UPCOMING: { date: string; a: string; b: string; event: string; city: string; country: string; rounds: number }[] = [
-  { date: "2025-11-15", a: "naoya-inoue", b: "junto-nakatani", event: "Sample Card: Tokyo Dome", city: "Tokyo", country: "JP", rounds: 12 },
-  { date: "2025-12-06", a: "oleksandr-usyk", b: "agit-kabayel", event: "Sample Card: Riyadh Season", city: "Riyadh", country: "SA", rounds: 12 },
-  { date: "2026-01-24", a: "shakur-stevenson", b: "gervonta-davis", event: "Sample Card: Las Vegas", city: "Las Vegas", country: "US", rounds: 12 },
-  { date: "2026-02-14", a: "jaron-ennis", b: "vergil-ortiz-jr", event: "Sample Card: Philadelphia", city: "Philadelphia", country: "US", rounds: 12 },
-  { date: "2026-03-07", a: "dmitry-bivol", b: "david-benavidez", event: "Sample Card: Riyadh", city: "Riyadh", country: "SA", rounds: 12 },
-  { date: "2026-03-21", a: "keyshawn-davis", b: "lamont-roach-jr", event: "Sample Card: Norfolk", city: "Norfolk", country: "US", rounds: 12 },
 ];

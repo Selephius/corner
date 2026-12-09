@@ -1,12 +1,16 @@
 /**
- * Data access layer. Today it computes everything from the demo seed in memory;
- * swap these functions for Supabase queries (see supabase/migrations) later —
- * pages only talk to this module.
+ * Data access layer. Builds every fighter, bout and rating from the Wikipedia
+ * import (src/data/wiki.json) plus the hand-kept roster metadata (src/data/seed.ts).
+ * Pages only talk to this module, so swapping it for Supabase later keeps them as they are.
  */
-import { BOUTS, DATA_AS_OF, FIGHTERS, ORGANIZATIONS, type OrgCode, UPCOMING, WEIGHT_CLASSES, type SeedBout, type SeedFighter } from "@/data/seed";
-import { DEFAULT_STATE, moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
+import { FIGHTERS, ORGANIZATIONS, WEIGHT_CLASSES, type OrgCode, type SeedFighter } from "@/data/seed";
+import { WIKI, type WikiBout, type WikiImage } from "@/data/wiki";
+import { compareFighters } from "@/lib/compare";
+import { divisionName } from "@/lib/divisions";
+import { moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
 
-export const AS_OF = DATA_AS_OF;
+export const AS_OF = WIKI.fetchedAt;
+export const DATA_SOURCE = WIKI.source;
 export { WEIGHT_CLASSES, ORGANIZATIONS };
 export type { OrgCode };
 
@@ -17,6 +21,9 @@ const monthsAgo = (iso: string, n: number) => {
   d.setUTCMonth(d.getUTCMonth() - n);
   return d.toISOString().slice(0, 10);
 };
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
+
+export type Result = "W" | "L" | "D" | "NC";
 
 export interface RatingPoint {
   date: string;
@@ -24,54 +31,70 @@ export interface RatingPoint {
   rd: number;
   change: number;
   opponent?: string;
-  opponentSlug?: string;
-  result?: "W" | "L" | "D";
+  result?: Result;
   method?: Method;
+}
+
+export interface Opponent {
+  slug: string | null; // set when the opponent has a CORNER. profile
+  name: string;
+  wikiUrl: string | null;
+  rating: number; // opponent's rating at the time (estimated for untracked opponents)
 }
 
 export interface BoutView {
   id: string;
+  no: number | null;
   date: string;
-  event: string;
-  city: string;
-  country: string;
-  division: string;
+  result: Result; // from the perspective of the fighter being viewed
   method: Method;
-  round?: number;
-  rounds: number;
+  round: number | null;
+  rounds: number | null;
+  time: string | null;
+  location: string;
+  country: string | null;
+  notes: string | null;
   titleFight: boolean;
-  /** from the perspective of the fighter being viewed */
-  result: "W" | "L" | "D";
-  opponent: { slug: string; name: string; country: string };
+  opponent: Opponent;
   ratingBefore: number;
   ratingAfter: number;
 }
 
-export interface Fighter extends Omit<SeedFighter, "seed"> {
+export interface Fighter {
+  slug: string;
   name: string;
+  nick?: string;
+  aliases: string[];
+  country: string;
   sex: "M" | "F";
+  dob: string | null;
   age: number | null;
-  status: "Active" | "Inactive" | "Retired";
+  stance: string | null;
+  height: number | null;
+  reach: number | null;
+  division: string;
+  titles: OrgCode[];
+  record: [w: number, l: number, d: number, ko: number];
+  nc: number;
+  status: "Active" | "Inactive";
   rating: number;
   rd: number;
   vol: number;
   history: RatingPoint[];
   bouts: BoutView[]; // newest first
-  form: ("W" | "L" | "D")[]; // last 5, newest first
+  form: Result[]; // last 5, newest first
   koPct: number;
   lastFight: string | null;
+  // Wikipedia
+  wikiUrl: string | null;
+  description: string | null;
+  story: string[];
+  image: WikiImage | null;
 }
-
-const STATUS_OVERRIDE: Record<string, Fighter["status"]> = {
-  "tyson-fury": "Retired",
-};
-const LAST_FIGHT_OVERRIDE: Record<string, string> = {
-  "errol-spence-jr": "2023-07-29",
-};
 
 const divIndex = (slug: string) => WEIGHT_CLASSES.findIndex((w) => w.slug === slug);
 
-function ageOn(dob: string | undefined, on: string) {
+function ageOn(dob: string | null | undefined, on: string) {
   if (!dob) return null;
   const a = new Date(dob);
   const b = new Date(on);
@@ -80,109 +103,200 @@ function ageOn(dob: string | undefined, on: string) {
   return y;
 }
 
-// ───────────────────────────────────────── build (runs once per server process)
+const METHODS: Method[] = ["KO", "TKO", "RTD", "UD", "SD", "MD", "PTS", "DQ", "TD"];
+function toMethod(result: Result, type: string): Method {
+  if (result === "NC") return "NC";
+  if (result === "D") return "Draw";
+  const t = type.toUpperCase().replace(/[^A-Z]/g, "");
+  return (METHODS.find((m) => m === t) ?? (t.startsWith("TKO") ? "TKO" : t.startsWith("KO") ? "KO" : "UD")) as Method;
+}
+
+const WORLD_TITLE = /\b(WBA|WBC|IBF|WBO)\b[^;]*\btitle/i;
+const SECONDARY = /inter-?continental|international|silver|youth|interim|regular|regional|european|commonwealth|british|continental|asia|latino|fecarbox|nabf|nabo|usba|oriental|pan|gold|minor|vacant\s+\w+\s+title/i;
+const isWorldTitle = (notes: string | null) => !!notes && notes.split(";").some((n) => WORLD_TITLE.test(n) && !SECONDARY.test(n));
+
+/**
+ * Estimated rating of an opponent who has no CORNER. profile. Fixed (not updated),
+ * based on how deep into the tracked fighter's career the bout came and what was at stake.
+ */
+export function stubRating(priorBouts: number, notes: string | null, rounds: number | null) {
+  let r = 1300 + 15 * Math.min(priorBouts, 20); // debut ≈ 1300 … 20+ fights in ≈ 1600
+  if (rounds !== null && rounds <= 6) r = Math.min(r, 1400);
+  if (notes && /title|eliminator/i.test(notes)) r = Math.max(r, 1550);
+  if (isWorldTitle(notes)) r = Math.max(r, 1700);
+  return r;
+}
+const STUB_RD = 120;
+const START: RatingState = { rating: 1400, rd: 250, vol: 0.06 };
+
+// ───────────────────────────────────────── build (once per build process)
+interface Ev {
+  date: string;
+  a: string; // tracked slug (whose table the row came from)
+  b: string | null; // tracked slug or null for an untracked opponent
+  bw: WikiBout; // row from A's table
+  stub: { name: string; wikiUrl: string | null };
+}
+
 function build() {
-  const bySlug = new Map(FIGHTERS.map((f) => [f.slug, f]));
+  const seedBySlug = new Map<string, SeedFighter>(FIGHTERS.map((f) => [f.slug, f]));
+  const slugs = [...new Set([...FIGHTERS.map((f) => f.slug), ...Object.keys(WIKI.fighters)])];
+
+  // identify tracked opponents by Wikipedia title or by name
+  const byWiki = new Map<string, string>();
+  const byName = new Map<string, string>();
+  for (const s of slugs) {
+    const w = WIKI.fighters[s];
+    const sf = seedBySlug.get(s);
+    if (w) {
+      byWiki.set(w.wiki, s);
+      byName.set(fold(w.name), s);
+      byName.set(fold(w.wiki.replace(/\s*\(.*\)$/, "")), s);
+    }
+    if (sf) {
+      byName.set(fold(`${sf.first} ${sf.last}`), s);
+      for (const al of sf.aliases ?? []) byName.set(fold(al), s);
+    }
+  }
+  const resolve = (b: WikiBout) => (b.opponentWiki && byWiki.get(b.opponentWiki)) || byName.get(fold(b.opponent)) || null;
+
+  // all bouts, de-duplicated when both fighters are tracked
+  const events: Ev[] = [];
+  const pairDates = new Map<string, string[]>();
+  for (const s of slugs) {
+    for (const bw of WIKI.fighters[s]?.bouts ?? []) {
+      const opp = resolve(bw);
+      if (opp === s) continue;
+      if (opp) {
+        const key = [s, opp].sort().join("|");
+        const seen = pairDates.get(key) ?? [];
+        if (seen.some((d) => Math.abs(days(d, bw.date)) <= 2)) continue;
+        pairDates.set(key, [...seen, bw.date]);
+      }
+      const wikiUrl = bw.opponentWiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(bw.opponentWiki.replace(/ /g, "_"))}` : null;
+      events.push({ date: bw.date, a: s, b: opp, bw, stub: { name: bw.opponent, wikiUrl } });
+    }
+  }
+  events.sort((x, y) => x.date.localeCompare(y.date) || (x.bw.no ?? 0) - (y.bw.no ?? 0));
+
   const state = new Map<string, RatingState>();
   const lastDate = new Map<string, string>();
   const lastDiv = new Map<string, string>();
-  const history = new Map<string, RatingPoint[]>();
-  const bouts = new Map<string, BoutView[]>();
+  const count = new Map<string, number>();
+  const history = new Map<string, RatingPoint[]>(slugs.map((s) => [s, []]));
+  const bouts = new Map<string, BoutView[]>(slugs.map((s) => [s, []]));
+  const nameOf = (s: string) => WIKI.fighters[s]?.name ?? (seedBySlug.get(s) ? `${seedBySlug.get(s)!.first} ${seedBySlug.get(s)!.last}` : s);
 
-  for (const f of FIGHTERS) {
-    state.set(f.slug, { ...DEFAULT_STATE, rating: f.seed, rd: 80 });
-    history.set(f.slug, []);
-    bouts.set(f.slug, []);
-  }
-
-  const sorted = [...BOUTS].sort((x, y) => x.date.localeCompare(y.date));
-  sorted.forEach((b: SeedBout, i) => {
-    for (const s of [b.a, b.b]) {
-      if (!bySlug.has(s)) throw new Error(`Unknown fighter in bout: ${s}`);
-      const prev = lastDiv.get(s) ?? bySlug.get(s)!.division;
-      // Moving up in weight: only part of the rating carries over.
-      if (divIndex(b.division) > divIndex(prev) && b.division !== "women") {
-        state.set(s, moveUpWeight(state.get(s)!));
-      }
-      if (history.get(s)!.length === 0) {
-        const st = state.get(s)!;
-        history.get(s)!.push({ date: monthsAgo(b.date, 6), rating: st.rating, rd: st.rd, change: 0 });
-      }
+  const enter = (s: string, date: string, division: string | null) => {
+    if (!state.has(s)) {
+      state.set(s, { ...START });
+      history.get(s)!.push({ date: monthsAgo(date, 1), rating: START.rating, rd: START.rd, change: 0 });
     }
-    const A0 = state.get(b.a)!;
-    const B0 = state.get(b.b)!;
+    const prev = lastDiv.get(s);
+    if (division && prev && divIndex(division) > divIndex(prev)) state.set(s, moveUpWeight(state.get(s)!));
+    if (division) lastDiv.set(s, division);
+  };
+
+  for (const ev of events) {
+    const { bw } = ev;
+    const method = toMethod(bw.result, bw.type);
+    enter(ev.a, ev.date, bw.division);
+    if (ev.b) enter(ev.b, ev.date, bw.division);
+
+    const A0 = state.get(ev.a)!;
+    const priorA = count.get(ev.a) ?? 0;
+    const B0: RatingState = ev.b ? state.get(ev.b)! : { rating: stubRating(priorA, bw.notes, bw.rounds), rd: STUB_RD, vol: 0.06 };
+    const outcome = bw.result === "W" ? "A" : bw.result === "L" ? "B" : bw.result === "D" ? "Draw" : "NC";
     const out = rateBout({
       a: A0,
       b: B0,
-      outcome: b.winner === "Draw" ? "Draw" : b.winner,
-      method: b.method,
-      daysSinceLastA: lastDate.has(b.a) ? days(lastDate.get(b.a)!, b.date) : 0,
-      daysSinceLastB: lastDate.has(b.b) ? days(lastDate.get(b.b)!, b.date) : 0,
+      outcome,
+      method,
+      daysSinceLastA: lastDate.has(ev.a) ? days(lastDate.get(ev.a)!, ev.date) : 0,
+      daysSinceLastB: ev.b && lastDate.has(ev.b) ? days(lastDate.get(ev.b)!, ev.date) : 0,
     });
 
-    const id = `${b.date}-${b.a}-${b.b}`;
-    const side = (me: string, opp: string, before: RatingState, after: RatingState, res: "W" | "L" | "D") => {
-      const o = bySlug.get(opp)!;
-      history.get(me)!.push({
-        date: b.date,
-        rating: after.rating,
-        rd: after.rd,
-        change: after.rating - before.rating,
-        opponent: `${o.first} ${o.last}`,
-        opponentSlug: opp,
-        result: res,
-        method: b.method,
-      });
+    const titleFight = isWorldTitle(bw.notes);
+    const record = (me: string, oppName: string, oppSlug: string | null, oppWiki: string | null, oppRating: number, before: RatingState, after: RatingState, res: Result) => {
+      history.get(me)!.push({ date: ev.date, rating: after.rating, rd: after.rd, change: after.rating - before.rating, opponent: oppName, result: res, method });
       bouts.get(me)!.unshift({
-        id,
-        date: b.date,
-        event: b.event,
-        city: b.city,
-        country: b.country,
-        division: b.division,
-        method: b.method,
-        round: b.round,
-        rounds: b.rounds,
-        titleFight: !!b.titleFight,
+        id: `${ev.date}-${ev.a}-${ev.b ?? fold(ev.stub.name).replace(/ /g, "-")}`,
+        no: me === ev.a ? bw.no : null,
+        date: ev.date,
         result: res,
-        opponent: { slug: opp, name: `${o.first} ${o.last}`, country: o.country },
+        method,
+        round: bw.round,
+        rounds: bw.rounds,
+        time: bw.time,
+        location: bw.location,
+        country: bw.country,
+        notes: bw.notes,
+        titleFight,
+        opponent: { slug: oppSlug, name: oppName, wikiUrl: oppWiki, rating: oppRating },
         ratingBefore: before.rating,
         ratingAfter: after.rating,
       });
       state.set(me, after);
-      lastDate.set(me, b.date);
-      lastDiv.set(me, b.division);
+      lastDate.set(me, ev.date);
+      count.set(me, (count.get(me) ?? 0) + 1);
     };
-    const rA = b.winner === "Draw" ? "D" : b.winner === "A" ? "W" : "L";
-    const rB = rA === "W" ? "L" : rA === "L" ? "W" : "D";
-    side(b.a, b.b, A0, out.a, rA);
-    side(b.b, b.a, B0, out.b, rB);
-    void i;
-  });
 
-  const fighters: Fighter[] = FIGHTERS.map(({ seed, ...f }) => {
-    const st = state.get(f.slug)!;
-    const lf = LAST_FIGHT_OVERRIDE[f.slug] ?? lastDate.get(f.slug) ?? null;
-    let status: Fighter["status"] = STATUS_OVERRIDE[f.slug] ?? "Active";
-    if (status === "Active" && LAST_FIGHT_OVERRIDE[f.slug] && days(lf!, AS_OF) > 548) status = "Inactive";
-    const hist = history.get(f.slug)!;
-    if (hist.length === 0) hist.push({ date: monthsAgo(AS_OF, 12), rating: seed, rd: 80, change: 0 });
+    const flip: Record<Result, Result> = { W: "L", L: "W", D: "D", NC: "NC" };
+    const aWiki = WIKI.fighters[ev.a]?.url ?? null;
+    if (ev.b) {
+      const bWiki = WIKI.fighters[ev.b]?.url ?? null;
+      record(ev.a, nameOf(ev.b), ev.b, bWiki, B0.rating, A0, out.a, bw.result);
+      record(ev.b, nameOf(ev.a), ev.a, aWiki, A0.rating, B0, out.b, flip[bw.result]);
+    } else {
+      record(ev.a, ev.stub.name, null, ev.stub.wikiUrl, B0.rating, A0, out.a, bw.result);
+    }
+  }
+
+  const fighters: Fighter[] = slugs.map((s) => {
+    const w = WIKI.fighters[s];
+    const sf = seedBySlug.get(s);
+    const fb = bouts.get(s)!;
+    const st = state.get(s) ?? { rating: sf?.seed ?? 1500, rd: 200, vol: 0.06 };
+    const hist = history.get(s)!;
+    if (hist.length === 0) hist.push({ date: monthsAgo(AS_OF, 12), rating: st.rating, rd: st.rd, change: 0 });
     hist.push({ date: AS_OF, rating: st.rating, rd: st.rd, change: 0 });
-    const fb = bouts.get(f.slug)!;
+
+    const wins = fb.filter((b) => b.result === "W");
+    const record: Fighter["record"] = fb.length
+      ? [wins.length, fb.filter((b) => b.result === "L").length, fb.filter((b) => b.result === "D").length, wins.filter((b) => ["KO", "TKO", "RTD"].includes(b.method)).length]
+      : sf?.record ?? [0, 0, 0, 0];
+    const lastFight = fb[0]?.date ?? null;
+    const titles = (w ? w.titles : (sf?.titles ?? [])).filter((t): t is OrgCode => ORGANIZATIONS.some((o) => o.code === t));
+
     return {
-      ...f,
-      name: `${f.first} ${f.last}`,
-      sex: f.sex ?? "M",
-      age: ageOn(f.dob, AS_OF),
-      status,
+      slug: s,
+      name: w?.name ?? `${sf!.first} ${sf!.last}`,
+      nick: sf?.nick ?? w?.nickname,
+      aliases: sf?.aliases ?? [],
+      country: sf?.country ?? w?.country ?? "",
+      sex: w?.sex ?? sf?.sex ?? "M",
+      dob: w?.dob ?? sf?.dob ?? null,
+      age: ageOn(w?.dob ?? sf?.dob, AS_OF),
+      stance: w?.stance ?? sf?.stance ?? null,
+      height: w?.heightCm ?? sf?.height ?? null,
+      reach: w?.reachCm ?? sf?.reach ?? null,
+      division: w?.division ?? sf!.division,
+      titles,
+      record,
+      nc: fb.filter((b) => b.result === "NC").length,
+      status: lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
       rating: st.rating,
       rd: st.rd,
       vol: st.vol,
       history: hist,
       bouts: fb,
-      form: fb.slice(0, 5).map((x) => x.result),
-      koPct: f.record[0] ? Math.round((f.record[3] / f.record[0]) * 100) : 0,
-      lastFight: lf,
+      form: fb.filter((b) => b.result !== "NC").slice(0, 5).map((b) => b.result),
+      koPct: record[0] ? Math.round((record[3] / record[0]) * 100) : 0,
+      lastFight,
+      wikiUrl: w?.url ?? null,
+      description: w?.description ?? null,
+      story: (w?.story ?? []).map((p) => p.replace(/,?\s*pronounced\s*;/g, ";").replace(/,?\s*pronounced\s*,?/g, "").replace(/\(\s*[;,]\s*/g, "(").replace(/\s+([;,.])/g, "$1")),
+      image: w?.image ?? null,
     };
   });
 
@@ -220,7 +334,10 @@ export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
   const list = pool(key);
   const now = [...list].sort((a, b) => b.rating - a.rating);
   const past = monthsAgo(AS_OF, 6);
-  const before = [...list].sort((a, b) => ratingAt(b, past) - ratingAt(a, past)).map((f) => f.slug);
+  const before = list
+    .filter((f) => f.history[0].date <= past)
+    .sort((a, b) => ratingAt(b, past) - ratingAt(a, past))
+    .map((f) => f.slug);
   return now.slice(0, limit).map((f, i) => {
     const prev = before.indexOf(f.slug);
     return { rank: i + 1, movement: prev === -1 ? null : prev - i, fighter: f };
@@ -230,6 +347,7 @@ export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
 export function getBiggestMovers(n = 6) {
   const from = monthsAgo(AS_OF, 12);
   return DB.fighters
+    .filter((f) => f.status === "Active")
     .map((f) => ({ fighter: f, change: f.rating - ratingAt(f, from) }))
     .filter((x) => Math.abs(x.change) >= 1)
     .sort((a, b) => Math.abs(b.change) - Math.abs(a.change))
@@ -238,37 +356,31 @@ export function getBiggestMovers(n = 6) {
 
 export function getChampions() {
   return DB.fighters
-    .filter((f) => f.titles?.length && f.status === "Active")
+    .filter((f) => f.titles.length)
     .sort((a, b) => (a.sex === b.sex ? divIndex(b.division) - divIndex(a.division) : a.sex === "M" ? -1 : 1));
 }
 
-export function getUpcoming() {
-  return UPCOMING.map((u) => {
-    const a = DB.bySlug.get(u.a)!;
-    const b = DB.bySlug.get(u.b)!;
-    const pA = winProbability({ rating: a.rating, rd: a.rd, vol: a.vol }, { rating: b.rating, rd: b.rd, vol: b.vol });
-    // stars: combined quality of both fighters, 1–5
-    const combined = (a.rating + b.rating) / 2;
-    const stars = Math.max(1, Math.min(5, Math.round((combined - 1600) / 50)));
-    return { ...u, id: `${u.date}-${u.a}-${u.b}`, fighterA: a, fighterB: b, pA, stars };
-  });
+/** Hypothetical #1 vs #2 matchups per division, by rating. */
+export function getDreamFights() {
+  return WEIGHT_CLASSES.flatMap((w) => {
+    const top = getRankings(w.slug, 2).map((r) => r.fighter);
+    if (top.length < 2) return [];
+    const [a, b] = top;
+    const pA = winProbability(a, b);
+    const stars = Math.max(1, Math.min(5, Math.round(((a.rating + b.rating) / 2 - 1550) / 60)));
+    return [{ id: `${w.slug}-${a.slug}-${b.slug}`, division: w.name, a, b, pA, stars }];
+  }).sort((x, y) => y.stars - x.stars || (y.a.rating + y.b.rating) - (x.a.rating + x.b.rating));
 }
 
+export { compareFighters };
 export function compare(aSlug: string, bSlug: string) {
   const a = getFighter(aSlug);
   const b = getFighter(bSlug);
   if (!a || !b) return null;
-  const pA = winProbability({ rating: a.rating, rd: a.rd, vol: a.vol }, { rating: b.rating, rd: b.rd, vol: b.vol });
-  const oppsA = new Map(a.bouts.map((x) => [x.opponent.slug, x]));
-  const common = b.bouts
-    .filter((x) => oppsA.has(x.opponent.slug) && x.opponent.slug !== a.slug)
-    .map((x) => ({ opponent: x.opponent, a: oppsA.get(x.opponent.slug)!, b: x }));
-  const h2h = a.bouts.filter((x) => x.opponent.slug === b.slug);
-  return { a, b, pA, common, h2h };
+  return compareFighters(a, b);
 }
 
-export const divisionName = (slug: string) =>
-  slug === "p4p" ? "Pound-for-Pound" : WEIGHT_CLASSES.find((w) => w.slug === slug)?.name ?? slug;
+export { divisionName };
 
 /** Lightweight index for the ⌘K palette (sent to the client). */
 export function searchIndex() {
@@ -278,7 +390,7 @@ export function searchIndex() {
       href: `/fighters/${f.slug}`,
       label: f.name,
       sub: `${divisionName(f.division)} · ${f.country}`,
-      terms: [f.name, f.nick ?? "", ...(f.aliases ?? [])].join(" ").toLowerCase(),
+      terms: [f.name, f.nick ?? "", ...f.aliases].join(" ").toLowerCase(),
     })),
     ...WEIGHT_CLASSES.map((w) => ({
       kind: "division" as const,
@@ -293,10 +405,16 @@ export type SearchItem = ReturnType<typeof searchIndex>[number];
 
 export const getOrganization = (code: string) => ORGANIZATIONS.find((o) => o.code === code.toUpperCase()) ?? null;
 
-/** Champion of one organization in every division (null = vacant / not in dataset). */
+/** Champion of one organization in every division (null = vacant / not tracked). */
 export function getOrgChampions(code: OrgCode) {
-  return WEIGHT_CLASSES.map((w) => ({
-    division: w,
-    champion: DB.fighters.find((f) => f.division === w.slug && f.status === "Active" && f.titles?.includes(code)) ?? null,
-  })).reverse();
+  return WEIGHT_CLASSES.filter((w) => w.sex === "M")
+    .map((w) => ({
+      division: w,
+      champion: DB.fighters.find((f) => f.division === w.slug && f.titles.includes(code)) ?? null,
+    }))
+    .reverse();
+}
+
+export function getWomenChampions(code: OrgCode) {
+  return DB.fighters.filter((f) => f.sex === "F" && f.titles.includes(code));
 }

@@ -29,6 +29,13 @@ export default function Methodology() {
               distance from the baseline, and their RD rises.
             </li>
           </ul>
+          <h2 className="font-display text-2xl uppercase text-white">Full careers</h2>
+          <p>
+            Every professional bout on a fighter’s Wikipedia record is replayed in date order. When both fighters have a CORNER.
+            profile, both ratings update. Opponents without a profile get a fixed estimated rating: about 1300 for a debut opponent,
+            rising with each fight of the tracked boxer’s career to about 1600 after 20 fights, capped at 1400 for bouts scheduled for
+            six rounds or fewer, at least 1550 for any title or eliminator bout and at least 1700 for a WBA, WBC, IBF or WBO world title fight.
+          </p>
           <h2 className="font-display text-2xl uppercase text-white">Win probability</h2>
           <p>
             Head-to-head odds use the expected-score formula with both fighters’ RDs combined, so two uncertain ratings give a

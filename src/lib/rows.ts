@@ -17,5 +17,6 @@ export const toRows = (rows: RankingRow[]): TableRow[] =>
     rating: f.rating,
     rd: f.rd,
     form: f.form,
-    titles: f.titles ?? [],
+    titles: f.titles,
+    image: f.image?.src ?? null,
   }));

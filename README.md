@@ -2,8 +2,9 @@
 
 World boxing ratings & rankings — Next.js 16 · TypeScript · Tailwind 4 · TanStack Table · Recharts · Supabase (PostgreSQL).
 
-> **Demo data:** `src/data/seed.ts` is a small hand-entered dataset (≈40 fighters, 24 notable bouts, frozen at 30 Sep 2025).
-> Records and titles are **not verified**, and the schedule fixtures are fictional. Replace it with real data before launch.
+> **Data:** fighter records, bios, titles and photos are imported from English Wikipedia / Wikimedia Commons
+> (`npm run import:wiki` → `src/data/wiki.json`, `public/img/fighters/`). Text is CC BY-SA 4.0; each photo keeps its own
+> licence and is credited on the profile. Roster = `src/data/seed.ts` + every current WBA/WBC/IBF/WBO champion.
 
 ## Run
 
@@ -25,8 +26,9 @@ npm run dev        # http://localhost:3000
 | Path | What |
 |---|---|
 | `src/lib/rating/glicko2.ts` | Glicko-2 + boxing modifiers (KO ×1.15, UD ×1.0, SD/MD ×0.85, inactivity → RD grows, move-up carry 88%) |
-| `src/lib/data.ts` | Data layer: replays all bouts through the rating engine and exposes rankings, movers, champions, compare. **Swap this for Supabase queries** and the pages stay as they are. |
-| `src/app/` | Pages: `/`, `/rankings/[division]`, `/fighters/[slug]`, `/compare?a=&b=`, `/schedule`, `/methodology` |
+| `scripts/import-wikipedia.mjs` | Wikipedia/Commons importer (polite, cached, retries on rate limits) |
+| `src/lib/data.ts` | Data layer: replays every career bout from `wiki.json` through the rating engine and exposes rankings, movers, champions, compare. **Swap this for Supabase queries** and the pages stay as they are. |
+| `src/app/` | Pages: `/`, `/rankings/[division]`, `/fighters/[slug]`, `/compare?a=&b=`, `/matchups`, `/methodology` |
 | `/organizations` | The four sanctioning bodies (WBA, WBC, IBF, WBO) and their champions; `ORGANIZATIONS` in `src/data/seed.ts` |
 | `src/components/` | Logo, ⌘K search, rankings table (filters: region, prospects ≤25, champions), rating chart |
 | `supabase/migrations/0001_init.sql` | Full schema: fighters, aliases, events, bouts, judges' scores, titles/reigns, rating history, snapshots, user predictions/rankings, `pg_trgm` search, W-L-D trigger, inactivity job, RLS |
