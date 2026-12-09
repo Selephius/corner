@@ -38,6 +38,44 @@ export const WEIGHT_CLASSES: WeightClass[] = [
   { slug: "women", name: "Women (all weights)", limitLb: null, sex: "F" },
 ];
 
+/** Sanctioning bodies tracked by CORNER. — the four majors only, for now. */
+export const ORGANIZATIONS = [
+  {
+    code: "WBA",
+    name: "World Boxing Association",
+    founded: 1921,
+    foundedNote: "as the NBA; renamed 1962",
+    notes: "Oldest of the four major bodies; awards multiple belt tiers.",
+    color: "#d4a72c",
+  },
+  {
+    code: "WBC",
+    name: "World Boxing Council",
+    founded: 1963,
+    foundedNote: null,
+    notes: "Known for its green and gold belt and high profile among major stars.",
+    color: "#22a55a",
+  },
+  {
+    code: "IBF",
+    name: "International Boxing Federation",
+    founded: 1983,
+    foundedNote: "formed from the USBA",
+    notes: "Recognized as a major body in the 1980s; known for strict mandatory title defenses.",
+    color: "#e5262d",
+  },
+  {
+    code: "WBO",
+    name: "World Boxing Organization",
+    founded: 1988,
+    foundedNote: null,
+    notes: "Youngest of the four major sanctioning bodies; gained full major status in the 2000s.",
+    color: "#3b82f6",
+  },
+] as const;
+
+export type OrgCode = (typeof ORGANIZATIONS)[number]["code"];
+
 export interface SeedFighter {
   slug: string;
   first: string;
@@ -52,14 +90,14 @@ export interface SeedFighter {
   division: string; // weight class slug
   record: [w: number, l: number, d: number, ko: number];
   seed: number; // starting rating before the first seeded bout
-  titles?: string[]; // e.g. "WBC"
+  titles?: OrgCode[]; // belts held (major four only)
   aliases?: string[];
 }
 
 // prettier-ignore
 export const FIGHTERS: SeedFighter[] = [
   // Heavyweight
-  { slug: "oleksandr-usyk", first: "Oleksandr", last: "Usyk", country: "UA", dob: "1987-01-17", stance: "Southpaw", height: 191, reach: 198, division: "heavyweight", record: [24, 0, 0, 15], seed: 1880, titles: ["WBC", "WBA", "IBF", "WBO", "RING"], aliases: ["Aleksandr Usyk", "Alexander Usyk"] },
+  { slug: "oleksandr-usyk", first: "Oleksandr", last: "Usyk", country: "UA", dob: "1987-01-17", stance: "Southpaw", height: 191, reach: 198, division: "heavyweight", record: [24, 0, 0, 15], seed: 1880, titles: ["WBC", "WBA", "IBF", "WBO"], aliases: ["Aleksandr Usyk", "Alexander Usyk"] },
   { slug: "daniel-dubois", first: "Daniel", last: "Dubois", nick: "Dynamite", country: "GB", dob: "1997-09-06", stance: "Orthodox", height: 196, reach: 198, division: "heavyweight", record: [22, 3, 0, 21], seed: 1700 },
   { slug: "joseph-parker", first: "Joseph", last: "Parker", country: "NZ", dob: "1992-01-09", stance: "Orthodox", height: 193, reach: 193, division: "heavyweight", record: [36, 3, 0, 24], seed: 1720 },
   { slug: "tyson-fury", first: "Tyson", last: "Fury", nick: "The Gypsy King", country: "GB", dob: "1988-08-12", stance: "Orthodox", height: 206, reach: 216, division: "heavyweight", record: [34, 2, 1, 24], seed: 1830 },
@@ -67,15 +105,15 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "agit-kabayel", first: "Agit", last: "Kabayel", country: "DE", dob: "1992-09-28", stance: "Orthodox", height: 191, reach: 203, division: "heavyweight", record: [26, 0, 0, 18], seed: 1690 },
   { slug: "zhilei-zhang", first: "Zhilei", last: "Zhang", nick: "Big Bang", country: "CN", dob: "1983-05-02", stance: "Southpaw", height: 198, reach: 208, division: "heavyweight", record: [27, 3, 1, 22], seed: 1720 },
   // Cruiserweight
-  { slug: "jai-opetaia", first: "Jai", last: "Opetaia", country: "AU", dob: "1995-02-16", stance: "Southpaw", height: 189, reach: 191, division: "cruiserweight", record: [27, 0, 0, 21], seed: 1760, titles: ["IBF", "RING"] },
+  { slug: "jai-opetaia", first: "Jai", last: "Opetaia", country: "AU", dob: "1995-02-16", stance: "Southpaw", height: 189, reach: 191, division: "cruiserweight", record: [27, 0, 0, 21], seed: 1760, titles: ["IBF"] },
   { slug: "gilberto-ramirez", first: "Gilberto", last: "Ramírez", nick: "Zurdo", country: "MX", dob: "1991-06-19", stance: "Southpaw", height: 189, reach: 197, division: "cruiserweight", record: [47, 1, 0, 30], seed: 1700, aliases: ["Gilberto Ramirez"] },
   // Light heavyweight
-  { slug: "dmitry-bivol", first: "Dmitry", last: "Bivol", country: "RU", dob: "1990-12-18", stance: "Orthodox", height: 183, reach: 183, division: "light-heavyweight", record: [24, 1, 0, 12], seed: 1800, titles: ["WBA", "WBC", "IBF", "WBO", "RING"], aliases: ["Dmitrii Bivol"] },
+  { slug: "dmitry-bivol", first: "Dmitry", last: "Bivol", country: "RU", dob: "1990-12-18", stance: "Orthodox", height: 183, reach: 183, division: "light-heavyweight", record: [24, 1, 0, 12], seed: 1800, titles: ["WBA", "WBC", "IBF", "WBO"], aliases: ["Dmitrii Bivol"] },
   { slug: "artur-beterbiev", first: "Artur", last: "Beterbiev", country: "CA", dob: "1985-01-21", stance: "Orthodox", height: 182, reach: 185, division: "light-heavyweight", record: [20, 1, 0, 20], seed: 1820 },
   { slug: "david-benavidez", first: "David", last: "Benavidez", nick: "El Monstruo", country: "US", dob: "1996-12-17", stance: "Orthodox", height: 188, reach: 188, division: "light-heavyweight", record: [30, 0, 0, 24], seed: 1790 },
   // Super middleweight
   { slug: "saul-alvarez", first: "Saúl", last: "Álvarez", nick: "Canelo", country: "MX", dob: "1990-07-18", stance: "Orthodox", height: 173, reach: 179, division: "super-middleweight", record: [63, 3, 2, 39], seed: 1840, aliases: ["Canelo Alvarez", "Saul Alvarez"] },
-  { slug: "terence-crawford", first: "Terence", last: "Crawford", nick: "Bud", country: "US", dob: "1987-09-28", stance: "Switch", height: 173, reach: 188, division: "super-middleweight", record: [42, 0, 0, 31], seed: 1850, titles: ["WBC", "WBA", "IBF", "WBO", "RING"] },
+  { slug: "terence-crawford", first: "Terence", last: "Crawford", nick: "Bud", country: "US", dob: "1987-09-28", stance: "Switch", height: 173, reach: 188, division: "super-middleweight", record: [42, 0, 0, 31], seed: 1850, titles: ["WBC", "WBA", "IBF", "WBO"] },
   { slug: "christian-mbilli", first: "Christian", last: "Mbilli", nick: "Solide", country: "FR", dob: "1995-04-26", stance: "Orthodox", height: 172, reach: 180, division: "super-middleweight", record: [28, 0, 0, 23], seed: 1680 },
   // Middleweight
   { slug: "janibek-alimkhanuly", first: "Janibek", last: "Alimkhanuly", nick: "Qazaq Style", country: "KZ", dob: "1993-04-01", stance: "Southpaw", height: 183, reach: 185, division: "middleweight", record: [16, 0, 0, 11], seed: 1720, titles: ["IBF", "WBO"] },
@@ -89,7 +127,7 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "errol-spence-jr", first: "Errol", last: "Spence Jr.", nick: "The Truth", country: "US", dob: "1990-03-22", stance: "Southpaw", height: 177, reach: 183, division: "welterweight", record: [28, 1, 0, 22], seed: 1800 },
   { slug: "brian-norman-jr", first: "Brian", last: "Norman Jr.", country: "US", dob: "2000-10-08", stance: "Orthodox", height: 175, reach: 178, division: "welterweight", record: [27, 0, 0, 21], seed: 1690, titles: ["WBO"] },
   // Super lightweight
-  { slug: "teofimo-lopez", first: "Teofimo", last: "López", nick: "The Takeover", country: "US", dob: "1997-07-30", stance: "Orthodox", height: 173, reach: 175, division: "super-lightweight", record: [22, 1, 0, 13], seed: 1730, titles: ["WBO", "RING"], aliases: ["Teofimo Lopez"] },
+  { slug: "teofimo-lopez", first: "Teofimo", last: "López", nick: "The Takeover", country: "US", dob: "1997-07-30", stance: "Orthodox", height: 173, reach: 175, division: "super-lightweight", record: [22, 1, 0, 13], seed: 1730, titles: ["WBO"], aliases: ["Teofimo Lopez"] },
   // Lightweight
   { slug: "shakur-stevenson", first: "Shakur", last: "Stevenson", country: "US", dob: "1997-06-28", stance: "Southpaw", height: 173, reach: 173, division: "lightweight", record: [24, 0, 0, 11], seed: 1790, titles: ["WBC"] },
   { slug: "gervonta-davis", first: "Gervonta", last: "Davis", nick: "Tank", country: "US", dob: "1994-11-07", stance: "Southpaw", height: 166, reach: 171, division: "lightweight", record: [30, 0, 1, 28], seed: 1800, titles: ["WBA"] },
@@ -100,7 +138,7 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "rafael-espinoza", first: "Rafael", last: "Espinoza", country: "MX", dob: "1994-04-14", stance: "Orthodox", height: 185, reach: 188, division: "featherweight", record: [26, 0, 0, 22], seed: 1700, titles: ["WBO"] },
   { slug: "nick-ball", first: "Nick", last: "Ball", country: "GB", dob: "1997-02-02", stance: "Orthodox", height: 157, reach: 160, division: "featherweight", record: [22, 0, 1, 13], seed: 1680, titles: ["WBA"] },
   // Super bantamweight
-  { slug: "naoya-inoue", first: "Naoya", last: "Inoue", nick: "The Monster", country: "JP", dob: "1993-04-10", stance: "Orthodox", height: 165, reach: 171, division: "super-bantamweight", record: [31, 0, 0, 27], seed: 1860, titles: ["WBC", "WBA", "IBF", "WBO", "RING"] },
+  { slug: "naoya-inoue", first: "Naoya", last: "Inoue", nick: "The Monster", country: "JP", dob: "1993-04-10", stance: "Orthodox", height: 165, reach: 171, division: "super-bantamweight", record: [31, 0, 0, 27], seed: 1860, titles: ["WBC", "WBA", "IBF", "WBO"] },
   { slug: "stephen-fulton", first: "Stephen", last: "Fulton Jr.", nick: "Cool Boy Steph", country: "US", dob: "1994-07-17", stance: "Orthodox", height: 168, reach: 179, division: "featherweight", record: [23, 1, 0, 8], seed: 1760 },
   { slug: "marlon-tapales", first: "Marlon", last: "Tapales", nick: "Nightmare", country: "PH", dob: "1992-03-23", stance: "Southpaw", height: 163, reach: 165, division: "super-bantamweight", record: [37, 4, 0, 19], seed: 1700 },
   { slug: "luis-nery", first: "Luis", last: "Nery", nick: "Pantera", country: "MX", dob: "1994-12-12", stance: "Southpaw", height: 165, reach: 168, division: "super-bantamweight", record: [35, 2, 0, 27], seed: 1700 },
@@ -108,7 +146,7 @@ export const FIGHTERS: SeedFighter[] = [
   // Bantamweight
   { slug: "junto-nakatani", first: "Junto", last: "Nakatani", nick: "Big Bang", country: "JP", dob: "1998-01-02", stance: "Southpaw", height: 171, reach: 177, division: "bantamweight", record: [31, 0, 0, 24], seed: 1790, titles: ["WBC", "IBF"] },
   // Super flyweight
-  { slug: "jesse-rodriguez", first: "Jesse", last: "Rodríguez", nick: "Bam", country: "US", dob: "2000-01-20", stance: "Southpaw", height: 163, reach: 166, division: "super-flyweight", record: [22, 0, 0, 15], seed: 1780, titles: ["WBC", "WBO", "RING"], aliases: ["Jesse Rodriguez", "Bam Rodriguez"] },
+  { slug: "jesse-rodriguez", first: "Jesse", last: "Rodríguez", nick: "Bam", country: "US", dob: "2000-01-20", stance: "Southpaw", height: 163, reach: 166, division: "super-flyweight", record: [22, 0, 0, 15], seed: 1780, titles: ["WBC", "WBO"], aliases: ["Jesse Rodriguez", "Bam Rodriguez"] },
   // Minimumweight
   { slug: "oscar-collazo", first: "Oscar", last: "Collazo", country: "PR", dob: "1997-01-19", stance: "Southpaw", height: 160, reach: 163, division: "minimumweight", record: [12, 0, 0, 9], seed: 1680, titles: ["WBO", "WBA"] },
   // Women

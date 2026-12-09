@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, FormDots, Movement, Stars, flag, fmtDate, record } from "@/components/ui";
+import { Belts, Card, FormDots, Movement, Stars, flag, fmtDate, record } from "@/components/ui";
 import { divisionName, getBiggestMovers, getChampions, getRankings, getUpcoming } from "@/lib/data";
 
 export default function Home() {
@@ -85,17 +85,13 @@ export default function Home() {
         </div>
       </div>
 
-      <Card title="Current champions">
+      <Card title="Current champions" href="/organizations">
         <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
           {champs.map((f) => (
             <Link key={f.slug} href={`/fighters/${f.slug}`} className="bg-panel p-4 hover:bg-panel-2">
               <div className="text-xs uppercase tracking-wider text-mute">{divisionName(f.division)}</div>
               <div className="mt-1 font-semibold">{flag(f.country)} {f.name}</div>
-              <div className="mt-2 flex flex-wrap gap-1">
-                {f.titles!.map((t) => (
-                  <span key={t} className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">{t}</span>
-                ))}
-              </div>
+              <div className="mt-2"><Belts titles={f.titles} /></div>
             </Link>
           ))}
         </div>

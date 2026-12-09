@@ -69,3 +69,31 @@ export const fmtDate = (iso: string) =>
 export const record = (r: [number, number, number, number]) => `${r[0]}-${r[1]}-${r[2]}`;
 
 export const methodLabel = (m: string, round?: number) => (round ? `${m} R${round}` : m);
+
+const ORG_COLORS: Record<string, string> = { WBA: "#d4a72c", WBC: "#22a55a", IBF: "#e5262d", WBO: "#3b82f6" };
+
+/** Belt badge in the organization's color. Four belts collapse into one "Undisputed" badge. */
+export function Belts({ titles, size = "sm", long = false }: { titles?: string[]; size?: "sm" | "md"; long?: boolean }) {
+  if (!titles?.length) return null;
+  const cls = size === "md" ? "px-2 py-0.5 text-xs" : "px-1.5 py-0.5 text-[10px]";
+  if (titles.length === 4)
+    return (
+      <span className={`inline-flex rounded font-bold uppercase tracking-wide text-ink ${cls}`} style={{ background: "linear-gradient(90deg,#d4a72c,#22a55a,#e5262d,#3b82f6)" }}>
+        Undisputed
+      </span>
+    );
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      {titles.map((t) => (
+        <span
+          key={t}
+          className={`rounded font-bold ${cls}`}
+          style={{ color: ORG_COLORS[t] ?? "#fbbf24", background: `${ORG_COLORS[t] ?? "#fbbf24"}22`, boxShadow: `inset 0 0 0 1px ${ORG_COLORS[t] ?? "#fbbf24"}55` }}
+        >
+          {t}
+          {long ? " champion" : ""}
+        </span>
+      ))}
+    </span>
+  );
+}

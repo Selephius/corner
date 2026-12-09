@@ -3,11 +3,12 @@
  * swap these functions for Supabase queries (see supabase/migrations) later —
  * pages only talk to this module.
  */
-import { BOUTS, DATA_AS_OF, FIGHTERS, UPCOMING, WEIGHT_CLASSES, type SeedBout, type SeedFighter } from "@/data/seed";
+import { BOUTS, DATA_AS_OF, FIGHTERS, ORGANIZATIONS, type OrgCode, UPCOMING, WEIGHT_CLASSES, type SeedBout, type SeedFighter } from "@/data/seed";
 import { DEFAULT_STATE, moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
 
 export const AS_OF = DATA_AS_OF;
-export { WEIGHT_CLASSES };
+export { WEIGHT_CLASSES, ORGANIZATIONS };
+export type { OrgCode };
 
 const DAY = 86_400_000;
 const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / DAY;
@@ -289,3 +290,13 @@ export function searchIndex() {
   ];
 }
 export type SearchItem = ReturnType<typeof searchIndex>[number];
+
+export const getOrganization = (code: string) => ORGANIZATIONS.find((o) => o.code === code.toUpperCase()) ?? null;
+
+/** Champion of one organization in every division (null = vacant / not in dataset). */
+export function getOrgChampions(code: OrgCode) {
+  return WEIGHT_CLASSES.map((w) => ({
+    division: w,
+    champion: DB.fighters.find((f) => f.division === w.slug && f.status === "Active" && f.titles?.includes(code)) ?? null,
+  })).reverse();
+}

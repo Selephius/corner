@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RatingChart } from "@/components/RatingChart";
-import { Card, FormDots, flag, fmtDate, methodLabel } from "@/components/ui";
+import { Belts, Card, FormDots, flag, fmtDate, methodLabel } from "@/components/ui";
 import { divisionName, getFighter, getFighters, getRankings } from "@/lib/data";
 
 export const generateStaticParams = () => getFighters().map((f) => ({ slug: f.slug }));
@@ -42,11 +42,7 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
           </div>
           <h1 className="font-display text-5xl uppercase leading-none md:text-6xl">{f.name}</h1>
           {f.nick && <div className="mt-1 text-lg text-mute">“{f.nick}”</div>}
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {f.titles?.map((t) => (
-              <span key={t} className="rounded bg-amber-400/15 px-2 py-0.5 text-xs font-bold text-amber-300">{t} champion</span>
-            ))}
-          </div>
+          <div className="mt-3"><Belts titles={f.titles} size="md" long /></div>
         </div>
         <div className="flex gap-6 md:text-right">
           <div>

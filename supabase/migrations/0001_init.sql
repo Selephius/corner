@@ -25,7 +25,11 @@ create table organizations (
   id smallserial primary key,
   code text unique not null,           -- 'WBC'
   name text not null,
-  is_major boolean not null default false
+  founded_year smallint,
+  founded_note text,
+  notes text,
+  color text,                           -- hex, for belt badges
+  is_active boolean not null default true  -- only active orgs are shown / recognised
 );
 
 -- ───────────────────────────── fighters
@@ -295,8 +299,9 @@ insert into weight_classes (slug, name, limit_lb, sort_order) values
  ('light-heavyweight','Light Heavyweight',175,15), ('cruiserweight','Cruiserweight',200,16),
  ('heavyweight','Heavyweight',null,17);
 
-insert into organizations (code, name, is_major) values
- ('WBC','World Boxing Council',true), ('WBA','World Boxing Association',true),
- ('IBF','International Boxing Federation',true), ('WBO','World Boxing Organization',true),
- ('RING','The Ring',true), ('IBO','International Boxing Organization',false),
- ('CUBP','Česká unie boxu profesionálů',false);
+-- Phase 1: the four major sanctioning bodies only.
+insert into organizations (code, name, founded_year, founded_note, notes, color) values
+ ('WBA','World Boxing Association',1921,'as the NBA; renamed 1962','Oldest of the four major bodies; awards multiple belt tiers.','#d4a72c'),
+ ('WBC','World Boxing Council',1963,null,'Known for its green and gold belt and high profile among major stars.','#22a55a'),
+ ('IBF','International Boxing Federation',1983,'formed from the USBA','Recognized as a major body in the 1980s; known for strict mandatory title defenses.','#e5262d'),
+ ('WBO','World Boxing Organization',1988,null,'Youngest of the four major sanctioning bodies; gained full major status in the 2000s.','#3b82f6');

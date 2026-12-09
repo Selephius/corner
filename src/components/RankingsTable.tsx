@@ -9,7 +9,7 @@ import {
   useReactTable,
   type SortingState,
 } from "@tanstack/react-table";
-import { FormDots, Movement, flag } from "./ui";
+import { Belts, FormDots, Movement, flag } from "./ui";
 
 export interface TableRow {
   rank: number;
@@ -79,11 +79,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
               <span>
                 <span className="font-semibold group-hover:text-blood">{r.name}</span>
                 {r.titles.length > 0 && (
-                  <span className="ml-2 inline-flex gap-1 align-middle">
-                    {r.titles.map((t) => (
-                      <span key={t} className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">{t}</span>
-                    ))}
-                  </span>
+                  <span className="ml-2 align-middle"><Belts titles={r.titles} /></span>
                 )}
                 {r.nick && <span className="block text-xs text-mute">“{r.nick}”</span>}
               </span>
