@@ -46,6 +46,8 @@ export interface WikiFighter {
   country?: string | null;
   story: string[];
   views?: number | null; // avg monthly Wikipedia pageviews, last 6 months
+  legend?: boolean; // retired all-time great (src/data/legends.ts)
+  articleBytes?: number; // size of the article HTML (fan-interest fallback)
   image: WikiImage | null;
   bouts: WikiBout[];
 }

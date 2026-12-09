@@ -34,8 +34,13 @@ export const WEIGHT_CLASSES: WeightClass[] = [
   { slug: "light-heavyweight", name: "Light Heavyweight", limitLb: 175, sex: "M" },
   { slug: "cruiserweight", name: "Cruiserweight", limitLb: 200, sex: "M" },
   { slug: "heavyweight", name: "Heavyweight", limitLb: null, sex: "M" },
-  { slug: "women", name: "Women (all weights)", limitLb: null, sex: "F" },
 ];
+const MEN_CLASSES = [...WEIGHT_CLASSES];
+// "women" = women's pound-for-pound; then one women's division per men's class ("women-featherweight" …)
+WEIGHT_CLASSES.push(
+  { slug: "women", name: "Women's Pound-for-Pound", limitLb: null, sex: "F" },
+  ...MEN_CLASSES.map((w) => ({ ...w, slug: `women-${w.slug}`, name: `Women's ${w.name}`, sex: "F" as const })),
+);
 
 /** Sanctioning bodies tracked by CORNER. — the four majors only, for now. */
 export const ORGANIZATIONS = [

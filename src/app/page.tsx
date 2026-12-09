@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Avatar, Belts, Card, FormDots, Movement, Stars, flag, record } from "@/components/ui";
-import { divisionName, getBiggestMovers, getChampions, getDreamFights, getRankings } from "@/lib/data";
+import { divisionName, getBiggestMovers, getChampions, getDreamFights, getLegends, getRankings } from "@/lib/data";
 
 export default function Home() {
   const p4p = getRankings("p4p", 10);
   const dream = getDreamFights().slice(0, 4);
   const movers = getBiggestMovers(6);
+  const legends = getLegends().slice(0, 8);
   const champs = getChampions()
     .filter((f) => f.sex === "M")
     .sort((a, b) => b.titles.length - a.titles.length || b.rating - a.rating)
@@ -107,6 +108,28 @@ export default function Home() {
           ))}
         </div>
       </Card>
+
+      {legends.length > 0 && (
+        <Card title="Legends" href="/legends">
+          <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {legends.map((f) => (
+              <Link key={f.slug} href={`/fighters/${f.slug}`} className="flex items-center gap-3 bg-panel p-4 hover:bg-panel-2">
+                <Avatar name={f.name} image={f.image?.src} size={40} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-semibold">{flag(f.country)} {f.name}</div>
+                  <div className="text-xs text-mute">
+                    {f.record[0]}-{f.record[1]}-{f.record[2]} · {f.career.from?.slice(0, 4)}–{f.career.to?.slice(0, 4)}
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="font-display text-xl text-gold tabular">{Math.round(f.peak.rating)}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-mute">peak</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Card>
+      )}
     </div>
   );
 }

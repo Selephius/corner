@@ -76,7 +76,8 @@ export interface Fighter {
   titles: OrgCode[];
   record: [w: number, l: number, d: number, ko: number];
   nc: number;
-  status: "Active" | "Inactive";
+  status: "Active" | "Inactive" | "Retired";
+  legend: boolean;
   rating: number;
   rd: number;
   vol: number;
@@ -90,10 +91,16 @@ export interface Fighter {
   description: string | null;
   story: string[];
   image: WikiImage | null;
-  views: number; // fan-interest signal: avg monthly Wikipedia pageviews
+  views: number; // avg monthly Wikipedia pageviews (0 = unknown)
+  articleBytes: number;
+  peak: { rating: number; date: string };
+  career: { from: string | null; to: string | null };
+  bigWins: BoutView[]; // best wins by opponent strength, best first
+  titlesWon: { date: string; title: string; opponent: string }[]; // major titles won, oldest first
+  fame: number; // 0..1 percentile of fan interest among tracked fighters (pageviews, else article size)
 }
 
-const divIndex = (slug: string) => WEIGHT_CLASSES.findIndex((w) => w.slug === slug);
+const divIndex = (slug: string) => WEIGHT_CLASSES.findIndex((w) => w.slug === slug.replace(/^women-/, ""));
 
 function ageOn(dob: string | null | undefined, on: string) {
   if (!dob) return null;
@@ -128,6 +135,44 @@ export function stubRating(priorBouts: number, notes: string | null, rounds: num
   return r;
 }
 const STUB_RD = 120;
+
+// Major titles: the four bodies plus the historic ones legends won before / alongside them.
+const MAJOR_TITLE = /\b(WBA|WBC|IBF|WBO|NBA|NYSAC|The Ring|world|undisputed|lineal)\b/i;
+const MINOR_TITLE = /inter-?continental|international|silver|youth|interim|regular|regional|european|commonwealth|british|continental|asia|latino|fecarbox|nabf|nabo|usba|oriental|pan[ -]?am|gold|minor|olympic|state|national/i;
+function titleWon(notes: string | null): string | null {
+  if (!notes) return null;
+  for (const part of notes.split(/;|\.\s/)) {
+    const m = part.match(/\bwon\b[^;]*?\btitles?\b/i);
+    if (m && MAJOR_TITLE.test(m[0]) && !MINOR_TITLE.test(m[0])) {
+      const t = m[0].replace(/^won\s+(the\s+)?/i, "");
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+  }
+  return null;
+}
+/** Women without a belt-based division: use the division of their most recent bout. */
+function womenDivision(division: string, bouts: BoutView[]) {
+  if (division !== "women") return division;
+  const notes = bouts.find((b) => b.notes && divisionOf(b.notes))?.notes;
+  return notes ? `women-${divisionOf(notes)}` : division;
+}
+const DIV_NAMES: [RegExp, string][] = [
+  [/light heavyweight/i, "light-heavyweight"], [/super middleweight/i, "super-middleweight"], [/(super welter|light middle|junior middle)weight/i, "super-welterweight"],
+  [/(super light|light welter|junior welter)weight/i, "super-lightweight"], [/(super feather|junior light)weight/i, "super-featherweight"],
+  [/(super bantam|junior feather)weight/i, "super-bantamweight"], [/(super fly|junior bantam)weight/i, "super-flyweight"], [/(light fly|junior fly)weight/i, "light-flyweight"],
+  [/(minimum|straw|mini fly)weight/i, "minimumweight"], [/cruiserweight/i, "cruiserweight"], [/heavyweight/i, "heavyweight"], [/middleweight/i, "middleweight"],
+  [/welterweight/i, "welterweight"], [/lightweight/i, "lightweight"], [/featherweight/i, "featherweight"], [/bantamweight/i, "bantamweight"], [/flyweight/i, "flyweight"],
+];
+const divisionOf = (t: string) => DIV_NAMES.find(([re]) => re.test(t))?.[1] ?? null;
+
+function bigWins(bouts: BoutView[], n = 5) {
+  return bouts
+    .filter((b) => b.result === "W")
+    .map((b) => ({ b, score: b.opponent.rating + (b.titleFight || titleWon(b.notes) ? 40 : 0) + (["KO", "TKO", "RTD"].includes(b.method) ? 15 : 0) }))
+    .sort((x, y) => y.score - x.score || y.b.date.localeCompare(x.b.date))
+    .slice(0, n)
+    .map((x) => x.b);
+}
 const START: RatingState = { rating: 1400, rd: 250, vol: 0.06 };
 
 // ───────────────────────────────────────── build (once per build process)
@@ -268,6 +313,15 @@ function build() {
       : sf?.record ?? [0, 0, 0, 0];
     const lastFight = fb[0]?.date ?? null;
     const titles = (w ? w.titles : (sf?.titles ?? [])).filter((t): t is OrgCode => ORGANIZATIONS.some((o) => o.code === t));
+    const legend = !!w?.legend;
+    // peak: best rating once the fighter has 10+ bouts (early-career ratings are too uncertain)
+    const settled = hist.filter((p, i) => i >= Math.min(10, hist.length - 1));
+    const peakPt = settled.reduce((m, p) => (p.rating > m.rating ? p : m), settled[0] ?? hist[0]);
+    const titlesWon = [...fb]
+      .reverse()
+      .filter((b) => b.result === "W")
+      .map((b) => ({ date: b.date, title: titleWon(b.notes), opponent: b.opponent.name }))
+      .filter((t): t is { date: string; title: string; opponent: string } => !!t.title);
 
     return {
       slug: s,
@@ -281,11 +335,12 @@ function build() {
       stance: w?.stance ?? sf?.stance ?? null,
       height: w?.heightCm ?? sf?.height ?? null,
       reach: w?.reachCm ?? sf?.reach ?? null,
-      division: w?.division ?? sf!.division,
+      division: womenDivision(w?.division ?? sf!.division, fb),
       titles,
       record,
       nc: fb.filter((b) => b.result === "NC").length,
-      status: lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
+      status: legend ? "Retired" : lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
+      legend,
       rating: st.rating,
       rd: st.rd,
       vol: st.vol,
@@ -299,8 +354,26 @@ function build() {
       story: (w?.story ?? []).map((p) => p.replace(/,?\s*pronounced\s*;/g, ";").replace(/,?\s*pronounced\s*,?/g, "").replace(/\(\s*[;,]\s*/g, "(").replace(/\s+([;,.])/g, "$1")),
       image: w?.image ?? null,
       views: w?.views ?? 0,
+      articleBytes: w?.articleBytes ?? 0,
+      peak: { rating: peakPt.rating, date: peakPt.date },
+      career: { from: fb.at(-1)?.date ?? null, to: lastFight },
+      bigWins: bigWins(fb),
+      titlesWon,
+      fame: 0,
     };
   });
+
+  // Fan-interest percentile. Pageviews are the best signal; when the pageviews API could not be
+  // reached for most fighters, fall back to Wikipedia article length (better-known boxers have longer articles).
+  // Legends are excluded so they don't push today's fighters down.
+  const current = fighters.filter((f) => !f.legend);
+  const useViews = current.filter((f) => f.views > 0).length >= current.length * 0.8;
+  const signal = (f: Fighter) => (useViews ? f.views : f.articleBytes);
+  const sorted = current.map(signal).sort((x, y) => x - y);
+  for (const f of fighters) {
+    const below = sorted.filter((v) => v < signal(f)).length;
+    f.fame = f.legend ? 1 : current.length > 1 ? below / (current.length - 1) : 0;
+  }
 
   return { fighters, bySlug: new Map(fighters.map((f) => [f.slug, f])) };
 }
@@ -309,6 +382,7 @@ const DB = build();
 
 // ───────────────────────────────────────── queries
 export const getFighters = () => DB.fighters;
+export const getLegends = () => DB.fighters.filter((f) => f.legend).sort((a, b) => b.peak.rating - a.peak.rating);
 export const getFighter = (slug: string) => DB.bySlug.get(slug) ?? null;
 
 /** Rating of a fighter on a given date (last history point on or before it). */
@@ -329,7 +403,13 @@ export interface RankingRow {
 function pool(key: RankingKey) {
   const active = DB.fighters.filter((f) => f.status === "Active");
   if (key === "p4p") return active.filter((f) => f.sex === "M");
+  if (key === "women") return active.filter((f) => f.sex === "F");
   return active.filter((f) => f.division === key);
+}
+
+/** Ranking pages: P4P + every men's division, then women's P4P and the women's divisions that have fighters. */
+export function rankingKeys(): string[] {
+  return ["p4p", ...WEIGHT_CLASSES.filter((w) => w.sex === "M" || w.slug === "women" || pool(w.slug).length > 0).map((w) => w.slug)];
 }
 
 export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
@@ -358,7 +438,7 @@ export function getBiggestMovers(n = 6) {
 
 export function getChampions() {
   return DB.fighters
-    .filter((f) => f.titles.length)
+    .filter((f) => f.titles.length && !f.legend)
     .sort((a, b) => (a.sex === b.sex ? divIndex(b.division) - divIndex(a.division) : a.sex === "M" ? -1 : 1));
 }
 
@@ -395,7 +475,7 @@ export function getDreamFights(limit = 18): DreamFight[] {
       let [a, b] = [active[i], active[j]];
       if (a.sex !== b.sex || haveMet(a, b)) continue;
       const gap = Math.abs(divIndex(a.division) - divIndex(b.division));
-      if (a.sex === "M" && gap > 1) continue;
+      if (gap > 1) continue;
       if (b.rating > a.rating) [a, b] = [b, a];
       const same = a.division === b.division;
 
@@ -409,9 +489,8 @@ export function getDreamFights(limit = 18): DreamFight[] {
       if (p4pTop.has(a.slug) && p4pTop.has(b.slug)) tags.push("P4P clash");
 
       const pA = winProbability(a, b);
-      const geoViews = Math.sqrt(Math.max(a.views, 1) * Math.max(b.views, 1));
-      const pop = Math.max(0, (Math.log10(geoViews) - 3.5) / 2); // 10k/mo ≈ .25 · 100k ≈ .75 · 1M ≈ 1.25
-      if (pop >= 0.75) tags.push("Fan favourite");
+      const pop = 1.25 * Math.sqrt(a.fame * b.fame); // both need to be well known; 0..1.25
+      if (a.fame >= 0.7 && b.fame >= 0.7) tags.push("Fan favourite");
       const quality = Math.max(0, Math.min(1.5, ((a.rating + b.rating) / 2 - 1800) / 300));
       const competitive = 1 - Math.abs(pA - 0.5) * 2;
       const bonus =
@@ -460,7 +539,7 @@ export function searchIndex() {
       sub: `${divisionName(f.division)} · ${f.country}`,
       terms: [f.name, f.nick ?? "", ...f.aliases].join(" ").toLowerCase(),
     })),
-    ...WEIGHT_CLASSES.map((w) => ({
+    ...WEIGHT_CLASSES.filter((w) => rankingKeys().includes(w.slug)).map((w) => ({
       kind: "division" as const,
       href: `/rankings/${w.slug}`,
       label: w.name,

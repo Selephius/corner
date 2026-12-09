@@ -6,19 +6,24 @@ import { Logo } from "@/components/Logo";
 import { CommandK } from "@/components/CommandK";
 import { AS_OF, searchIndex } from "@/lib/data";
 import { fmtDate } from "@/components/ui";
+import { SITE_URL } from "@/lib/site";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  openGraph: { siteName: "CORNER.", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: { default: "CORNER. — Boxing Ratings & Rankings", template: "%s · CORNER." },
-  description: "Data-driven world boxing rankings: Glicko-2 ratings, fighter profiles, head-to-head comparisons and fight schedule.",
+  description: "Data-driven world boxing rankings: Glicko-2 ratings, fighter profiles, head-to-head comparisons, legends and the most wanted fights.",
 };
 
 const NAV = [
   { href: "/rankings/p4p", label: "Rankings" },
   { href: "/organizations", label: "Belts" },
   { href: "/matchups", label: "Most Wanted" },
+  { href: "/legends", label: "Legends" },
   { href: "/compare", label: "Compare" },
   { href: "/methodology", label: "Methodology" },
 ];
@@ -51,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="mt-16 border-t border-line">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-xs text-mute md:flex-row md:justify-between">
             <span>
-              <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · Ratings computed with Glicko-2 + boxing modifiers.
+              <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · Ratings computed with Glicko-2 + boxing modifiers. Independent; not affiliated with WBA, WBC, IBF or WBO.
             </span>
             <span>
               Records, bios &amp; photos from{" "}

@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RankingsTable } from "@/components/RankingsTable";
 import { Card } from "@/components/ui";
-import { WEIGHT_CLASSES, divisionName, getRankings } from "@/lib/data";
+import { WEIGHT_CLASSES, divisionName, getRankings, rankingKeys } from "@/lib/data";
 import { toRows } from "@/lib/rows";
 
-const KEYS = ["p4p", ...WEIGHT_CLASSES.map((w) => w.slug)];
+const KEYS = rankingKeys();
 
 export const generateStaticParams = () => KEYS.map((division) => ({ division }));
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ division:
 export default async function RankingsPage({ params }: { params: Promise<{ division: string }> }) {
   const { division } = await params;
   if (!KEYS.includes(division)) notFound();
-  const rows = toRows(getRankings(division));
+  const rows = toRows(getRankings(division, division === "p4p" || division === "women" ? 30 : 20));
   const w = WEIGHT_CLASSES.find((x) => x.slug === division);
 
   return (
@@ -42,10 +42,10 @@ export default async function RankingsPage({ params }: { params: Promise<{ divis
         <h1 className="font-display text-5xl uppercase">{divisionName(division)}</h1>
         <p className="mt-1 text-sm text-mute">
           {w?.limitLb ? `Limit ${w.limitLb} lb (${Math.round(w.limitLb * 0.4536 * 10) / 10} kg) · ` : ""}
-          Algorithmic rating · movement vs. 6 months ago · inactive (18+ months) fighters hidden
+          Top {rows.length} · algorithmic rating · movement vs. 6 months ago · inactive (18+ months) fighters hidden
         </p>
         <Card className="mt-6">
-          <RankingsTable rows={rows} showDivision={division === "p4p"} />
+          <RankingsTable rows={rows} showDivision={division === "p4p" || division === "women"} />
         </Card>
       </div>
     </div>

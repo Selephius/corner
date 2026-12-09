@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RatingChart } from "@/components/RatingChart";
 import { Belts, Card, FormDots, Silhouette, asset, flag, fmtDate, methodLabel } from "@/components/ui";
+import { SITE_URL } from "@/lib/site";
 import { divisionName, getFighter, getFighters, getRankings, type BoutView } from "@/lib/data";
 
 export const generateStaticParams = () => getFighters().map((f) => ({ slug: f.slug }));
@@ -51,8 +52,24 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
   const [w, l, d, ko] = f.record;
   const worldTitleFights = f.bouts.filter((b) => b.titleFight);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: f.name,
+    ...(f.nick ? { alternateName: f.nick } : {}),
+    ...(f.dob ? { birthDate: f.dob } : {}),
+    ...(f.country ? { nationality: { "@type": "Country", name: f.country } } : {}),
+    ...(f.height ? { height: { "@type": "QuantitativeValue", value: f.height, unitCode: "CMT" } } : {}),
+    jobTitle: "Professional boxer",
+    description: `${f.name}: professional boxing record ${w}-${l}-${d} (${ko} KO), ${divisionName(f.division)}.`,
+    url: `${SITE_URL}/fighters/${f.slug}/`,
+    ...(f.wikiUrl ? { sameAs: [f.wikiUrl] } : {}),
+    ...(f.image ? { image: SITE_URL + f.image.src } : {}),
+  };
+
   return (
     <div className="space-y-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-ink">
         <div className="flex flex-col gap-6 p-6 md:flex-row md:items-end md:p-10">
           {f.image ? (
@@ -64,6 +81,11 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
           <div className="flex-1">
             <div className="text-sm text-mute">
               {f.country && flag(f.country)} {divisionName(f.division)} · {f.status}
+              {f.legend && (
+                <Link href="/legends" className="ml-2 rounded border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold">
+                  Legend
+                </Link>
+              )}
             </div>
             <h1 className="font-display text-5xl uppercase leading-none md:text-6xl">{f.name}</h1>
             {f.nick && <div className="mt-1 text-lg text-mute">“{f.nick}”</div>}
@@ -73,12 +95,19 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <div className="flex gap-6 md:text-right">
-            <div>
+            {f.legend ? (
+              <div>
+                <div className="text-[11px] uppercase tracking-wider text-mute">Peak rating</div>
+                <div className="font-display text-5xl text-gold tabular">{Math.round(f.peak.rating)}</div>
+                <div className="text-xs text-mute">{fmtDate(f.peak.date)}</div>
+              </div>
+            ) : null}
+            <div className={f.legend ? "hidden" : undefined}>
               <div className="text-[11px] uppercase tracking-wider text-mute">Rating</div>
               <div className="font-display text-5xl text-blood tabular">{Math.round(f.rating)}</div>
               <div className="text-xs text-mute">±{Math.round(f.rd)} RD</div>
             </div>
-            <div>
+            <div className={f.legend ? "hidden" : undefined}>
               <div className="text-[11px] uppercase tracking-wider text-mute">Rank</div>
               <div className="font-display text-5xl tabular">{divRank ? `#${divRank}` : "—"}</div>
               {p4pRank && <div className="text-xs text-mute">#{p4pRank} P4P</div>}
@@ -107,7 +136,11 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-8">
         <Stat label="Record" value={`${w}-${l}-${d}${f.nc ? ` (${f.nc} NC)` : ""}`} />
         <Stat label="KO wins" value={`${ko} (${f.koPct}%)`} />
-        <Stat label="Age" value={f.age ?? "—"} />
+        {f.legend ? (
+          <Stat label="Career" value={<span className="text-base">{f.career.from?.slice(0, 4)}–{f.career.to?.slice(0, 4)}</span>} />
+        ) : (
+          <Stat label="Age" value={f.age ?? "—"} />
+        )}
         <Stat label="Stance" value={f.stance ?? "—"} />
         <Stat label="Height" value={f.height ? `${f.height} cm` : "—"} />
         <Stat label="Reach" value={f.reach ? `${f.reach} cm` : "—"} />
@@ -138,6 +171,52 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
         </Card>
       </div>
 
+      {(f.bigWins.length > 0 || f.titlesWon.length > 0) && (
+        <div className="grid gap-8 lg:grid-cols-2">
+          {f.bigWins.length > 0 && (
+            <Card title="Biggest wins">
+              <ol className="divide-y divide-line">
+                {f.bigWins.map((b, i) => (
+                  <li key={b.id} className="flex items-center gap-4 px-5 py-3">
+                    <span className="font-display text-2xl text-mute tabular">{i + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-semibold">
+                        <Opp b={b} /> {b.titleFight && <span className="text-gold" title="World title fight">★</span>}
+                      </div>
+                      <div className="truncate text-xs text-mute">
+                        {methodLabel(b.method)}
+                        {b.round ? ` R${b.round}` : ""} · {fmtDate(b.date)}
+                        {b.notes ? ` · ${b.notes}` : ""}
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-right text-xs text-mute">
+                      opp. rating
+                      <br />
+                      <span className="font-display text-lg text-white tabular">{Math.round(b.opponent.rating)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+          )}
+          {f.titlesWon.length > 0 && (
+            <Card title={`Titles won · ${f.titlesWon.length}`}>
+              <ul className="divide-y divide-line">
+                {f.titlesWon.map((t) => (
+                  <li key={t.date + t.title} className="flex items-start gap-4 px-5 py-3">
+                    <span className="mt-0.5 shrink-0 font-display text-lg text-gold tabular">{t.date.slice(0, 4)}</span>
+                    <div className="min-w-0">
+                      <div className="font-semibold">{t.title}</div>
+                      <div className="text-xs text-mute">vs {t.opponent}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+        </div>
+      )}
+
       {f.story.length > 0 && (
         <Card title="Story">
           <div className="space-y-4 p-6 leading-relaxed text-zinc-300 md:columns-2 md:gap-10 md:space-y-0 [&>p]:mb-4 [&>p]:break-inside-avoid">
@@ -145,16 +224,16 @@ export default async function FighterPage({ params }: { params: Promise<{ slug: 
               <p key={i}>{p}</p>
             ))}
           </div>
-          <p className="border-t border-line px-6 py-2 text-[11px] text-mute">
-            Text from{" "}
-            <a href={f.wikiUrl!} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              Wikipedia
+          <p className="px-6 pb-3 text-right text-[11px] text-mute">
+            <a
+              href={f.wikiUrl!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+              title="Wikipedia, CC BY-SA 4.0"
+            >
+              Source ↗
             </a>
-            , available under{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              CC BY-SA 4.0
-            </a>
-            .
           </p>
         </Card>
       )}

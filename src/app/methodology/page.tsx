@@ -41,6 +41,23 @@ export default function Methodology() {
             Head-to-head odds use the expected-score formula with both fighters’ RDs combined, so two uncertain ratings give a
             prediction closer to 50/50.
           </p>
+          <h2 className="font-display text-2xl uppercase text-white">Who is ranked</h2>
+          <p>
+            Every current WBA, WBC, IBF and WBO champion (men and women), a core list of leading contenders, and everyone they have
+            fought in the last three years who has a Wikipedia article, at least ten pro bouts and a fight in the last 18 months.
+            Interim and WBA “regular” titles are not counted as belts. The algorithm then orders them; division pages show the top 20.
+          </p>
+          <h2 className="font-display text-2xl uppercase text-white">Legends</h2>
+          <p>
+            Retired greats are replayed through the same engine and shown with their peak rating, reached after at least ten bouts.
+            They never appear in the active rankings. Comparing eras is for fun: older records are thinner and opponents are
+            estimated more roughly.
+          </p>
+          <h2 className="font-display text-2xl uppercase text-white">Biggest wins &amp; titles</h2>
+          <p>
+            Biggest wins are ranked by the opponent’s rating at the time of the fight, with a small bonus for world title fights and
+            stoppages. Titles won are read from the notes of each bout in the record.
+          </p>
         </div>
       </Card>
     </div>
