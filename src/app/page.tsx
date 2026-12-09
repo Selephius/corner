@@ -6,7 +6,10 @@ export default function Home() {
   const p4p = getRankings("p4p", 10);
   const dream = getDreamFights().slice(0, 4);
   const movers = getBiggestMovers(6);
-  const champs = getChampions();
+  const champs = getChampions()
+    .filter((f) => f.sex === "M")
+    .sort((a, b) => b.titles.length - a.titles.length || b.rating - a.rating)
+    .slice(0, 12);
 
   return (
     <div className="space-y-8">
@@ -90,7 +93,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Card title="Current champions" href="/organizations">
+      <Card title="Top champions" href="/organizations">
         <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
           {champs.map((f) => (
             <Link key={f.slug} href={`/fighters/${f.slug}`} className="bg-panel p-4 hover:bg-panel-2">

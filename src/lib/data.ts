@@ -295,7 +295,7 @@ function build() {
       lastFight,
       wikiUrl: w?.url ?? null,
       description: w?.description ?? null,
-      story: w?.story ?? [],
+      story: (w?.story ?? []).map((p) => p.replace(/,?\s*pronounced\s*;/g, ";").replace(/,?\s*pronounced\s*,?/g, "").replace(/\(\s*[;,]\s*/g, "(").replace(/\s+([;,.])/g, "$1")),
       image: w?.image ?? null,
     };
   });

@@ -383,11 +383,20 @@ async function main() {
         continue;
       }
       const { $, table, title } = got;
+      const myBelts = champs.filter((c) => c.title === title || r.candidates.includes(c.title));
+      const dup = Object.values(fighters).find((f) => f.wiki === title);
+      if (dup) {
+        // same article reached through another name (e.g. "Saúl Álvarez" vs "Canelo Álvarez"): merge belts, keep one profile
+        dup.titles = [...new Set([...dup.titles, ...myBelts.map((c) => c.org)])];
+        if (myBelts[0]) dup.division = myBelts[0].division;
+        console.log(`duplicate of ${dup.slug}, merged`);
+        continue;
+      }
       const summary = await restSummary(title);
       const bouts = parseRecord($, table);
-      const titles = champs.filter((c) => c.title === title).map((c) => c.org);
-      const fTitles = femaleChamps.filter((c) => c.title === title).map((c) => c.org);
-      const champDivision = champs.find((c) => c.title === title)?.division;
+      const titles = myBelts.map((c) => c.org);
+      const fTitles = femaleChamps.filter((c) => c.title === title || r.candidates.includes(c.title)).map((c) => c.org);
+      const champDivision = myBelts[0]?.division;
       fighters[r.slug] = {
         slug: r.slug,
         wiki: title,
