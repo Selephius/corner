@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { Anton, Inter } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+import { Logo } from "@/components/Logo";
+import { CommandK } from "@/components/CommandK";
+import { AS_OF, searchIndex } from "@/lib/data";
+import { fmtDate } from "@/components/ui";
+
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
+
+export const metadata: Metadata = {
+  title: { default: "CORNER. — Boxing Ratings & Rankings", template: "%s · CORNER." },
+  description: "Data-driven world boxing rankings: Glicko-2 ratings, fighter profiles, head-to-head comparisons and fight schedule.",
+};
+
+const NAV = [
+  { href: "/rankings/p4p", label: "Rankings" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/compare", label: "Compare" },
+  { href: "/methodology", label: "Methodology" },
+];
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+      <body className="min-h-screen">
+        <header className="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4">
+            <Logo />
+            <nav className="hidden gap-6 text-sm font-semibold uppercase tracking-wider text-mute md:flex">
+              {NAV.map((n) => (
+                <Link key={n.href} href={n.href} className="hover:text-white">
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="ml-auto">
+              <CommandK items={searchIndex()} />
+            </div>
+          </div>
+          <nav className="flex gap-5 overflow-x-auto px-4 pb-2 text-xs font-semibold uppercase tracking-wider text-mute md:hidden">
+            {NAV.map((n) => (
+              <Link key={n.href} href={n.href}>{n.label}</Link>
+            ))}
+          </nav>
+        </header>
+        <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>
+        <footer className="mt-16 border-t border-line">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-xs text-mute md:flex-row md:justify-between">
+            <span>
+              <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · Ratings computed with Glicko-2 + boxing modifiers.
+            </span>
+            <span>Demo dataset as of {fmtDate(AS_OF)} — not verified, sample fixtures are fictional.</span>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0d;
+  --color-panel: #141417;
+  --color-panel-2: #1b1b20;
+  --color-line: #26262c;
+  --color-mute: #8b8b96;
+  --color-blood: #e5262d;
+  --color-win: #22c55e;
+  --color-loss: #ef4444;
+  --color-draw: #9ca3af;
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { background: var(--color-ink); color: #f4f4f5; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* RGB-split look from the CORNER. logo */
+.rgb-split {
+  text-shadow: -1.5px 0 rgba(0, 220, 255, 0.75), 1.5px 0 rgba(255, 40, 60, 0.75);
+}
+.tabular { font-variant-numeric: tabular-nums; }
