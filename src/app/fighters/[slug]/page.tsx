@@ -6,7 +6,6 @@ import { Belts, Card, FormDots, flag, fmtDate, methodLabel } from "@/components/
 import { divisionName, getFighter, getFighters, getRankings } from "@/lib/data";
 
 export const generateStaticParams = () => getFighters().map((f) => ({ slug: f.slug }));
-export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = getFighter((await params).slug);

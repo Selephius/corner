@@ -9,7 +9,6 @@ import { toRows } from "@/lib/rows";
 const KEYS = ["p4p", ...WEIGHT_CLASSES.map((w) => w.slug)];
 
 export const generateStaticParams = () => KEYS.map((division) => ({ division }));
-export const revalidate = 3600; // ISR: rankings change rarely
 
 export async function generateMetadata({ params }: { params: Promise<{ division: string }> }): Promise<Metadata> {
   const { division } = await params;
