@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/rankings/p4p", label: "Rankings" },
   { href: "/organizations", label: "Belts" },
-  { href: "/matchups", label: "Dream Fights" },
+  { href: "/matchups", label: "Most Wanted" },
   { href: "/compare", label: "Compare" },
   { href: "/methodology", label: "Methodology" },
 ];

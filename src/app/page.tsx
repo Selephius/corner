@@ -71,7 +71,7 @@ export default function Home() {
             <p className="border-t border-line px-5 py-2 text-[11px] text-mute">Rating change over the last 12 months.</p>
           </Card>
 
-          <Card title="Dream fights" href="/matchups">
+          <Card title="Most wanted fights" href="/matchups">
             <ul>
               {dream.map((u) => (
                 <li key={u.id} className="border-t border-line first:border-t-0">

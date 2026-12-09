@@ -8,9 +8,20 @@ export interface MatchupCard {
   division: string;
   stars: number;
   pA: number;
+  tags: string[];
   a: { slug: string; name: string; country: string; record: string; rating: number; image: string | null };
   b: { slug: string; name: string; country: string; record: string; rating: number; image: string | null };
 }
+
+const TAG_STYLE: Record<string, string> = {
+  "Undisputed on the line": "bg-amber-400/20 text-amber-300",
+  Unification: "bg-amber-400/15 text-amber-300",
+  "Title fight": "bg-amber-400/10 text-amber-200/80",
+  "Undefeated clash": "bg-emerald-500/15 text-emerald-300",
+  Superfight: "bg-fuchsia-500/15 text-fuchsia-300",
+  "P4P clash": "bg-blood/20 text-red-300",
+  "Fan favourite": "bg-sky-500/15 text-sky-300",
+};
 
 export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
   const min = Number(useSearchParams().get("min") ?? 1);
@@ -19,10 +30,10 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-5xl uppercase">Dream Fights</h1>
+          <h1 className="font-display text-5xl uppercase">Most Wanted Fights</h1>
           <p className="mt-1 max-w-2xl text-sm text-mute">
-            The best fights that have never happened: the highest-rated pair in every division who have not met yet. Hypothetical matchups with
-            model win probabilities — not announced fights.
+            Fights that haven’t happened yet — and that fans want to see. Ranked by both fighters’ popularity, their ratings, how close
+            the fight would be, and what’s at stake. Hypothetical matchups, not announced fights.
           </p>
         </div>
         <div className="flex gap-1 text-sm">
@@ -55,6 +66,15 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
                 ),
               )}
             </div>
+            {u.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 px-5 pb-3">
+                {u.tags.map((t) => (
+                  <span key={t} className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${TAG_STYLE[t] ?? "bg-panel-2 text-mute"}`}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
             <div className="px-5 pb-5">
               <div className="flex h-2 overflow-hidden rounded-full bg-panel-2">
                 <div className="bg-blood" style={{ width: `${u.pA * 100}%` }} />

@@ -90,6 +90,7 @@ export interface Fighter {
   description: string | null;
   story: string[];
   image: WikiImage | null;
+  views: number; // fan-interest signal: avg monthly Wikipedia pageviews
 }
 
 const divIndex = (slug: string) => WEIGHT_CLASSES.findIndex((w) => w.slug === slug);
@@ -297,6 +298,7 @@ function build() {
       description: w?.description ?? null,
       story: (w?.story ?? []).map((p) => p.replace(/,?\s*pronounced\s*;/g, ";").replace(/,?\s*pronounced\s*,?/g, "").replace(/\(\s*[;,]\s*/g, "(").replace(/\s+([;,.])/g, "$1")),
       image: w?.image ?? null,
+      views: w?.views ?? 0,
     };
   });
 
@@ -362,23 +364,80 @@ export function getChampions() {
 
 const haveMet = (a: Fighter, b: Fighter) => a.bouts.some((x) => x.opponent.slug === b.slug);
 
+export type FightTag = "Undisputed on the line" | "Unification" | "Undefeated clash" | "Superfight" | "P4P clash" | "Fan favourite" | "Title fight";
+
+export interface DreamFight {
+  id: string;
+  division: string;
+  a: Fighter;
+  b: Fighter;
+  pA: number;
+  stars: number;
+  score: number;
+  tags: FightTag[];
+}
+
 /**
- * Hypothetical matchups: in every division, the highest-rated pair among the top 5
- * that has never fought each other (rematches are not dream fights).
+ * "Most wanted" fights: pairs who have never met, scored by what fans want to see —
+ * popularity of BOTH fighters (Wikipedia pageviews), quality (rating), competitiveness,
+ * plus bonuses for unifications, undefeated clashes, superfights and P4P clashes.
+ * Fighters must be active, same sex, and in the same or an adjacent division.
  */
-export function getDreamFights() {
-  return WEIGHT_CLASSES.flatMap((w) => {
-    const top = getRankings(w.slug, 5).map((r) => r.fighter);
-    for (let i = 0; i < top.length; i++)
-      for (let j = i + 1; j < top.length; j++) {
-        const [a, b] = [top[i], top[j]];
-        if (haveMet(a, b)) continue;
-        const pA = winProbability(a, b);
-        const stars = Math.max(1, Math.min(5, Math.round(((a.rating + b.rating) / 2 - 1550) / 60)));
-        return [{ id: `${w.slug}-${a.slug}-${b.slug}`, division: w.name, a, b, pA, stars }];
-      }
-    return [];
-  }).sort((x, y) => y.stars - x.stars || y.a.rating + y.b.rating - (x.a.rating + x.b.rating));
+export function getDreamFights(limit = 18): DreamFight[] {
+  const p4pTop = new Set(getRankings("p4p", 10).map((r) => r.fighter.slug));
+  const divTop3 = new Set(WEIGHT_CLASSES.flatMap((w) => getRankings(w.slug, 3).map((r) => r.fighter.slug)));
+  const active = DB.fighters.filter((f) => f.status === "Active" && f.bouts.length >= 5);
+  const undefeated = (f: Fighter) => f.record[1] === 0 && f.record[0] >= 10;
+  const pairs: DreamFight[] = [];
+
+  for (let i = 0; i < active.length; i++)
+    for (let j = i + 1; j < active.length; j++) {
+      let [a, b] = [active[i], active[j]];
+      if (a.sex !== b.sex || haveMet(a, b)) continue;
+      const gap = Math.abs(divIndex(a.division) - divIndex(b.division));
+      if (a.sex === "M" && gap > 1) continue;
+      if (b.rating > a.rating) [a, b] = [b, a];
+      const same = a.division === b.division;
+
+      const tags: FightTag[] = [];
+      const belts = new Set([...a.titles, ...b.titles]);
+      const disjoint = a.titles.every((t) => !b.titles.includes(t));
+      if (same && a.titles.length && b.titles.length && disjoint) tags.push(belts.size === 4 ? "Undisputed on the line" : "Unification");
+      else if (a.titles.length || b.titles.length) tags.push("Title fight");
+      if (undefeated(a) && undefeated(b)) tags.push("Undefeated clash");
+      if (!same && divTop3.has(a.slug) && divTop3.has(b.slug)) tags.push("Superfight");
+      if (p4pTop.has(a.slug) && p4pTop.has(b.slug)) tags.push("P4P clash");
+
+      const pA = winProbability(a, b);
+      const geoViews = Math.sqrt(Math.max(a.views, 1) * Math.max(b.views, 1));
+      const pop = Math.max(0, (Math.log10(geoViews) - 3.5) / 2); // 10k/mo ≈ .25 · 100k ≈ .75 · 1M ≈ 1.25
+      if (pop >= 0.75) tags.push("Fan favourite");
+      const quality = Math.max(0, Math.min(1.5, ((a.rating + b.rating) / 2 - 1800) / 300));
+      const competitive = 1 - Math.abs(pA - 0.5) * 2;
+      const bonus =
+        (tags.includes("Undisputed on the line") ? 0.8 : tags.includes("Unification") ? 0.5 : 0) +
+        (tags.includes("Undefeated clash") ? 0.3 : 0) +
+        (tags.includes("Superfight") ? 0.25 : 0) +
+        (tags.includes("P4P clash") ? 0.3 : 0) -
+        (same ? 0 : 0.15);
+      const score = 1.3 * pop + quality + 0.6 * competitive + bonus;
+      const division = same ? divisionName(a.division) : `${divisionName(b.division)} / ${divisionName(a.division)}`;
+      pairs.push({ id: `${a.slug}-${b.slug}`, division, a, b, pA, stars: 0, score, tags });
+    }
+
+  // greedy pick: best first, each fighter at most twice so the list stays varied
+  pairs.sort((x, y) => y.score - x.score);
+  const used = new Map<string, number>();
+  const out: DreamFight[] = [];
+  for (const p of pairs) {
+    if ((used.get(p.a.slug) ?? 0) >= 2 || (used.get(p.b.slug) ?? 0) >= 2) continue;
+    used.set(p.a.slug, (used.get(p.a.slug) ?? 0) + 1);
+    used.set(p.b.slug, (used.get(p.b.slug) ?? 0) + 1);
+    out.push(p);
+    if (out.length >= limit) break;
+  }
+  const top = out[0]?.score ?? 1;
+  return out.map((p) => ({ ...p, stars: Math.max(1, Math.min(5, Math.round((p.score / top) * 5))) }));
 }
 
 export { compareFighters };

@@ -394,6 +394,20 @@ async function commonsPhoto(name, slug) {
   return null;
 }
 
+/** Average monthly English-Wikipedia pageviews over the last 6 full months (fan-interest signal). */
+async function pageviews(title) {
+  const now = new Date();
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)); // last day of previous month
+  const start = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 5, 1));
+  const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(
+    title.replace(/ /g, "_"),
+  )}/monthly/${ymd(start)}00/${ymd(end)}00`;
+  const t = await wikiGet(url, { maxAgeH: 24 * 7 });
+  const items = t ? JSON.parse(t).items ?? [] : [];
+  return items.length ? Math.round(items.reduce((a, i) => a + i.views, 0) / items.length) : null;
+}
+
 async function loadFighter(candidates) {
   for (const title of candidates) {
     const html = await restHtml(title);
@@ -478,6 +492,7 @@ async function main() {
           return { ...ib, country: nationalityCode(ib.nationality) || countryCode(ib.birthPlace) };
         })(),
         story: parseLead($),
+        views: await pageviews(title).catch(() => prev.fighters[r.slug]?.views ?? null),
         image:
           (await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null))) ||
           (await commonsPhoto(clean(summary?.title || title), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
