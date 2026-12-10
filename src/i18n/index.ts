@@ -5,15 +5,11 @@ import en, { type Messages } from "./messages/en";
 import cs from "./messages/cs";
 import pl from "./messages/pl";
 import de from "./messages/de";
-import ru from "./messages/ru";
-import uk from "./messages/uk";
-import es from "./messages/es";
-import ja from "./messages/ja";
 
 export * from "./config";
 export type { Messages };
 
-const DICTS: Record<Locale, Messages> = { en, cs, pl, de, ru, uk, es, ja };
+const DICTS: Record<Locale, Messages> = { en, cs, pl, de };
 export const getDict = (locale: Locale): Messages => DICTS[locale] ?? DICTS[DEFAULT_LOCALE];
 
 /** Fill {placeholders}. */

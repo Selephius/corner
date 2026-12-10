@@ -1,11 +1,14 @@
-// Fighter stories from other-language Wikipedias (scripts/import-stories.mjs).
+// Fighter stories of a similar length, per language (scripts/import-stories.mjs).
 import data from "@/data/stories.json";
 import type { Locale } from "@/i18n/config";
 
-type Stories = Record<string, { url: string; story: string[] }>;
+type Story = { url: string; story: string[] };
+const byLang = data as unknown as Record<string, Record<string, Story> | undefined>;
 
-export function localStory(locale: Locale, slug: string) {
-  if (locale === "en") return null;
-  const byLang = (data as unknown as Record<string, Stories | undefined>)[locale];
-  return byLang?.[slug] ?? null;
+/** Story in the page's language if one exists, else the English one; `local` tells which. */
+export function storyFor(locale: Locale, slug: string): (Story & { local: boolean }) | null {
+  const own = byLang[locale]?.[slug];
+  if (own) return { ...own, local: true };
+  const en = byLang.en?.[slug];
+  return en ? { ...en, local: locale === "en" } : null;
 }

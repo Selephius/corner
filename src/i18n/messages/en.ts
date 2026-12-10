@@ -125,6 +125,14 @@ const en = {
     storyLang: "",
     source: "Source ↗",
     proRecord: { one: "Professional record · {n} fight", other: "Professional record · {n} fights" } as Record<string, string>,
+    auto: {
+      record: "{name} has a professional record of {w}-{l}-{d} ({ko} wins by knockout) from {n} bouts, fought between {from} and {to}.",
+      titles: "Major titles won during the career: {n}.",
+      best: "By CORNER. rating, the biggest win came against {opp} ({method}, {date}), who was rated {rating} at the time.",
+      last: "The most recent bout on record was against {opp} on {date}: {result}.",
+      rating: "The CORNER. rating peaked at {peak} in {year}; the current rating is {rating}.",
+      results: { W: "a win", L: "a loss", D: "a draw", NC: "no contest" } as Record<string, string>,
+    },
     noBouts: "No bouts imported yet.",
     cols: { no: "No.", result: "Result", opponent: "Opponent", method: "Method", date: "Date", location: "Location", notes: "Notes", delta: "Rating Δ" },
     recordNote: "★ world title fight (WBA/WBC/IBF/WBO). Record imported from {wiki} (CC BY-SA 4.0).",
@@ -155,6 +163,8 @@ const en = {
     orgMetaTitle: "{org} World Champions",
     orgMetaDesc: "{name} — current world champions in every division.",
     worldChampions: "{org} world champions",
+    beltAlt: "{org} world title belt",
+    beltPhotos: "Belt photos",
     vacant: "Vacant / not in dataset",
     info: {
       WBA: { note: "as the NBA; renamed 1962", notes: "Oldest of the four major bodies; awards multiple belt tiers." },

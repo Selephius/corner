@@ -125,6 +125,14 @@ const cs: Messages = {
     storyLang: "Příběh je zatím z anglické Wikipedie.",
     source: "Zdroj ↗",
     proRecord: { one: "Profesionální bilance · {n} zápas", few: "Profesionální bilance · {n} zápasy", many: "Profesionální bilance · {n} zápasu", other: "Profesionální bilance · {n} zápasů" },
+    auto: {
+      record: "{name} má profesionální bilanci {w}-{l}-{d} (výhry KO: {ko}), počet zápasů: {n}, v letech {from}–{to}.",
+      titles: "Počet velkých titulů získaných během kariéry: {n}.",
+      best: "Podle ratingu CORNER. přišla nejcennější výhra proti boxerovi {opp} ({method}, {date}), který měl v té době rating {rating}.",
+      last: "Poslední zaznamenaný zápas: {opp}, {date} – {result}.",
+      rating: "Nejvyšší rating CORNER. dosáhl {peak} v roce {year}; aktuální rating je {rating}.",
+      results: { W: "výhra", L: "prohra", D: "remíza", NC: "bez výsledku" },
+    },
     noBouts: "Zatím žádné importované zápasy.",
     cols: { no: "Č.", result: "Výsledek", opponent: "Soupeř", method: "Způsob", date: "Datum", location: "Místo", notes: "Poznámky", delta: "Δ ratingu" },
     recordNote: "★ zápas o titul mistra světa (WBA/WBC/IBF/WBO). Bilance převzata z {wiki} (CC BY-SA 4.0).",
@@ -155,6 +163,8 @@ const cs: Messages = {
     orgMetaTitle: "Mistři světa {org}",
     orgMetaDesc: "{name} — současní mistři světa ve všech kategoriích.",
     worldChampions: "Mistři světa {org}",
+    beltAlt: "Pás mistra světa {org}",
+    beltPhotos: "Fotografie pásů",
     vacant: "Neobsazeno / není v datech",
     info: {
       WBA: { note: "jako NBA; přejmenováno 1962", notes: "Nejstarší ze čtyř hlavních organizací; uděluje několik úrovní pásů." },

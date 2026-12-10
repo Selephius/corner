@@ -33,7 +33,8 @@ npm run dev        # http://localhost:3000
 | `src/lib/rating/glicko2.ts` | Glicko-2 + boxing modifiers (KO ×1.15, UD ×1.0, SD/MD ×0.85, inactivity → RD grows, move-up carry 88%) |
 | `scripts/import-wikipedia.mjs` | Wikipedia/Commons importer (polite, cached, retries on rate limits) |
 | `src/lib/data.ts` | Data layer: replays every career bout from `wiki.json` through the rating engine and exposes rankings, movers, champions, compare. **Swap this for Supabase queries** and the pages stay as they are. |
-| `src/i18n/` | 8 languages (en, cs, pl, de, ru, uk, es, ja). `messages/en.ts` is the source; every other file must have the same keys (TypeScript enforces it). English is served at the root, the others under `/<code>/`. |
+| `src/i18n/` | 4 languages (en, cs, pl, de); add one by copying a file in `messages/` and listing it in `config.ts`. `messages/en.ts` is the source; every other file must have the same keys (TypeScript enforces it). English is served at the root, the others under `/<code>/`. |
+| `scripts/import-stories.mjs` | Fighter stories of a similar length (lead + following sections, ~1700–2300 characters) from the English, Czech, Polish and German Wikipedias → `src/data/stories.json` |
 | `src/views/` | Page components shared by every language; `src/app/(en)/…` and `src/app/[locale]/…` are thin routes that render them. |
 | `src/app/` | Routes: `/`, `/rankings/[division]`, `/fighters/[slug]`, `/compare?a=&b=`, `/matchups` (most wanted fights), `/legends`, `/methodology`, `sitemap.xml` (with hreflang), `robots.txt`, `/og/<slug>.png` share cards, `/data/search.json` |
 | `/organizations` | The four sanctioning bodies (WBA, WBC, IBF, WBO) and their champions; `ORGANIZATIONS` in `src/data/seed.ts` |

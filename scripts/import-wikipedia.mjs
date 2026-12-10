@@ -313,12 +313,22 @@ function parseRecord($, table) {
   return bouts;
 }
 
+/** Keep last run's photo when the article still shows the same file (or none): saves several requests per fighter. */
+function reuseImage(img, summary) {
+  if (!img?.src || !fs.existsSync(path.join(ROOT, "public", img.src))) return null;
+  const src = summary?.originalimage?.source || summary?.thumbnail?.source;
+  if (!src) return img;
+  const file = decodeURIComponent(src.split("?")[0].split("/").pop());
+  return file === img.file ? img : null;
+}
+
 async function photo(summary, slug) {
   const src = summary?.originalimage?.source || summary?.thumbnail?.source;
   if (!src) return null;
   const file = decodeURIComponent(src.split("?")[0].split("/").pop());
   const meta = await wikiGet(
     `https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480&titles=${encodeURIComponent("File:" + file)}`,
+    { maxAgeH: 24 * 30 },
   );
   const page = meta && JSON.parse(meta).query?.pages?.[0];
   const ii = page && !page.missing && page.imageinfo?.[0];
@@ -371,7 +381,7 @@ async function commonsPhoto(name, slug) {
   const parts = fold(name.replace(/\(.*?\)/g, "")).split(/\s+/).filter((w) => w.length > 1 && !/^(jr|sr|ii|iii)\.?$/.test(w));
   if (parts.length < 2) return null;
   const q = encodeURIComponent(`"${name.replace(/\s*\(.*?\)/g, "")}"`);
-  const res = await wikiGet(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=search&srnamespace=6&srlimit=20&srsearch=${q}`);
+  const res = await wikiGet(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=search&srnamespace=6&srlimit=20&srsearch=${q}`, { maxAgeH: 24 * 30 });
   const hits = res ? JSON.parse(res).query?.search ?? [] : [];
   const first = parts[0];
   const last = parts[parts.length - 1];
@@ -387,6 +397,7 @@ async function commonsPhoto(name, slug) {
   const titles = cands.map((c) => encodeURIComponent(c.t)).join("|");
   const meta = await wikiGet(
     `https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=500&titles=${titles}`,
+    { maxAgeH: 24 * 30 },
   );
   const pages = meta ? JSON.parse(meta).query?.pages ?? [] : [];
   for (const c of cands) {
@@ -540,6 +551,7 @@ async function main() {
         articleBytes: bytes,
         views: (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null,
         image:
+          reuseImage(prev.fighters[r.slug]?.image, summary) ||
           (await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null))) ||
           (r.contender ? null : await commonsPhoto(clean(summary?.title || title).replace(/^Boxing career of /, ""), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
         bouts,

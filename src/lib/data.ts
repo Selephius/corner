@@ -206,7 +206,22 @@ function build() {
       for (const al of sf.aliases ?? []) byName.set(fold(al), s);
     }
   }
-  const resolve = (b: WikiBout) => (b.opponentWiki && byWiki.get(b.opponentWiki)) || byName.get(fold(b.opponent)) || null;
+  // career window of each tracked fighter, so a namesake from another era is not matched by name
+  const span = new Map<string, [string, string]>();
+  for (const s of slugs) {
+    const ds = (WIKI.fighters[s]?.bouts ?? []).map((b) => b.date).sort();
+    if (ds.length) span.set(s, [ds[0], ds[ds.length - 1]]);
+  }
+  const inCareer = (s: string, date: string) => {
+    const w = span.get(s);
+    return !w || (days(date, w[0]) <= 60 && days(w[1], date) <= 60);
+  };
+  const resolve = (b: WikiBout) => {
+    const byTitle = b.opponentWiki && byWiki.get(b.opponentWiki);
+    if (byTitle) return byTitle;
+    const named = byName.get(fold(b.opponent));
+    return named && inCareer(named, b.date) ? named : null;
+  };
 
   // all bouts, de-duplicated when both fighters are tracked
   const events: Ev[] = [];
