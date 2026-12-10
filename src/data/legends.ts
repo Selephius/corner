@@ -26,6 +26,7 @@ export const LEGENDS: Legend[] = [
   { slug: "bernard-hopkins", wiki: "Bernard Hopkins", division: "middleweight" },
   { slug: "roy-jones-jr", wiki: "Roy Jones Jr.", division: "light-heavyweight" },
   { slug: "andre-ward", wiki: "Andre Ward", division: "super-middleweight" },
+  { slug: "chris-eubank", wiki: "Chris Eubank", division: "super-middleweight" },
   { slug: "joe-calzaghe", wiki: "Joe Calzaghe", division: "super-middleweight" },
   { slug: "pernell-whitaker", wiki: "Pernell Whitaker", division: "lightweight" },
   { slug: "carlos-monzon", wiki: "Carlos Monzón", division: "middleweight" },

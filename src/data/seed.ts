@@ -105,6 +105,7 @@ export interface SeedFighter {
   titles?: OrgCode[]; // belts held (major four only)
   aliases?: string[];
   wiki?: string; // Wikipedia article title, when "First Last" is ambiguous
+  comeback?: boolean; // announced a return: keep in the active rankings despite a long layoff
 }
 
 // prettier-ignore
@@ -144,6 +145,7 @@ export const FIGHTERS: SeedFighter[] = [
   // Lightweight
   { slug: "shakur-stevenson", first: "Shakur", last: "Stevenson", country: "US", dob: "1997-06-28", stance: "Southpaw", height: 173, reach: 173, division: "lightweight", record: [24, 0, 0, 11], seed: 1790, titles: ["WBC"] },
   { slug: "gervonta-davis", first: "Gervonta", last: "Davis", nick: "Tank", country: "US", dob: "1994-11-07", stance: "Southpaw", height: 166, reach: 171, division: "lightweight", record: [30, 0, 1, 28], seed: 1800, titles: ["WBA"] },
+  { slug: "vasiliy-lomachenko", first: "Vasiliy", last: "Lomachenko", nick: "Hi-Tech", country: "UA", dob: "1988-02-17", stance: "Southpaw", height: 170, reach: 166, division: "lightweight", record: [18, 3, 0, 12], seed: 1780, aliases: ["Vasyl Lomachenko"], comeback: true },
   { slug: "keyshawn-davis", first: "Keyshawn", last: "Davis", country: "US", dob: "1999-03-26", stance: "Orthodox", height: 175, reach: 178, division: "lightweight", record: [13, 0, 0, 9], seed: 1670 },
   // Super featherweight
   { slug: "lamont-roach-jr", first: "Lamont", last: "Roach Jr.", country: "US", dob: "1995-08-29", stance: "Orthodox", height: 170, reach: 175, division: "super-featherweight", record: [25, 1, 2, 10], seed: 1680, titles: ["WBA"] },
