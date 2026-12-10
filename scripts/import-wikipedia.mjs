@@ -313,19 +313,38 @@ function parseRecord($, table) {
   return bouts;
 }
 
-/** Keep last run's photo when the article still shows the same file (or none): saves several requests per fighter. */
-function reuseImage(img, summary) {
-  if (!img?.src || !fs.existsSync(path.join(ROOT, "public", img.src))) return null;
-  const src = summary?.originalimage?.source || summary?.thumbnail?.source;
-  if (!src) return img;
-  const file = decodeURIComponent(src.split("?")[0].split("/").pop());
-  return file === img.file ? img : null;
+/**
+ * Photo for a fighter, cheapest source first:
+ *  1. last run's photo when the article still shows the same file
+ *  2. the article's lead image, if it is free (on Commons)
+ *  3. last run's photo found by a fallback below
+ *  4. a Commons search by name (champions and legends only: it costs several requests)
+ * Fighters still without a photo are filled in bulk by scripts/fill-photos.mjs (Wikidata image).
+ */
+async function pickImage(slug, summary, title, prevImg, contender) {
+  const have = prevImg?.src && fs.existsSync(path.join(ROOT, "public", prevImg.src)) ? prevImg : null;
+  const lead = leadFile(summary);
+  if (have && (!lead || lead === have.file)) return have;
+  const soft = (what) => (e) => (console.log(`(${what} skipped: ${e.message.slice(0, 60)})`), null);
+  return (
+    (await photo(summary, slug).catch(soft("photo"))) ||
+    have ||
+    (contender ? null : await commonsPhoto(clean(summary?.title || title).replace(/^Boxing career of /, ""), slug).catch(soft("commons")))
+  );
 }
 
-async function photo(summary, slug) {
+const leadFile = (summary) => {
   const src = summary?.originalimage?.source || summary?.thumbnail?.source;
-  if (!src) return null;
-  const file = decodeURIComponent(src.split("?")[0].split("/").pop());
+  return src ? decodeURIComponent(src.split("?")[0].split("/").pop()) : null;
+};
+
+async function photo(summary, slug) {
+  const file = leadFile(summary);
+  return file ? commonsFile(file, slug) : null;
+}
+
+/** Download a Commons file if it is freely licensed. */
+async function commonsFile(file, slug) {
   const meta = await wikiGet(
     `https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480&titles=${encodeURIComponent("File:" + file)}`,
     { maxAgeH: 24 * 30 },
@@ -550,10 +569,7 @@ async function main() {
         story: parseLead($),
         articleBytes: bytes,
         views: (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null,
-        image:
-          reuseImage(prev.fighters[r.slug]?.image, summary) ||
-          (await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null))) ||
-          (r.contender ? null : await commonsPhoto(clean(summary?.title || title).replace(/^Boxing career of /, ""), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
+        image: await pickImage(r.slug, summary, title, prev.fighters[r.slug]?.image, r.contender),
         bouts,
       };
       console.log(`${bouts.length} bouts${fighters[r.slug].image ? ", photo" : ""}`);
