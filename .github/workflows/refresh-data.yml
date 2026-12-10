@@ -20,7 +20,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,10 +28,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Wikipedia answers are cached between runs, so a weekly run only re-fetches what is stale
+      - uses: actions/cache/restore@v4
+        with:
+          path: .wiki-cache
+          key: wiki-cache-${{ github.run_id }}
+          restore-keys: wiki-cache-
       - name: Import from Wikipedia
+        timeout-minutes: 150
         run: npm run import:wiki
       - name: Stories (English, Czech, Polish, German)
         run: node scripts/import-stories.mjs
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .wiki-cache
+          key: wiki-cache-${{ github.run_id }}
       - name: Build (recomputes all ratings)
         run: npm run build
       - name: Commit and publish if the data changed

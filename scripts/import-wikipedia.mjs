@@ -313,6 +313,15 @@ function parseRecord($, table) {
   return bouts;
 }
 
+/** Keep last run's photo when the article still shows the same file (or none): saves several requests per fighter. */
+function reuseImage(img, summary) {
+  if (!img?.src || !fs.existsSync(path.join(ROOT, "public", img.src))) return null;
+  const src = summary?.originalimage?.source || summary?.thumbnail?.source;
+  if (!src) return img;
+  const file = decodeURIComponent(src.split("?")[0].split("/").pop());
+  return file === img.file ? img : null;
+}
+
 async function photo(summary, slug) {
   const src = summary?.originalimage?.source || summary?.thumbnail?.source;
   if (!src) return null;
@@ -540,6 +549,7 @@ async function main() {
         articleBytes: bytes,
         views: (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null,
         image:
+          reuseImage(prev.fighters[r.slug]?.image, summary) ||
           (await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null))) ||
           (r.contender ? null : await commonsPhoto(clean(summary?.title || title).replace(/^Boxing career of /, ""), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
         bouts,
