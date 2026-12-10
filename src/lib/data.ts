@@ -356,7 +356,7 @@ function build() {
       titles,
       record,
       nc: fb.filter((b) => b.result === "NC").length,
-      status: legend ? "Retired" : lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
+      status: legend ? "Retired" : !sf?.comeback && lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
       legend,
       rating: st.rating,
       rd: st.rd,

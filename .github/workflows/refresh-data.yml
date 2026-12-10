@@ -37,6 +37,8 @@ jobs:
       - name: Import from Wikipedia
         timeout-minutes: 150
         run: npm run import:wiki
+      - name: Photos missing from English Wikipedia (Wikidata / Commons)
+        run: node scripts/fill-photos.mjs
       - name: Stories (English, Czech, Polish, German)
         run: node scripts/import-stories.mjs
       - uses: actions/cache/save@v4
