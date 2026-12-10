@@ -35,11 +35,23 @@ img, svg, video { max-width: 100%; }
   input, select, textarea { font-size: 16px !important; }
 }
 
-/* big screens and TVs: scale the whole UI (everything is sized in rem) */
-@media (min-width: 1920px) { html { font-size: 112.5%; } }
-@media (min-width: 2560px) { html { font-size: 137.5%; } }
-@media (min-width: 3200px) { html { font-size: 175%; } }
-@media (min-width: 3840px) { html { font-size: 200%; } }
+/* big screens and TVs: scale the whole UI (everything is sized in rem).
+   Width AND height must grow, so ultrawide 21:9 / 32:9 monitors (e.g. 5120×1440) scale by their height,
+   not their width; 4K/5K/8K at 100 % scaling get proportionally larger text. */
+@media (min-width: 1900px) and (min-height: 1000px) { html { font-size: 112.5%; } }
+@media (min-width: 2400px) and (min-height: 1300px) { html { font-size: 137.5%; } }
+@media (min-width: 3000px) and (min-height: 1650px) { html { font-size: 162.5%; } }
+@media (min-width: 3800px) and (min-height: 2100px) { html { font-size: 200%; } }
+@media (min-width: 5000px) and (min-height: 2800px) { html { font-size: 262.5%; } }
+@media (min-width: 7600px) and (min-height: 4200px) { html { font-size: 400%; } }
+
+/* short screens (flip phones closed, phones in landscape, small laptops zoomed): don't pin the header */
+@media (max-height: 600px) {
+  .site-header { position: static !important; }
+  html { scroll-padding-top: 1rem; }
+}
+
+
 
 /* notches / rounded corners */
 .safe-x { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }

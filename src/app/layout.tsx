@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="safe-x sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
+        <header className="site-header safe-x sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:h-16 lg:gap-8">
             <Logo />
             <nav aria-label="Main" className="hidden gap-6 text-sm font-semibold uppercase tracking-wider text-mute lg:flex">
