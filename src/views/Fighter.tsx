@@ -7,6 +7,7 @@ import { Belts, Card, FormDots, Silhouette, asset, flag, methodLabel } from "@/c
 import { SITE_URL } from "@/lib/site";
 import { getFighter, getFighters, getRankings, type BoutView } from "@/lib/data";
 import { alternates, fmt, i18n, type I18n, type Locale } from "@/i18n";
+import { localStory } from "@/lib/stories";
 
 export const fighterParams = () => getFighters().map((f) => ({ slug: f.slug }));
 
@@ -18,7 +19,7 @@ export function fighterMeta(locale: Locale, slug: string): Metadata {
   const title = fmt(t.fighter.metaTitle, { name: f.name });
   return {
     title,
-    description: `${fmt(t.fighter.metaDesc, { name: f.name, record: `${w}-${l}-${d}`, div: div(f.division) })} ${f.story[0]?.slice(0, 140) ?? ""}`.trim(),
+    description: `${fmt(t.fighter.metaDesc, { name: f.name, record: `${w}-${l}-${d}`, div: div(f.division) })} ${(localStory(locale, f.slug)?.story ?? f.story)[0]?.slice(0, 140) ?? ""}`.trim(),
     alternates: alternates(locale, `/fighters/${f.slug}/`),
     // one share card per fighter, shared by all languages
     openGraph: { siteName: "CORNER.", type: "profile", title, images: [{ url: `/og/${f.slug}.png`, width: 1200, height: 630, alt: f.name }] },
@@ -79,6 +80,9 @@ export default function Fighter({ locale, slug }: { locale: Locale; slug: string
   const [w, l, d, ko] = f.record;
   const worldTitleFights = f.bouts.filter((b) => b.titleFight);
   const cm = (n: number | null) => (n ? fmt(t.common.cm, { n }) : "—");
+  const local = localStory(locale, f.slug);
+  const story = local?.story ?? f.story;
+  const storyUrl = local?.url ?? f.wikiUrl;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -247,16 +251,16 @@ export default function Fighter({ locale, slug }: { locale: Locale; slug: string
         </div>
       )}
 
-      {f.story.length > 0 && (
+      {story.length > 0 && (
         <Card title={t.fighter.story}>
-          <div lang="en" className="space-y-4 p-6 leading-relaxed text-zinc-300 md:columns-2 md:gap-10 md:space-y-0 [&>p]:mb-4 [&>p]:break-inside-avoid">
-            {f.story.map((p, i) => (
+          <div lang={local ? locale : "en"} className="space-y-4 p-6 leading-relaxed text-zinc-300 md:columns-2 md:gap-10 md:space-y-0 [&>p]:mb-4 [&>p]:break-inside-avoid">
+            {story.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
           <p className="flex flex-wrap justify-between gap-2 px-6 pb-3 text-[11px] text-mute">
-            <span>{t.fighter.storyLang}</span>
-            <a href={f.wikiUrl!} target="_blank" rel="noopener noreferrer" className="hover:text-white" title="Wikipedia, CC BY-SA 4.0">
+            <span>{local ? "" : t.fighter.storyLang}</span>
+            <a href={storyUrl!} target="_blank" rel="noopener noreferrer" className="hover:text-white" title="Wikipedia, CC BY-SA 4.0">
               {t.fighter.source}
             </a>
           </p>

@@ -30,13 +30,15 @@ jobs:
       - run: npm ci
       - name: Import from Wikipedia
         run: npm run import:wiki
+      - name: Czech & Spanish stories
+        run: node scripts/import-stories.mjs
       - name: Build (recomputes all ratings)
         run: npm run build
       - name: Commit and publish if the data changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/wiki.json public/img/fighters
+          git add src/data/wiki.json src/data/stories.json public/img/fighters
           if git diff --cached --quiet; then
             echo "No changes this week."
             exit 0
