@@ -16,6 +16,7 @@ import path from "node:path";
 import * as cheerio from "cheerio";
 import { restHtml, restSummary, wikiGet } from "./wiki-fetch.mjs";
 import { FIGHTERS } from "../src/data/seed.ts";
+import { LEGENDS } from "../src/data/legends.ts";
 
 const ROOT = process.cwd();
 const OUT_JSON = path.join(ROOT, "src/data/wiki.json");
@@ -75,7 +76,7 @@ const COUNTRY = (() => {
       const code = String.fromCharCode(a, b);
       try {
         const n = dn.of(code);
-        if (n && n !== code) m.set(fold(n), code);
+        if (n && n !== code && !m.has(fold(n))) m.set(fold(n), code); // first code wins: GB before UK, FR before FX
       } catch {}
     }
   const extra = {
@@ -83,7 +84,7 @@ const COUNTRY = (() => {
     "northern ireland": "GB", uk: "GB", "great britain": "GB", russia: "RU", "south korea": "KR", "north korea": "KP",
     "czech republic": "CZ", czechia: "CZ", "the netherlands": "NL", "ivory coast": "CI", "democratic republic of the congo": "CD",
     "dr congo": "CD", "republic of the congo": "CG", turkey: "TR", "türkiye": "TR", "puerto rico": "PR", "hong kong": "HK",
-    macau: "MO", "soviet union": "RU", ussr: "RU", "kingdom of saudi arabia": "SA", uae: "AE", "bosnia and herzegovina": "BA",
+    macau: "MO", "soviet union": "RU", ussr: "RU", yugoslavia: "RS", "kingdom of saudi arabia": "SA", uae: "AE", "bosnia and herzegovina": "BA",
   };
   for (const [k, v] of Object.entries(extra)) m.set(fold(k), v);
   return m;
@@ -156,6 +157,11 @@ function grid($, table) {
 }
 
 // ───────────────────────────────────────── champions
+/** Articles whose infobox has no usable nationality / birthplace. */
+const COUNTRY_OVERRIDE = { "christian-medina": "MX" };
+
+const SECONDARY = /(interim|regular)\s*champion/i; // no \b: Wikipedia glues it to the name ("RussellInterim champion")
+
 async function champions() {
   const html = await restHtml("List of current world boxing champions");
   const $ = cheerio.load(html);
@@ -171,8 +177,10 @@ async function champions() {
         const org = head[i];
         if (!ORGS.includes(org) || !c) return;
         const a = $(c).find('a[rel="mw:WikiLink"]').first();
-        if (!a.length) return;
-        out.push({ org, division, title: titleFromHref(a.attr("href")), name: clean(a.text()) });
+        if (!a.length || a.hasClass("new") || /redlink/.test(a.attr("href") || "")) return; // no article yet
+        // interim / WBA "regular" titles are not the full belt: keep the fighter in the roster, but no belt
+        const secondary = SECONDARY.test($(c).text());
+        out.push({ org, division, title: titleFromHref(a.attr("href")), name: clean(a.text()), secondary });
       });
     }
   });
@@ -183,8 +191,10 @@ async function femaleChampions() {
   const html = await restHtml("List of current female world boxing champions");
   if (!html) return [];
   const $ = cheerio.load(html);
-  const out = [];
+  const out = []; // { org, division: "women-<slug>", title, secondary }
   $("table.wikitable").each((_, t) => {
+    const heading = $(t).closest("section").children("h2,h3,h4").first().text();
+    const div = divisionFromHeading(heading);
     const g = grid($, t);
     const head = g[0].map((c) => clean($(c).text()));
     for (const row of g.slice(1))
@@ -192,7 +202,8 @@ async function femaleChampions() {
         const org = head[i];
         if (!ORGS.includes(org) || !c) return;
         const a = $(c).find('a[rel="mw:WikiLink"]').first();
-        if (a.length) out.push({ org, title: titleFromHref(a.attr("href")) });
+        if (!a.length || a.hasClass("new") || /redlink/.test(a.attr("href") || "")) return; // no article yet
+        out.push({ org, division: div ? `women-${div}` : "women", title: titleFromHref(a.attr("href")), secondary: SECONDARY.test($(c).text()) });
       });
   });
   return out;
@@ -241,6 +252,9 @@ function parseInfobox($) {
       info.stance = /south/i.test(v) ? "Southpaw" : /switch/i.test(v) ? "Switch" : /orth/i.test(v) ? "Orthodox" : null;
     } else if (k === "nationality") {
       info.nationality = v;
+    } else if (["total fights", "wins", "losses", "draws", "no contests"].includes(k)) {
+      const n = parseInt(v.replace(/[^0-9]/g, ""), 10);
+      if (!Number.isNaN(n)) (info.boxRecord ??= {})[k.replace(" ", "_")] = n;
     } else if (k === "nickname(s)" || k === "nickname") {
       info.nickname = clean(td.find("li").first().text() || v).replace(/^"|"$/g, "");
     }
@@ -328,15 +342,99 @@ async function photo(summary, slug) {
   };
 }
 
+const FREE = (lic) => /(CC|Public domain|PD|GFDL)/i.test(lic) && !/non-free|fair use/i.test(lic);
+const stripHtml = (h) => (h ? cheerio.load(h).text().replace(/\s+/g, " ").trim() : "");
+
+async function saveCommonsImage(ii, file, slug) {
+  const em = ii.extmetadata || {};
+  const imgUrl = (ii.thumburl || ii.url).replace("://thumb.wikimedia.org/", "://upload.wikimedia.org/").split("?")[0];
+  const bin = await wikiGet(imgUrl, { binary: true, maxAgeH: 24 * 30 });
+  if (!bin) return null;
+  fs.mkdirSync(IMG_DIR, { recursive: true });
+  fs.writeFileSync(path.join(IMG_DIR, `${slug}.jpg`), bin);
+  return {
+    src: `/img/fighters/${slug}.jpg`,
+    file,
+    author: stripHtml(em.Artist?.value).slice(0, 120) || "Unknown",
+    license: em.LicenseShortName?.value || "",
+    licenseUrl: em.LicenseUrl?.value || null,
+    sourceUrl: ii.descriptionurl,
+  };
+}
+
+/**
+ * Fallback when the article's lead image is missing or not free: search Wikimedia Commons.
+ * A file is accepted only if its name contains the fighter's first and last name, it is freely
+ * licensed, and its title, description or categories mention boxing (avoids namesakes).
+ */
+async function commonsPhoto(name, slug) {
+  const parts = fold(name.replace(/\(.*?\)/g, "")).split(/\s+/).filter((w) => w.length > 1 && !/^(jr|sr|ii|iii)\.?$/.test(w));
+  if (parts.length < 2) return null;
+  const q = encodeURIComponent(`"${name.replace(/\s*\(.*?\)/g, "")}"`);
+  const res = await wikiGet(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=search&srnamespace=6&srlimit=20&srsearch=${q}`);
+  const hits = res ? JSON.parse(res).query?.search ?? [] : [];
+  const first = parts[0];
+  const last = parts[parts.length - 1];
+  const cands = hits
+    .map((h) => h.title)
+    .filter((t) => /\.(jpe?g|png|webp)$/i.test(t))
+    .filter((t) => fold(t).includes(first) && fold(t).includes(last))
+    .filter((t) => !/(painting|gemälde|gemalde|drawing|logo|signature|autograph|poster|flag|map|coat of arms|stamp)/i.test(fold(t)))
+    .map((t) => ({ t, score: (/(,| vs\.? | and | & | with | und )/i.test(t) ? 0 : 2) + (/(crop|portrait|headshot)/i.test(t) ? 1 : 0) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6);
+  if (!cands.length) return null;
+  const titles = cands.map((c) => encodeURIComponent(c.t)).join("|");
+  const meta = await wikiGet(
+    `https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=500&titles=${titles}`,
+  );
+  const pages = meta ? JSON.parse(meta).query?.pages ?? [] : [];
+  for (const c of cands) {
+    const pg = pages.find((p) => p.title === c.t);
+    const ii = pg?.imageinfo?.[0];
+    if (!ii) continue;
+    const em = ii.extmetadata || {};
+    if (!FREE(em.LicenseShortName?.value || "")) continue;
+    const context = `${c.t} ${stripHtml(em.ImageDescription?.value)} ${em.Categories?.value || ""}`;
+    // whole words only ("ring" must not match "during"); skip obvious namesakes
+    if (
+      !/\b(box(er|ers|ing|eo|eur|kampf)?|boxe|boks(er|ör)?|pugil\w*|bout|weigh-?ins?|knockout|ring ?walk|fight(s|er|ers|ing)?|champion(ship)?s?)\b/i.test(context) &&
+      !/бокс|拳|ボクシング|복싱/i.test(context)
+    )
+      continue;
+    if (/\b(navy|army|air force|marine corps|comic-?con|actor|actress|singer|politician|senator|footballer)\b/i.test(context)) continue;
+    return saveCommonsImage(ii, c.t.replace(/^File:/, ""), slug);
+  }
+  return null;
+}
+
+/** Average monthly English-Wikipedia pageviews over the last 6 full months (fan-interest signal). */
+async function pageviews(title) {
+  if (process.env.NO_PAGEVIEWS) return null;
+  const now = new Date();
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)); // last day of previous month
+  const start = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 5, 1));
+  const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(
+    title.replace(/ /g, "_"),
+  )}/monthly/${ymd(start)}00/${ymd(end)}00`;
+  // one polite attempt only: this API is often rate-limited for shared IPs; the site falls back to article size
+  const t = await wikiGet(url, { maxAgeH: 24 * 7, attempts: 1 }).catch(() => null);
+  const items = t ? JSON.parse(t).items ?? [] : [];
+  return items.length ? Math.round(items.reduce((a, i) => a + i.views, 0) / items.length) : null;
+}
+
 async function loadFighter(candidates) {
-  for (const title of candidates) {
+  // some very famous fighters keep their record in a separate "Boxing career of …" article
+  const all = [...candidates, ...candidates.map((t) => `Boxing career of ${t}`)];
+  for (const title of all) {
     const html = await restHtml(title);
     if (!html) continue;
     const $ = cheerio.load(html);
     const table = findRecordTable($);
     if (!table.length) continue; // disambiguation page or not a boxer
     const canonical = $('link[rel="dc:isVersionOf"]').attr("href");
-    return { $, table, title: canonical ? titleFromHref(canonical.split("/wiki/")[1] || title) : title };
+    return { $, table, bytes: html.length, title: canonical ? titleFromHref(canonical.split("/wiki/")[1] || title) : title };
   }
   return null;
 }
@@ -360,10 +458,19 @@ async function main() {
     sex: f.sex ?? "M",
     seed: true,
   }));
+  for (const l of LEGENDS) {
+    roster.push({ slug: l.slug, candidates: [l.wiki, ascii(l.wiki)], division: l.division, sex: l.sex ?? "M", seed: false, legend: true });
+  }
   for (const c of champs) {
     const slug = slugify(c.title);
     if (!roster.some((r) => r.slug === slug || r.candidates.includes(c.title))) {
       roster.push({ slug, candidates: [c.title], division: c.division, sex: "M", seed: false });
+    }
+  }
+  for (const c of femaleChamps) {
+    const slug = slugify(c.title);
+    if (!roster.some((r) => r.slug === slug || r.candidates.includes(c.title))) {
+      roster.push({ slug, candidates: [c.title], division: c.division, sex: "F", seed: false });
     }
   }
 
@@ -372,18 +479,24 @@ async function main() {
   const failed = [];
   const list = ONLY.length ? roster.filter((r) => ONLY.includes(r.slug)) : roster;
 
+  async function importAll(list, label = "") {
   for (const [i, r] of list.entries()) {
-    process.stdout.write(`• [${i + 1}/${list.length}] ${r.slug} … `);
+    process.stdout.write(`• ${label}[${i + 1}/${list.length}] ${r.slug} … `);
     try {
       const got = await loadFighter(r.candidates);
+      if (!got && r.contender) {
+        console.log("skipped (no record)");
+        continue;
+      }
       if (!got) {
         console.log("no boxing record found");
         failed.push(r.slug);
         if (prev.fighters[r.slug]) fighters[r.slug] = prev.fighters[r.slug];
         continue;
       }
-      const { $, table, title } = got;
-      const myBelts = champs.filter((c) => c.title === title || r.candidates.includes(c.title));
+      const { $, table, title, bytes } = got;
+      const myBelts = champs.filter((c) => !c.secondary && (c.title === title || r.candidates.includes(c.title)));
+      const anyChamp = champs.find((c) => c.title === title || r.candidates.includes(c.title));
       const dup = Object.values(fighters).find((f) => f.wiki === title);
       if (dup) {
         // same article reached through another name (e.g. "Saúl Álvarez" vs "Canelo Álvarez"): merge belts, keep one profile
@@ -392,27 +505,43 @@ async function main() {
         console.log(`duplicate of ${dup.slug}, merged`);
         continue;
       }
-      const summary = await restSummary(title);
       const bouts = parseRecord($, table);
+      if (r.contender) {
+        // contenders must be established and active: 10+ pro bouts, fought in the last 18 months
+        const last = bouts.map((b) => b.date).sort().at(-1);
+        if (bouts.length < 10 || !last || Date.now() - Date.parse(last) > 548 * 864e5) {
+          console.log(`skipped (${bouts.length} bouts, last ${last ?? "—"})`);
+          continue;
+        }
+        const recentDiv = [...bouts].sort((a, b) => b.date.localeCompare(a.date)).find((b) => b.division)?.division;
+        if (recentDiv) r.division = r.sex === "F" ? `women-${recentDiv}` : recentDiv;
+      }
+      const summary = await restSummary(title);
       const titles = myBelts.map((c) => c.org);
-      const fTitles = femaleChamps.filter((c) => c.title === title || r.candidates.includes(c.title)).map((c) => c.org);
-      const champDivision = myBelts[0]?.division;
+      const fChamp = femaleChamps.filter((c) => c.title === title || r.candidates.includes(c.title));
+      const fTitles = fChamp.filter((c) => !c.secondary).map((c) => c.org);
+      const champDivision = myBelts[0]?.division || anyChamp?.division || fChamp.find((c) => !c.secondary)?.division || fChamp[0]?.division;
       fighters[r.slug] = {
         slug: r.slug,
         wiki: title,
         url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
-        name: clean(summary?.title || title).replace(/\s*\(boxer\)$/, ""),
+        name: clean(summary?.title || title).replace(/\s*\(boxer\)$/, "").replace(/^Boxing career of /, ""),
         description: summary?.description || null,
         sex: r.sex,
         division: champDivision || r.division,
         seed: r.seed,
+        ...(r.legend ? { legend: true } : {}),
         titles: [...new Set([...titles, ...fTitles])],
         ...(() => {
           const ib = parseInfobox($);
-          return { ...ib, country: nationalityCode(ib.nationality) || countryCode(ib.birthPlace) };
+          return { ...ib, country: COUNTRY_OVERRIDE[r.slug] || nationalityCode(ib.nationality) || countryCode(ib.birthPlace) };
         })(),
         story: parseLead($),
-        image: await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null)),
+        articleBytes: bytes,
+        views: (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null,
+        image:
+          (await photo(summary, r.slug).catch((e) => (console.log(`(photo skipped: ${e.message.slice(0, 60)})`), null))) ||
+          (r.contender ? null : await commonsPhoto(clean(summary?.title || title).replace(/^Boxing career of /, ""), r.slug).catch((e) => (console.log(`(commons skipped: ${e.message.slice(0, 60)})`), null))),
         bouts,
       };
       console.log(`${bouts.length} bouts${fighters[r.slug].image ? ", photo" : ""}`);
@@ -421,6 +550,63 @@ async function main() {
       failed.push(r.slug);
       if (prev.fighters[r.slug]) fighters[r.slug] = prev.fighters[r.slug];
     }
+  }
+  }
+
+  await importAll(list);
+
+  // Contenders: everyone today's tracked fighters have fought in the last 3 years who has their own
+  // Wikipedia article, is still active and has 10+ pro bouts. The rating engine then sorts them, so
+  // every division gets a real top 10–15 instead of only the belt holders.
+  if (!ONLY.length && !process.env.NO_CONTENDERS) {
+    const since = new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10);
+    const known = new Set(Object.values(fighters).map((f) => f.wiki));
+    const seen = new Map();
+    for (const f of Object.values(fighters)) {
+      if (f.legend) continue;
+      for (const b of f.bouts) {
+        if (b.date < since || !b.opponentWiki || known.has(b.opponentWiki) || seen.has(b.opponentWiki)) continue;
+        seen.set(b.opponentWiki, { sex: f.sex, division: f.division });
+      }
+    }
+    const contenders = [...seen].map(([t, info]) => ({
+      slug: slugify(t),
+      candidates: [t],
+      division: info.division,
+      sex: info.sex,
+      seed: false,
+      contender: true,
+    })).filter((r) => !fighters[r.slug]);
+    console.log(`\n• Contenders: ${contenders.length} recent opponents with an article`);
+    await importAll(contenders, "contender ");
+
+    // second wave, only for men's divisions that still have fewer than 12 active fighters:
+    // the recent opponents of everyone now in those divisions
+    const activeIn = (d) =>
+      Object.values(fighters).filter((f) => !f.legend && f.division === d && f.bouts.some((b) => Date.now() - Date.parse(b.date) < 548 * 864e5)).length;
+    const thin = new Set(Object.values(fighters).filter((f) => f.sex === "M" && !f.legend).map((f) => f.division).filter((d) => activeIn(d) < 12));
+    if (thin.size) {
+      const known2 = new Set(Object.values(fighters).map((f) => f.wiki));
+      const seen2 = new Map();
+      for (const f of Object.values(fighters)) {
+        if (f.legend || !thin.has(f.division)) continue;
+        for (const b of f.bouts)
+          if (b.date >= since && b.opponentWiki && !known2.has(b.opponentWiki) && !seen.has(b.opponentWiki) && !seen2.has(b.opponentWiki))
+            seen2.set(b.opponentWiki, { sex: f.sex, division: f.division });
+      }
+      const wave2 = [...seen2].map(([t, info]) => ({ slug: slugify(t), candidates: [t], division: info.division, sex: info.sex, seed: false, contender: true })).filter((r) => !fighters[r.slug]);
+      console.log(`\n• Thin divisions (${[...thin].join(", ")}): ${wave2.length} more candidates`);
+      await importAll(wave2, "wave2 ");
+    }
+  }
+
+  // ── sanity checks before anything is written ───────────────────────────────
+  const problems = validate(fighters, prev.fighters);
+  for (const w of problems.warnings) console.log(`  ⚠ ${w}`);
+  if (problems.fatal.length) {
+    for (const e of problems.fatal) console.error(`  ✖ ${e}`);
+    console.error("\nImport looks broken — src/data/wiki.json was NOT changed.");
+    process.exit(1);
   }
 
   const out = {
@@ -431,6 +617,38 @@ async function main() {
   fs.writeFileSync(OUT_JSON, JSON.stringify(out, null, 1) + "\n");
   console.log(`\nWrote ${Object.keys(out.fighters).length} fighters to ${path.relative(ROOT, OUT_JSON)}.`);
   if (failed.length) console.log(`Not found / failed (${failed.length}): ${failed.join(", ")}`);
+}
+
+/**
+ * Catches a broken import (Wikipedia layout change, network failure, typo in a record) before it
+ * reaches the site. Fatal problems stop the import; warnings are only reported.
+ */
+function validate(next, prevFighters) {
+  const fatal = [];
+  const warnings = [];
+  const today = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
+  const core = (fs) => Object.values(fs).filter((f) => f.seed || f.legend || (f.titles ?? []).length);
+  const prevCore = core(prevFighters).length;
+  if (!ONLY.length && prevCore && core(next).length < prevCore * 0.9)
+    fatal.push(`only ${core(next).length} core fighters imported (was ${prevCore})`);
+  for (const f of Object.values(next)) {
+    const n = f.bouts.length;
+    const old = prevFighters[f.slug];
+    if (old && old.bouts.length >= 5 && n < old.bouts.length - 2)
+      fatal.push(`${f.slug}: record shrank from ${old.bouts.length} to ${n} bouts`);
+    if (f.bouts.some((b) => b.date > today)) warnings.push(`${f.slug}: bout dated in the future`);
+    const nums = f.bouts.map((b) => b.no).filter(Boolean);
+    if (new Set(nums).size !== nums.length) warnings.push(`${f.slug}: duplicate bout numbers`);
+    const r = f.boxRecord;
+    if (r) {
+      const w = f.bouts.filter((b) => b.result === "W").length;
+      const l = f.bouts.filter((b) => b.result === "L").length;
+      const d = f.bouts.filter((b) => b.result === "D").length;
+      if (r.wins !== undefined && r.losses !== undefined && (Math.abs(r.wins - w) > 1 || Math.abs(r.losses - l) > 1 || Math.abs((r.draws ?? 0) - d) > 1))
+        warnings.push(`${f.slug}: table ${w}-${l}-${d} vs infobox ${r.wins}-${r.losses}-${r.draws ?? 0}`);
+    }
+  }
+  return { fatal, warnings };
 }
 
 main().catch((e) => {

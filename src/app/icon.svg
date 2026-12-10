@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0b0b0d"/>
+  <g fill="none" stroke-width="9" stroke-linecap="butt">
+    <path d="M40 22v-2.5q0-7.5-7.5-7.5h-8q-7.5 0-7.5 7.5v25q0 7.5 7.5 7.5h8q7.5 0 7.5-7.5V42" stroke="#00dcff" stroke-opacity=".8" transform="translate(-2 0)"/>
+    <path d="M40 22v-2.5q0-7.5-7.5-7.5h-8q-7.5 0-7.5 7.5v25q0 7.5 7.5 7.5h8q7.5 0 7.5-7.5V42" stroke="#ff283c" stroke-opacity=".8" transform="translate(2 0)"/>
+    <path d="M40 22v-2.5q0-7.5-7.5-7.5h-8q-7.5 0-7.5 7.5v25q0 7.5 7.5 7.5h8q7.5 0 7.5-7.5V42" stroke="#fff"/>
+  </g>
+  <rect x="46" y="43" width="9" height="9" fill="#e5262d"/>
+</svg>

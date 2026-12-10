@@ -1,6 +1,7 @@
 "use client";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { RatingPoint } from "@/lib/data";
+import { useI18n } from "@/i18n/client";
 
 export interface Series {
   name: string;
@@ -9,9 +10,8 @@ export interface Series {
 }
 
 const ts = (d: string) => Date.parse(d);
-const fmt = (t: number) => new Date(t).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
-
 function Tip({ active, payload }: { active?: boolean; payload?: { payload: RatingPoint & { t: number }; color: string; name: string }[] }) {
+  const { t, date } = useI18n();
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-line bg-ink px-3 py-2 text-xs shadow-xl">
@@ -20,13 +20,13 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Ratin
         return (
           <div key={p.name} className="space-y-0.5 py-1">
             <div className="font-semibold" style={{ color: p.color }}>{p.name}</div>
-            <div className="text-mute">{new Date(d.t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}</div>
+            <div className="text-mute">{date(new Date(d.t).toISOString())}</div>
             {d.opponent ? (
               <div>
-                <span className={d.result === "W" ? "text-win" : d.result === "L" ? "text-loss" : "text-draw"}>{d.result}</span> vs {d.opponent} · {d.method}
+                <span className={d.result === "W" ? "text-win" : d.result === "L" ? "text-loss" : "text-draw"}>{d.result}</span> {t.common.vs} {d.opponent} · {d.method}
               </div>
             ) : (
-              <div className="text-mute">Rating checkpoint</div>
+              <div className="text-mute">{t.fighter.checkpoint}</div>
             )}
             <div>
               <span className="font-semibold tabular">{Math.round(d.rating)}</span>
@@ -45,6 +45,8 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Ratin
 }
 
 export function RatingChart({ series, height = 300 }: { series: Series[]; height?: number }) {
+  const { date } = useI18n();
+  const fmt = (t: number) => date(new Date(t).toISOString(), { month: "short", year: "numeric" });
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer>
