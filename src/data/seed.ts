@@ -51,6 +51,8 @@ export const ORGANIZATIONS = [
     foundedNote: "as the NBA; renamed 1962",
     notes: "Oldest of the four major bodies; awards multiple belt tiers.",
     color: "#d4a72c",
+    // photo of the world title belt (Wikimedia Commons; cropped)
+    belt: { src: "/img/belts/wba.jpg", author: "Johnnynajjar", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:WBA_CHAMPIONSHIP_BELT_cropped.jpg" },
   },
   {
     code: "WBC",
@@ -59,6 +61,8 @@ export const ORGANIZATIONS = [
     foundedNote: null,
     notes: "Known for its green and gold belt and high profile among major stars.",
     color: "#22a55a",
+    // photo of the world title belt (Wikimedia Commons; cropped)
+    belt: { src: "/img/belts/wbc.jpg", author: "Brain66677888", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:WBC_Heavyweight_Champion_belt.jpg" },
   },
   {
     code: "IBF",
@@ -67,6 +71,8 @@ export const ORGANIZATIONS = [
     foundedNote: "formed from the USBA",
     notes: "Recognized as a major body in the 1980s; known for strict mandatory title defenses.",
     color: "#e5262d",
+    // photo of the world title belt (Wikimedia Commons; cropped)
+    belt: { src: "/img/belts/ibf.jpg", author: "Johnnynajjar", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:IBFworldbelt.jpg" },
   },
   {
     code: "WBO",
@@ -75,6 +81,8 @@ export const ORGANIZATIONS = [
     foundedNote: null,
     notes: "Youngest of the four major sanctioning bodies; gained full major status in the 2000s.",
     color: "#3b82f6",
+    // photo of the world title belt (Wikimedia Commons; cropped)
+    belt: { src: "/img/belts/wbo.jpg", author: "Albert Calvelo (PRIB)", license: "Public domain", licenseUrl: null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Manny_Pacquiao_donates_WBO_belt_to_Senate.jpg" },
   },
 ] as const;
 

@@ -125,6 +125,14 @@ const pl: Messages = {
     storyLang: "Historia pochodzi na razie z angielskiej Wikipedii.",
     source: "Źródło ↗",
     proRecord: { one: "Rekord zawodowy · {n} walka", few: "Rekord zawodowy · {n} walki", many: "Rekord zawodowy · {n} walk", other: "Rekord zawodowy · {n} walki" },
+    auto: {
+      record: "{name} ma zawodowy rekord {w}-{l}-{d} (wygrane przez KO: {ko}), liczba walk: {n}, w latach {from}–{to}.",
+      titles: "Liczba dużych tytułów zdobytych w karierze: {n}.",
+      best: "Według ratingu CORNER. najcenniejsze zwycięstwo to walka z {opp} ({method}, {date}), który miał wtedy rating {rating}.",
+      last: "Ostatnia odnotowana walka: {opp}, {date} – {result}.",
+      rating: "Najwyższy rating CORNER. wyniósł {peak} w roku {year}; obecny rating to {rating}.",
+      results: { W: "zwycięstwo", L: "porażka", D: "remis", NC: "no contest" },
+    },
     noBouts: "Brak zaimportowanych walk.",
     cols: { no: "Nr", result: "Wynik", opponent: "Rywal", method: "Sposób", date: "Data", location: "Miejsce", notes: "Uwagi", delta: "Δ ratingu" },
     recordNote: "★ walka o mistrzostwo świata (WBA/WBC/IBF/WBO). Rekord zaimportowany z {wiki} (CC BY-SA 4.0).",
@@ -155,6 +163,8 @@ const pl: Messages = {
     orgMetaTitle: "Mistrzowie świata {org}",
     orgMetaDesc: "{name} — obecni mistrzowie świata we wszystkich kategoriach.",
     worldChampions: "Mistrzowie świata {org}",
+    beltAlt: "Pas mistrza świata {org}",
+    beltPhotos: "Zdjęcia pasów",
     vacant: "Wakat / brak w danych",
     info: {
       WBA: { note: "jako NBA; nazwa zmieniona w 1962", notes: "Najstarsza z czterech głównych federacji; przyznaje kilka rodzajów pasów." },

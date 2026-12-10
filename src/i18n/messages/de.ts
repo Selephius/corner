@@ -125,6 +125,14 @@ const de: Messages = {
     storyLang: "Die Geschichte stammt vorerst aus der englischen Wikipedia.",
     source: "Quelle ↗",
     proRecord: { one: "Profibilanz · {n} Kampf", other: "Profibilanz · {n} Kämpfe" },
+    auto: {
+      record: "{name} hat eine Profibilanz von {w}-{l}-{d} ({ko} K.-o.-Siege) aus {n} Kämpfen zwischen {from} und {to}.",
+      titles: "Große Titel in der Karriere: {n}.",
+      best: "Nach CORNER.-Rating war der wertvollste Sieg der gegen {opp} ({method}, {date}), der damals ein Rating von {rating} hatte.",
+      last: "Der letzte erfasste Kampf: gegen {opp} am {date} – {result}.",
+      rating: "Das höchste CORNER.-Rating lag bei {peak} im Jahr {year}; aktuell liegt es bei {rating}.",
+      results: { W: "Sieg", L: "Niederlage", D: "Unentschieden", NC: "No Contest" },
+    },
     noBouts: "Noch keine Kämpfe importiert.",
     cols: { no: "Nr.", result: "Ergebnis", opponent: "Gegner", method: "Art", date: "Datum", location: "Ort", notes: "Anmerkungen", delta: "Rating Δ" },
     recordNote: "★ WM-Kampf (WBA/WBC/IBF/WBO). Bilanz übernommen aus {wiki} (CC BY-SA 4.0).",
@@ -155,6 +163,8 @@ const de: Messages = {
     orgMetaTitle: "{org}-Weltmeister",
     orgMetaDesc: "{name} — aktuelle Weltmeister in allen Gewichtsklassen.",
     worldChampions: "{org}-Weltmeister",
+    beltAlt: "{org}-Weltmeistergürtel",
+    beltPhotos: "Fotos der Gürtel",
     vacant: "Vakant / nicht im Datensatz",
     info: {
       WBA: { note: "als NBA; 1962 umbenannt", notes: "Ältester der vier großen Verbände; vergibt mehrere Gürtelstufen." },

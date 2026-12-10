@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Oswald } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { CommandK } from "@/components/CommandK";
@@ -9,10 +9,9 @@ import { AS_OF } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import { i18n, LOCALE_META, type Locale } from "@/i18n";
 
-// Anton has Latin only: Cyrillic headings fall through to Oswald, Japanese to the system's Japanese font.
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", adjustFontFallback: false });
-const oswald = Oswald({ weight: "600", subsets: ["cyrillic"], variable: "--font-oswald", preload: false, adjustFontFallback: false });
-const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-inter" });
+// Anton covers Latin incl. Czech, Polish and German letters.
+const anton = Anton({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-anton" });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -44,7 +43,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     { href: "/methodology", label: t.nav.methodology },
   ];
   return (
-    <html lang={locale} className={`${anton.variable} ${oswald.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${anton.variable} ${inter.variable}`}>
       <body className="min-h-screen">
         <LocaleProvider locale={locale}>
           <a href="#main" className="skip-link">

@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - name: Import from Wikipedia
         run: npm run import:wiki
-      - name: Czech & Spanish stories
+      - name: Stories (English, Czech, Polish, German)
         run: node scripts/import-stories.mjs
       - name: Build (recomputes all ratings)
         run: npm run build

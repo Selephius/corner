@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Avatar, Belts, Card, flag } from "@/components/ui";
+import { Avatar, Belts, Card, asset, flag } from "@/components/ui";
 import { ORGANIZATIONS, WEIGHT_CLASSES, getOrgChampions, getWomenChampions } from "@/lib/data";
 import { alternates, fmt, i18n, type Locale } from "@/i18n";
 
@@ -24,6 +24,8 @@ export default function Organizations({ locale }: { locale: Locale }) {
           const info = t.orgs.info[o.code];
           return (
             <Link key={o.code} href={href(`/organizations/${o.code.toLowerCase()}`)} className="group rounded-xl border border-line bg-panel p-5 hover:border-mute" style={{ borderTopColor: o.color, borderTopWidth: 3 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(o.belt.src)} alt={fmt(t.orgs.beltAlt, { org: o.code })} loading="lazy" className="mb-4 h-36 w-full rounded-lg bg-white object-cover" />
               <div className="font-display text-4xl" style={{ color: o.color }}>{o.code}</div>
               <div className="font-semibold">{o.name}</div>
               <div className="mt-1 text-xs text-mute">
@@ -36,6 +38,21 @@ export default function Organizations({ locale }: { locale: Locale }) {
           );
         })}
       </div>
+
+      <p className="-mt-4 text-[11px] text-mute">
+        {t.orgs.beltPhotos}:{" "}
+        {ORGANIZATIONS.map((o, i) => (
+          <span key={o.code}>
+            {i > 0 && " · "}
+            {o.code}{" "}
+            <a href={o.belt.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              {o.belt.author}
+            </a>
+            , {o.belt.license}
+          </span>
+        ))}{" "}
+        (Wikimedia Commons)
+      </p>
 
       <Card title={t.orgs.byDivision}>
         <div className="overflow-x-auto">
