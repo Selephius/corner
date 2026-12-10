@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import * as cheerio from "cheerio";
 import { wikiGet } from "./wiki-fetch.mjs";
+import { commonsPhoto } from "./commons-photo.mjs";
 
 const ROOT = process.cwd();
 const OUT_JSON = path.join(ROOT, "src/data/wiki.json");
@@ -110,6 +111,20 @@ for (const f of missing) {
     break;
   }
 }
+
+// 5. Still nothing: search Commons by name (strict: name in the file name, boxing context, free licence)
+let searched = 0;
+for (const f of missing) {
+  if (data.fighters[f.slug].image) continue;
+  const img = await commonsPhoto(f.name, f.slug).catch((e) => (console.log(`  (commons skipped for ${f.slug}: ${e.message.slice(0, 60)})`), null));
+  if (img) {
+    data.fighters[f.slug].image = img;
+    found++;
+    searched++;
+    console.log(`  ✓ ${f.slug} ← ${img.file} (${img.license}, Commons search)`);
+  }
+}
+console.log(`Commons search found ${searched} more`);
 
 fs.writeFileSync(OUT_JSON, JSON.stringify(data, null, 1) + "\n");
 console.log(`${found} photos added, ${missing.length - found} fighters still without a free photo`);

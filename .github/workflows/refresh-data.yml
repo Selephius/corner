@@ -60,6 +60,8 @@ jobs:
           git config user.name "corner-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Weekly data refresh from Wikipedia ($(date -u +%Y-%m-%d))"
+          # main may have moved while this ran (e.g. a merged pull request): replay the data commit on top
+          git pull --rebase origin main
           git push origin HEAD:main
           # pushes made with the workflow token don't trigger other workflows, so start the Pages deploy explicitly
           gh workflow run pages.yml --ref main
