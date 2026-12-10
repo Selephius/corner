@@ -72,7 +72,7 @@ export function LanguageSwitcher() {
       >
         <Flag code={cur.flag} />
         <span className="hidden md:inline">{cur.name}</span>
-        <span className="font-semibold uppercase md:hidden">{locale}</span>
+        <span className="font-semibold md:hidden">{cur.flag}</span>
         <svg aria-hidden viewBox="0 0 12 12" className={`h-3 w-3 fill-current transition ${open ? "rotate-180" : ""}`}><path d="M2 4l4 4 4-4z" /></svg>
       </button>
       {open && (

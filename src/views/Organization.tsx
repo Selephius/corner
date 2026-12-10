@@ -49,8 +49,8 @@ export default function Organization({ locale, code }: { locale: Locale; code: s
               {c ? (
                 <Link href={href(`/fighters/${c.slug}`)} className="min-w-0 flex-1 hover:text-blood">
                   <span className="font-semibold">{flag(c.country)} {c.name}</span>
-                  <span className="ml-2 text-xs text-mute">{record(c.record)}</span>
-                  {c.titles?.length === 4 && <span className="ml-2 text-xs font-bold uppercase text-amber-300">{t.common.undisputed}</span>}
+                  <span className="ml-2 inline-block text-xs text-mute">{record(c.record)}</span>
+                  {c.titles?.length === 4 && <span className="block text-xs font-bold uppercase text-amber-300 sm:ml-2 sm:inline">{t.common.undisputed}</span>}
                 </Link>
               ) : (
                 <span className="flex-1 text-sm text-mute">{t.orgs.vacant}</span>
