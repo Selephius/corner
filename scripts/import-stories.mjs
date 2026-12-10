@@ -43,14 +43,19 @@ async function langlinks(titles, lang) {
   const map = {};
   for (let i = 0; i < titles.length; i += 50) {
     const batch = titles.slice(i, i + 50);
-    const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=langlinks&lllang=${lang}&lllimit=max&titles=${batch.map(encodeURIComponent).join("|")}`;
-    const j = JSON.parse(await wikiGet(url, { maxAgeH: 24 * 7 }));
-    const back = {}; // normalized/redirected title → requested title
-    for (const n of [...(j.query.normalized || []), ...(j.query.redirects || [])]) back[n.to] = back[n.from] ?? n.from;
-    for (const p of j.query.pages || []) {
-      const link = p.langlinks?.[0]?.title;
-      if (link) map[back[p.title] ?? p.title] = link;
-    }
+    const base = `https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=langlinks&lllang=${lang}&lllimit=max&titles=${batch.map(encodeURIComponent).join("|")}`;
+    let cont = "";
+    do {
+      // results come in pages: follow "continue" until every title has been answered
+      const j = JSON.parse(await wikiGet(base + cont, { maxAgeH: 24 * 7 }));
+      const back = {}; // normalized/redirected title → requested title
+      for (const n of [...(j.query?.normalized || []), ...(j.query?.redirects || [])]) back[n.to] = back[n.from] ?? n.from;
+      for (const p of j.query?.pages || []) {
+        const link = p.langlinks?.[0]?.title;
+        if (link) map[back[p.title] ?? p.title] = link;
+      }
+      cont = j.continue?.llcontinue ? `&llcontinue=${encodeURIComponent(j.continue.llcontinue)}` : "";
+    } while (cont);
   }
   return map;
 }
