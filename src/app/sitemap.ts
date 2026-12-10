@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ORGANIZATIONS.map((o) => `/organizations/${o.code.toLowerCase()}/`),
     "/matchups/",
     "/legends/",
+    "/special-belts/",
     "/compare/",
     "/methodology/",
     ...getFighters().map((f) => `/fighters/${f.slug}/`),

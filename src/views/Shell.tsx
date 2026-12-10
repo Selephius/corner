@@ -37,6 +37,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
   const NAV = [
     { href: "/rankings/p4p", label: t.nav.rankings },
     { href: "/organizations", label: t.nav.belts },
+    { href: "/special-belts", label: t.nav.special },
     { href: "/matchups", label: t.nav.wanted },
     { href: "/legends", label: t.nav.legends },
     { href: "/compare", label: t.nav.compare },
