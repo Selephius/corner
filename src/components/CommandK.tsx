@@ -1,11 +1,30 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { SearchItem } from "@/lib/data";
+import { useI18n } from "@/i18n/client";
+
+interface SearchData {
+  fighters: { s: string; n: string; d: string; c: string; t: string }[];
+  divisions: string[];
+}
+interface SearchItem {
+  kind: "fighter" | "division";
+  href: string;
+  label: string;
+  sub: string;
+  terms: string;
+}
+let dataPromise: Promise<SearchData | null> | null = null;
+const loadData = () =>
+  (dataPromise ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/data/search.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => ((dataPromise = null), null)));
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-export function CommandK({ items }: { items: SearchItem[] }) {
+export function CommandK() {
+  const { t, href, div } = useI18n();
+  const [data, setData] = useState<SearchData | null>(null);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -24,12 +43,24 @@ export function CommandK({ items }: { items: SearchItem[] }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
   useEffect(() => {
+    if (open && !data) loadData().then(setData);
     if (open) {
       setQ("");
       setSel(0);
       setTimeout(() => input.current?.focus(), 0);
     }
   }, [open]);
+
+  const items = useMemo<SearchItem[]>(
+    () =>
+      data
+        ? [
+            ...data.fighters.map((f) => ({ kind: "fighter" as const, href: href(`/fighters/${f.s}`), label: f.n, sub: `${div(f.d)} · ${f.c}`, terms: f.t })),
+            ...data.divisions.map((d) => ({ kind: "division" as const, href: href(`/rankings/${d}`), label: div(d), sub: t.search.rankings, terms: `${div(d)} ${d.replace(/-/g, " ")}` })),
+          ]
+        : [],
+    [data, href, div, t],
+  );
 
   const results = useMemo(() => {
     const n = norm(q.trim());
@@ -55,13 +86,14 @@ export function CommandK({ items }: { items: SearchItem[] }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        aria-label="Search fighters"
+        onPointerEnter={() => void loadData()}
+        aria-label={t.search.aria}
         className="flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-mute hover:border-mute sm:gap-3 sm:py-1.5"
       >
         <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 fill-current"><path d="M8.5 2a6.5 6.5 0 0 1 5.18 10.43l4.2 4.2-1.25 1.25-4.2-4.2A6.5 6.5 0 1 1 8.5 2Zm0 1.8a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Z" /></svg>
-        <span className="hidden sm:inline">Search fighters…</span>
-        <span className="sm:hidden">Search</span>
-        <kbd className="hidden rounded border border-line px-1.5 text-[10px] [@media(hover:hover)_and_(pointer:fine)]:sm:inline">Ctrl K</kbd>
+        <span className="hidden lg:inline">{t.search.button}</span>
+        <span className="hidden sm:inline lg:hidden">{t.search.short}</span>
+        <kbd className="hidden rounded border border-line px-1.5 text-[10px] [@media(hover:hover)_and_(pointer:fine)]:lg:inline">Ctrl K</kbd>
       </button>
       {open && (
         <div className="fixed inset-0 z-50 bg-black/70 p-4 pt-[12vh]" onClick={() => setOpen(false)}>
@@ -78,11 +110,11 @@ export function CommandK({ items }: { items: SearchItem[] }) {
                 if (e.key === "ArrowUp") setSel((s) => Math.max(s - 1, 0));
                 if (e.key === "Enter" && results[sel]) go(results[sel].href);
               }}
-              placeholder="Search fighters, divisions…"
+              placeholder={t.search.placeholder}
               className="w-full border-b border-line bg-transparent px-5 py-4 text-lg outline-none placeholder:text-mute"
             />
             <ul className="max-h-[50vh] overflow-y-auto py-2">
-              {results.length === 0 && <li className="px-5 py-3 text-sm text-mute">No results</li>}
+              {results.length === 0 && <li className="px-5 py-3 text-sm text-mute">{data ? t.search.none : t.search.loading}</li>}
               {results.map((r, i) => (
                 <li key={r.href}>
                   <button

@@ -4,6 +4,7 @@ import { AS_OF, ORGANIZATIONS, getFighters, rankingKeys } from "@/lib/data";
 export const dynamic = "force-static";
 
 import { SITE_URL } from "@/lib/site";
+import { LOCALES, localePath } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(AS_OF);
@@ -19,5 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/methodology/",
     ...getFighters().map((f) => `/fighters/${f.slug}/`),
   ];
-  return paths.map((p) => ({ url: SITE_URL + p, lastModified }));
+  // one entry per page, with every language version listed as an alternate (hreflang)
+  return paths.map((p) => ({
+    url: SITE_URL + p,
+    lastModified,
+    alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, SITE_URL + localePath(l, p)])) },
+  }));
 }

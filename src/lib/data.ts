@@ -450,7 +450,7 @@ export type FightTag = "Undisputed on the line" | "Unification" | "Undefeated cl
 
 export interface DreamFight {
   id: string;
-  division: string;
+  divisions: string[]; // division slugs (two when the fighters are in adjacent divisions)
   a: Fighter;
   b: Fighter;
   pA: number;
@@ -502,8 +502,8 @@ export function getDreamFights(limit = 18): DreamFight[] {
         (tags.includes("P4P clash") ? 0.3 : 0) -
         (same ? 0 : 0.15);
       const score = 1.3 * pop + quality + 0.6 * competitive + bonus;
-      const division = same ? divisionName(a.division) : `${divisionName(b.division)} / ${divisionName(a.division)}`;
-      pairs.push({ id: `${a.slug}-${b.slug}`, division, a, b, pA, stars: 0, score, tags });
+      const divisions = same ? [a.division] : [b.division, a.division];
+      pairs.push({ id: `${a.slug}-${b.slug}`, divisions, a, b, pA, stars: 0, score, tags });
     }
 
   // greedy pick: best first, each fighter at most twice so the list stays varied
@@ -531,26 +531,13 @@ export function compare(aSlug: string, bSlug: string) {
 
 export { divisionName };
 
-/** Lightweight index for the ⌘K palette (sent to the client). */
-export function searchIndex() {
-  return [
-    ...DB.fighters.map((f) => ({
-      kind: "fighter" as const,
-      href: `/fighters/${f.slug}`,
-      label: f.name,
-      sub: `${divisionName(f.division)} · ${f.country}`,
-      terms: [f.name, f.nick ?? "", ...f.aliases].join(" ").toLowerCase(),
-    })),
-    ...WEIGHT_CLASSES.filter((w) => rankingKeys().includes(w.slug)).map((w) => ({
-      kind: "division" as const,
-      href: `/rankings/${w.slug}`,
-      label: w.name,
-      sub: "Rankings",
-      terms: w.name.toLowerCase(),
-    })),
-  ];
+/** Data for the search palette, served as /data/search.json and loaded on demand (names are not translated). */
+export function searchData() {
+  return {
+    fighters: DB.fighters.map((f) => ({ s: f.slug, n: f.name, d: f.division, c: f.country, t: [f.name, f.nick ?? "", ...f.aliases].join(" ").toLowerCase() })),
+    divisions: rankingKeys(),
+  };
 }
-export type SearchItem = ReturnType<typeof searchIndex>[number];
 
 export const getOrganization = (code: string) => ORGANIZATIONS.find((o) => o.code === code.toUpperCase()) ?? null;
 

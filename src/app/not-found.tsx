@@ -1,10 +1,10 @@
-import Link from "next/link";
-export default function NotFound() {
+import { Shell } from "@/views/Shell";
+import NotFound from "@/views/NotFound";
+
+export default function RootNotFound() {
   return (
-    <div className="py-24 text-center">
-      <h1 className="font-display text-7xl uppercase">Down for the count</h1>
-      <p className="mt-2 text-mute">This page doesn’t exist.</p>
-      <Link href="/" className="mt-6 inline-block text-blood">← Back to the corner</Link>
-    </div>
+    <Shell locale="en">
+      <NotFound />
+    </Shell>
   );
 }

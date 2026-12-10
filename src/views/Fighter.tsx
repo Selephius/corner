@@ -1,0 +1,281 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { RatingChart } from "@/components/RatingChart";
+import { RecordTable, type RecordRow } from "@/components/RecordTable";
+import { Belts, Card, FormDots, Silhouette, asset, flag, methodLabel } from "@/components/ui";
+import { SITE_URL } from "@/lib/site";
+import { getFighter, getFighters, getRankings, type BoutView } from "@/lib/data";
+import { alternates, fmt, i18n, type I18n, type Locale } from "@/i18n";
+
+export const fighterParams = () => getFighters().map((f) => ({ slug: f.slug }));
+
+export function fighterMeta(locale: Locale, slug: string): Metadata {
+  const f = getFighter(slug);
+  if (!f) return {};
+  const { t, div } = i18n(locale);
+  const [w, l, d] = f.record;
+  const title = fmt(t.fighter.metaTitle, { name: f.name });
+  return {
+    title,
+    description: `${fmt(t.fighter.metaDesc, { name: f.name, record: `${w}-${l}-${d}`, div: div(f.division) })} ${f.story[0]?.slice(0, 140) ?? ""}`.trim(),
+    alternates: alternates(locale, `/fighters/${f.slug}/`),
+    // one share card per fighter, shared by all languages
+    openGraph: { siteName: "CORNER.", type: "profile", title, images: [{ url: `/og/${f.slug}.png`, width: 1200, height: 630, alt: f.name }] },
+    twitter: { card: "summary_large_image", images: [`/og/${f.slug}.png`] },
+  };
+}
+
+function Stat({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="bg-panel p-4">
+      <div className="text-[11px] uppercase tracking-wider text-mute">{label}</div>
+      <div className="mt-1 font-display text-2xl tabular">{value}</div>
+    </div>
+  );
+}
+
+function Opp({ b, href }: { b: BoutView; href: I18n["href"] }) {
+  const o = b.opponent;
+  if (o.slug)
+    return (
+      <Link href={href(`/fighters/${o.slug}`)} className="font-semibold hover:text-blood">
+        {o.name}
+      </Link>
+    );
+  return o.wikiUrl ? (
+    <a href={o.wikiUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white" title="Wikipedia">
+      {o.name} <span className="text-[10px] text-mute">↗</span>
+    </a>
+  ) : (
+    <span>{o.name}</span>
+  );
+}
+
+const toRecordRows = (bouts: BoutView[]): RecordRow[] =>
+  bouts.map((b) => ({
+    n: b.no,
+    r: b.result,
+    o: b.opponent.slug,
+    on: b.opponent.name,
+    ow: b.opponent.slug ? null : b.opponent.wikiUrl,
+    m: b.method,
+    rd: b.round,
+    rs: b.rounds,
+    d: b.date,
+    c: b.country,
+    l: b.location || null,
+    x: b.notes,
+    t: b.titleFight,
+    dl: Math.round((b.ratingAfter - b.ratingBefore) * 10) / 10,
+  }));
+
+export default function Fighter({ locale, slug }: { locale: Locale; slug: string }) {
+  const f = getFighter(slug);
+  if (!f) notFound();
+  const { t, href, date, div, plural, status, stance } = i18n(locale);
+  const divRank = f.status === "Active" ? getRankings(f.division).find((r) => r.fighter.slug === f.slug)?.rank : undefined;
+  const p4pRank = f.sex === "M" && f.status === "Active" ? getRankings("p4p").find((r) => r.fighter.slug === f.slug)?.rank : undefined;
+  const [w, l, d, ko] = f.record;
+  const worldTitleFights = f.bouts.filter((b) => b.titleFight);
+  const cm = (n: number | null) => (n ? fmt(t.common.cm, { n }) : "—");
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: f.name,
+    ...(f.nick ? { alternateName: f.nick } : {}),
+    ...(f.dob ? { birthDate: f.dob } : {}),
+    ...(f.country ? { nationality: { "@type": "Country", name: f.country } } : {}),
+    ...(f.height ? { height: { "@type": "QuantitativeValue", value: f.height, unitCode: "CMT" } } : {}),
+    jobTitle: "Professional boxer",
+    description: `${f.name}: ${w}-${l}-${d} (${ko} KO), ${div(f.division)}.`,
+    url: `${SITE_URL}${href(`/fighters/${f.slug}/`)}`,
+    ...(f.wikiUrl ? { sameAs: [f.wikiUrl] } : {}),
+    ...(f.image ? { image: SITE_URL + f.image.src } : {}),
+  };
+
+  return (
+    <div className="space-y-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <section className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-ink">
+        <div className="flex flex-col gap-6 p-6 md:flex-row md:items-end md:p-10">
+          {f.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={asset(f.image.src)} alt={f.name} className="h-56 w-44 shrink-0 rounded-xl border border-line object-cover object-top md:h-64 md:w-52" />
+          ) : (
+            <Silhouette name={f.name} initials={f.name.split(" ").map((x) => x[0]).slice(0, 2).join("")} size={176} tall className="rounded-xl" />
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="text-sm text-mute">
+              {f.country && flag(f.country)} {div(f.division)} · {status(f.status)}
+              {f.legend && (
+                <Link href={href("/legends")} className="ml-2 rounded border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold">
+                  {t.fighter.legend}
+                </Link>
+              )}
+            </div>
+            <h1 className="font-display text-5xl uppercase leading-none md:text-6xl">{f.name}</h1>
+            {f.nick && <div className="mt-1 text-lg text-mute">“{f.nick}”</div>}
+            {f.description && locale === "en" && <div className="mt-1 text-sm text-mute">{f.description}</div>}
+            <div className="mt-3">
+              <Belts titles={f.titles} size="md" long={t.common.championOf} undisputed={t.common.undisputed} />
+            </div>
+          </div>
+          <div className="flex gap-6 md:text-right">
+            {f.legend ? (
+              <div>
+                <div className="text-[11px] uppercase tracking-wider text-mute">{t.fighter.peak}</div>
+                <div className="font-display text-5xl text-gold tabular">{Math.round(f.peak.rating)}</div>
+                <div className="text-xs text-mute">{date(f.peak.date)}</div>
+              </div>
+            ) : null}
+            <div className={f.legend ? "hidden" : undefined}>
+              <div className="text-[11px] uppercase tracking-wider text-mute">{t.fighter.rating}</div>
+              <div className="font-display text-5xl text-blood tabular">{Math.round(f.rating)}</div>
+              <div className="text-xs text-mute">±{Math.round(f.rd)} RD</div>
+            </div>
+            <div className={f.legend ? "hidden" : undefined}>
+              <div className="text-[11px] uppercase tracking-wider text-mute">{t.fighter.rank}</div>
+              <div className="font-display text-5xl tabular">{divRank ? `#${divRank}` : "—"}</div>
+              {p4pRank && <div className="text-xs text-mute">{fmt(t.fighter.p4pRank, { n: p4pRank })}</div>}
+            </div>
+          </div>
+        </div>
+        {f.image && (
+          <p className="border-t border-line px-6 py-2 text-[11px] text-mute md:px-10">
+            {t.fighter.photo}:{" "}
+            <a href={f.image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              {f.image.author}
+            </a>
+            ,{" "}
+            {f.image.licenseUrl ? (
+              <a href={f.image.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+                {f.image.license}
+              </a>
+            ) : (
+              f.image.license
+            )}
+            , {t.fighter.viaCommons}
+          </p>
+        )}
+      </section>
+
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-8">
+        <Stat label={t.fighter.record} value={`${w}-${l}-${d}${f.nc ? ` (${f.nc} NC)` : ""}`} />
+        <Stat label={t.fighter.koWins} value={`${ko} (${f.koPct}%)`} />
+        {f.legend ? (
+          <Stat label={t.fighter.career} value={<span className="text-base">{f.career.from?.slice(0, 4)}–{f.career.to?.slice(0, 4)}</span>} />
+        ) : (
+          <Stat label={t.fighter.age} value={f.age ?? "—"} />
+        )}
+        <Stat label={t.fighter.stance} value={<span className="text-base">{stance(f.stance)}</span>} />
+        <Stat label={t.fighter.height} value={cm(f.height)} />
+        <Stat label={t.fighter.reach} value={cm(f.reach)} />
+        <Stat label={t.fighter.titleFights} value={worldTitleFights.length} />
+        <Stat label={t.fighter.lastFight} value={<span className="text-base">{date(f.lastFight)}</span>} />
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <Card title={t.fighter.history}>
+          <div className="p-4">
+            <RatingChart series={[{ name: f.name, color: "#e5262d", points: f.history }]} />
+          </div>
+        </Card>
+        <Card title={t.fighter.last5}>
+          <div className="p-5">
+            <FormDots form={f.form} />
+            <ul className="mt-4 space-y-2 text-sm">
+              {f.bouts.slice(0, 5).map((b) => (
+                <li key={b.id} className="flex justify-between gap-3">
+                  <span className="truncate">
+                    <FormDots form={[b.result]} /> <Opp b={b} href={href} />
+                  </span>
+                  <span className="shrink-0 text-mute">{date(b.date)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
+      </div>
+
+      {(f.bigWins.length > 0 || f.titlesWon.length > 0) && (
+        <div className="grid gap-8 lg:grid-cols-2">
+          {f.bigWins.length > 0 && (
+            <Card title={t.fighter.bigWins}>
+              <ol className="divide-y divide-line">
+                {f.bigWins.map((b, i) => (
+                  <li key={b.id} className="flex items-center gap-4 px-5 py-3">
+                    <span className="font-display text-2xl text-mute tabular">{i + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-semibold">
+                        <Opp b={b} href={href} /> {b.titleFight && <span className="text-gold" title={t.fighter.worldTitleFight}>★</span>}
+                      </div>
+                      <div className="truncate text-xs text-mute">
+                        {methodLabel(b.method)}
+                        {b.round ? ` R${b.round}` : ""} · {date(b.date)}
+                        {b.notes ? ` · ${b.notes}` : ""}
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-right text-xs text-mute">
+                      {t.fighter.oppRating}
+                      <br />
+                      <span className="font-display text-lg text-white tabular">{Math.round(b.opponent.rating)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+          )}
+          {f.titlesWon.length > 0 && (
+            <Card title={fmt(t.fighter.titlesWon, { n: f.titlesWon.length })}>
+              <ul className="divide-y divide-line">
+                {f.titlesWon.map((x) => (
+                  <li key={x.date + x.title} className="flex items-start gap-4 px-5 py-3">
+                    <span className="mt-0.5 shrink-0 font-display text-lg text-gold tabular">{x.date.slice(0, 4)}</span>
+                    <div className="min-w-0">
+                      <div className="font-semibold">{x.title}</div>
+                      <div className="text-xs text-mute">
+                        {t.common.vs} {x.opponent}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+        </div>
+      )}
+
+      {f.story.length > 0 && (
+        <Card title={t.fighter.story}>
+          <div lang="en" className="space-y-4 p-6 leading-relaxed text-zinc-300 md:columns-2 md:gap-10 md:space-y-0 [&>p]:mb-4 [&>p]:break-inside-avoid">
+            {f.story.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <p className="flex flex-wrap justify-between gap-2 px-6 pb-3 text-[11px] text-mute">
+            <span>{t.fighter.storyLang}</span>
+            <a href={f.wikiUrl!} target="_blank" rel="noopener noreferrer" className="hover:text-white" title="Wikipedia, CC BY-SA 4.0">
+              {t.fighter.source}
+            </a>
+          </p>
+        </Card>
+      )}
+
+      <Card title={plural(t.fighter.proRecord, f.bouts.length)}>
+        {f.bouts.length === 0 ? <p className="px-5 py-6 text-sm text-mute">{t.fighter.noBouts}</p> : <RecordTable rows={toRecordRows(f.bouts)} />}
+        <p className="border-t border-line px-5 py-2 text-[11px] text-mute">
+          {fmt(t.fighter.recordNote, { wiki: "Wikipedia" })}
+          {locale !== "en" ? ` ${t.fighter.titleNotesNote}` : ""}
+        </p>
+      </Card>
+
+      <div>
+        <Link href={href(`/compare?a=${f.slug}`)} className="inline-block rounded-lg bg-blood px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-red-500">
+          {fmt(t.fighter.compare, { name: f.name.split(" ").at(-1)! })}
+        </Link>
+      </div>
+    </div>
+  );
+}

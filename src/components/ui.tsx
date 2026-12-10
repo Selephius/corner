@@ -72,7 +72,7 @@ export function Silhouette({ name, initials, size, className = "", tall = false 
 export function FormDots({ form }: { form: ("W" | "L" | "D" | "NC")[] }) {
   if (!form.length) return <span className="text-xs text-mute">—</span>;
   return (
-    <span className="inline-flex gap-1" aria-label={`Last ${form.length}: ${form.join(" ")}`}>
+    <span className="inline-flex gap-1" aria-label={form.join(" ")}>
       {form.map((r, i) => (
         <span
           key={i}
@@ -88,8 +88,8 @@ export function FormDots({ form }: { form: ("W" | "L" | "D" | "NC")[] }) {
   );
 }
 
-export function Movement({ m }: { m: number | null }) {
-  if (m === null) return <span className="text-xs font-semibold text-sky-400">NEW</span>;
+export function Movement({ m, isNew = "NEW" }: { m: number | null; isNew?: string }) {
+  if (m === null) return <span className="text-xs font-semibold text-sky-400">{isNew}</span>;
   if (m === 0) return <span className="text-xs text-mute">–</span>;
   return m > 0 ? (
     <span className="text-xs font-semibold text-win">▲ {m}</span>
@@ -98,7 +98,7 @@ export function Movement({ m }: { m: number | null }) {
   );
 }
 
-export function Card({ title, href, children, className = "" }: { title?: string; href?: string; children: ReactNode; className?: string }) {
+export function Card({ title, href, more = "View all →", children, className = "" }: { title?: string; href?: string; more?: string; children: ReactNode; className?: string }) {
   return (
     <section className={`rounded-xl border border-line bg-panel ${className}`}>
       {title && (
@@ -106,7 +106,7 @@ export function Card({ title, href, children, className = "" }: { title?: string
           <h2 className="font-display text-xl uppercase tracking-wide">{title}</h2>
           {href && (
             <Link href={href} className="text-xs font-semibold uppercase tracking-wider text-mute hover:text-white">
-              View all →
+              {more}
             </Link>
           )}
         </header>
@@ -116,17 +116,15 @@ export function Card({ title, href, children, className = "" }: { title?: string
   );
 }
 
-export function Stars({ n }: { n: number }) {
+export function Stars({ n, label }: { n: number; label?: string }) {
   return (
-    <span className="text-amber-400" aria-label={`${n} of 5 stars`}>
+    <span className="shrink-0 text-amber-400" role="img" aria-label={label ?? `${n} of 5 stars`}>
       {"★".repeat(n)}
       <span className="text-line">{"★".repeat(5 - n)}</span>
     </span>
   );
 }
 
-export const fmtDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export const record = (r: [number, number, number, number]) => `${r[0]}-${r[1]}-${r[2]}`;
 
@@ -135,13 +133,24 @@ export const methodLabel = (m: string, round?: number | null) => (round && !["UD
 const ORG_COLORS: Record<string, string> = { WBA: "#d4a72c", WBC: "#22a55a", IBF: "#e5262d", WBO: "#3b82f6" };
 
 /** Belt badge in the organization's color. Four belts collapse into one "Undisputed" badge. */
-export function Belts({ titles, size = "sm", long = false }: { titles?: string[]; size?: "sm" | "md"; long?: boolean }) {
+export function Belts({
+  titles,
+  size = "sm",
+  long,
+  undisputed = "Undisputed",
+}: {
+  titles?: string[];
+  size?: "sm" | "md";
+  /** template for the long label, e.g. "{org} champion" */
+  long?: string;
+  undisputed?: string;
+}) {
   if (!titles?.length) return null;
   const cls = size === "md" ? "px-2 py-0.5 text-xs" : "px-1.5 py-0.5 text-[10px]";
   if (titles.length === 4)
     return (
       <span className={`inline-flex rounded font-bold uppercase tracking-wide text-ink ${cls}`} style={{ background: "linear-gradient(90deg,#d4a72c,#22a55a,#e5262d,#3b82f6)" }}>
-        Undisputed
+        {undisputed}
       </span>
     );
   return (
@@ -152,8 +161,7 @@ export function Belts({ titles, size = "sm", long = false }: { titles?: string[]
           className={`rounded font-bold ${cls}`}
           style={{ color: ORG_COLORS[t] ?? "#fbbf24", background: `${ORG_COLORS[t] ?? "#fbbf24"}22`, boxShadow: `inset 0 0 0 1px ${ORG_COLORS[t] ?? "#fbbf24"}55` }}
         >
-          {t}
-          {long ? " champion" : ""}
+          {long ? long.replace("{org}", t) : t}
         </span>
       ))}
     </span>
