@@ -76,3 +76,7 @@ img, svg, video { max-width: 100%; }
 }
 /* page gutter that also respects notches */
 .safe-px { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+
+/* horizontally scrolling rows (mobile menu) without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

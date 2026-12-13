@@ -64,7 +64,7 @@ const pl: Messages = {
     h1a: "Każdy zawodnik.",
     h1b: "Jedna liczba.",
     intro:
-      "Kto jest teraz najlepszym bokserem świata? Liczy się każda walka: nokaut mocnego rywala podnosi zawodnika bardziej niż wyrównana wygrana ze słabszym. Rankingi, nadchodzące walki, legendy i wymarzone pojedynki w jednym miejscu.",
+      "Kto jest teraz najlepszym bokserem świata? Rankingi, nadchodzące walki i legendy, wyliczone z każdej walki.",
     ctaUpcoming: "Nadchodzące walki",
     ctaP4p: "Pound-for-pound",
     ctaH2H: "Pojedynek",
@@ -99,6 +99,9 @@ const pl: Messages = {
     empty: "Żaden zawodnik nie pasuje do filtrów.",
   },
   fighter: {
+    readMore: "Czytaj dalej",
+    showAll: "Pokaż cały bilans ({n} walk)",
+    showLess: "Pokaż mniej",
     nextFight: "Następna walka",
     metaTitle: "{name} — rekord, rating i historia walk",
     metaDesc: "{name} ({record}), {div}.",

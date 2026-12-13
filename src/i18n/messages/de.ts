@@ -64,7 +64,7 @@ const de: Messages = {
     h1a: "Jeder Boxer.",
     h1b: "Eine Zahl.",
     intro:
-      "Wer ist gerade der beste Boxer der Welt? Jeder Kampf zählt: Ein K.-o. gegen einen starken Gegner bringt mehr als ein knapper Sieg gegen einen Außenseiter. Ranglisten, kommende Kämpfe, Legenden und Traumkämpfe an einem Ort.",
+      "Wer ist gerade der beste Boxer der Welt? Ranglisten, kommende Kämpfe und Legenden, berechnet aus jedem Kampf.",
     ctaUpcoming: "Kommende Kämpfe",
     ctaP4p: "Pound-for-Pound",
     ctaH2H: "Direktvergleich",
@@ -99,6 +99,9 @@ const de: Messages = {
     empty: "Keine Boxer entsprechen diesen Filtern.",
   },
   fighter: {
+    readMore: "Weiterlesen",
+    showAll: "Ganze Bilanz anzeigen ({n} Kämpfe)",
+    showLess: "Weniger anzeigen",
     nextFight: "Nächster Kampf",
     metaTitle: "{name} — Bilanz, Rating & Kampfhistorie",
     metaDesc: "{name} ({record}), {div}.",

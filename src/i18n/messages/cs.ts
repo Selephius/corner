@@ -64,7 +64,7 @@ const cs: Messages = {
     h1a: "Každý boxer.",
     h1b: "Jedno číslo.",
     intro:
-      "Kdo je teď nejlepší boxer světa? Počítá se každý zápas: knokaut silného soupeře posune boxera víc než těsná výhra nad outsiderem. Žebříčky, nadcházející zápasy, legendy a vysněné souboje na jednom místě.",
+      "Kdo je teď nejlepší boxer světa? Žebříčky, nadcházející zápasy a legendy, spočítané z každého zápasu.",
     ctaUpcoming: "Nadcházející zápasy",
     ctaP4p: "Pound-for-pound",
     ctaH2H: "Tváří v tvář",
@@ -99,6 +99,9 @@ const cs: Messages = {
     empty: "Filtrům neodpovídá žádný boxer.",
   },
   fighter: {
+    readMore: "Číst dál",
+    showAll: "Zobrazit celou bilanci ({n} zápasů)",
+    showLess: "Zobrazit méně",
     nextFight: "Příští zápas",
     metaTitle: "{name} — bilance, rating a historie zápasů",
     metaDesc: "{name} ({record}), {div}.",

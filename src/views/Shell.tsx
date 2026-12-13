@@ -65,9 +65,9 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
                 <LanguageSwitcher />
               </div>
             </div>
-            <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap gap-x-1 gap-y-1 px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-mute xl:hidden">
+            <nav aria-label="Main" className="no-scrollbar mx-auto flex max-w-7xl snap-x gap-1 overflow-x-auto pb-2 pl-2 pr-10 text-xs font-semibold uppercase tracking-wider text-mute [mask-image:linear-gradient(to_right,black_85%,transparent)] xl:hidden">
               {NAV.map((n) => (
-                <Link key={n.href} href={href(n.href)} className="whitespace-nowrap rounded-md px-2 py-1.5 hover:bg-panel hover:text-white">
+                <Link key={n.href} href={href(n.href)} className="shrink-0 snap-start whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-panel hover:text-white">
                   {n.label}
                 </Link>
               ))}

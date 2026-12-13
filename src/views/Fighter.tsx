@@ -469,15 +469,29 @@ export default function Fighter({
 
       {(story.length > 0 || summary.length > 0) && (
         <Card title={t.fighter.story}>
-          <div
-            lang={local ? locale : "en"}
-            className="space-y-4 p-6 leading-relaxed text-zinc-300 md:columns-2 md:gap-10 md:space-y-0 [&>p]:mb-4"
-          >
-            {story.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            {summary.length > 0 && <p lang={locale}>{summary.join(" ")}</p>}
-          </div>
+          {(() => {
+            // first two paragraphs up front, the rest behind "Read more" so the page stays short
+            const paras = [
+              ...story.map((p) => ({ p, lang: local ? locale : "en" })),
+              ...(summary.length ? [{ p: summary.join(" "), lang: locale }] : []),
+            ];
+            const head = paras.slice(0, 2);
+            const tail = paras.slice(2);
+            const P = ({ x }: { x: { p: string; lang: string } }) => <p lang={x.lang}>{x.p}</p>;
+            return (
+              <div className="max-w-3xl space-y-4 p-6 leading-relaxed text-zinc-300">
+                {head.map((x, i) => <P key={i} x={x} />)}
+                {tail.length > 0 && (
+                  <details className="group space-y-4">
+                    <summary className="cursor-pointer list-none text-sm font-semibold text-white hover:text-blood group-open:hidden">
+                      {t.fighter.readMore} ▾
+                    </summary>
+                    {tail.map((x, i) => <P key={i} x={x} />)}
+                  </details>
+                )}
+              </div>
+            );
+          })()}
           <p className="flex flex-wrap justify-between gap-2 px-6 pb-3 text-[11px] text-mute">
             <span>{local ? "" : t.fighter.storyLang}</span>
             {storyUrl && (
