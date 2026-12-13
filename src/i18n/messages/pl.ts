@@ -11,7 +11,7 @@ const pl: Messages = {
     updated: "aktualizacja {date}",
     language: "Język",
   },
-  nav: { rankings: "Rankingi", belts: "Pasy", wanted: "Wyczekiwane", legends: "Legendy", compare: "Porównaj", methodology: "Metodologia", special: "Pasy specjalne" },
+  nav: { rankings: "Rankingi", upcoming: "Nadchodzące", belts: "Pasy", wanted: "Wyczekiwane", legends: "Legendy", compare: "Porównaj", methodology: "Metodologia", special: "Pasy specjalne" },
   search: {
     button: "Szukaj zawodników…",
     short: "Szukaj",
@@ -59,11 +59,13 @@ const pl: Messages = {
     womenOf: "Kobiety – {div}",
   },
   home: {
+    upcoming: "Nadchodzące walki",
     kicker: "Światowe ratingi bokserskie",
     h1a: "Każdy zawodnik.",
     h1b: "Jedna liczba.",
     intro:
-      "Rankingi oparte na modelu Glicko-2 dostrojonym do boksu — nokaut liczy się bardziej niż niejednogłośna decyzja, bezczynność zwiększa niepewność, a przejście do wyższej kategorii kosztuje.",
+      "Kto jest teraz najlepszym bokserem świata? Liczy się każda walka: nokaut mocnego rywala podnosi zawodnika bardziej niż wyrównana wygrana ze słabszym. Rankingi, nadchodzące walki, legendy i wymarzone pojedynki w jednym miejscu.",
+    ctaUpcoming: "Nadchodzące walki",
     ctaP4p: "Pound-for-pound",
     ctaH2H: "Pojedynek",
     p4p: "Pound-for-Pound",
@@ -97,6 +99,7 @@ const pl: Messages = {
     empty: "Żaden zawodnik nie pasuje do filtrów.",
   },
   fighter: {
+    nextFight: "Następna walka",
     metaTitle: "{name} — rekord, rating i historia walk",
     metaDesc: "{name} ({record}), {div}.",
     legend: "Legenda",
@@ -147,6 +150,21 @@ const pl: Messages = {
       "Najwięksi zawodnicy wszech czasów, którzy zakończyli kariery. Każda kariera jest przeliczona tym samym silnikiem Glicko-2 co u dzisiejszych bokserów; pokazana liczba to **najwyższy rating** zawodnika. Porównania między epokami to ciekawostka, nie werdykt: starsze rekordy są uboższe, więc rywale są szacowani bardziej zgrubnie.",
     titles: { one: "{n} duży tytuł", few: "{n} duże tytuły", many: "{n} dużych tytułów", other: "{n} dużego tytułu" },
     bestWin: "Najlepsze zwycięstwo:",
+  },
+  upcoming: {
+    title: "Nadchodzące walki",
+    metaDesc: "Kalendarz bokserski: nadchodzące walki o mistrzostwo świata i duże gale, pasy na szali i typ rankingu CORNER. dla każdej walki.",
+    intro: "Duże gale najbliższych tygodni. Kliknij zawodnika, aby zobaczyć jego bilans i historię; pasek pokazuje, komu dają szansę nasze rankingi.",
+    undercard: { one: "{n} kolejna walka gali", few: "{n} kolejne walki gali", many: "{n} kolejnych walk gali", other: "{n} kolejnych walk gali" } as Record<string, string>,
+    worldTitle: "Tytuł mistrza świata",
+    interim: "Tytuł tymczasowy",
+    vacant: "Wakujący tytuł",
+    rounds: "{n} rund",
+    tba: "Rywal do ogłoszenia",
+    pick: "Typ rankingu",
+    pickNote: "Szansa na wygraną według rankingów CORNER. obu zawodników. Same liczby: bez kontuzji, stylów i zbijania wagi.",
+    none: "Obecnie brak zaplanowanych walk. Zajrzyj po następnej aktualizacji.",
+    sourceNote: "Daty i karty walk często się zmieniają; kalendarz pochodzi z",
   },
   special: {
     title: "Pasy specjalne",

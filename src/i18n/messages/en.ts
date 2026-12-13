@@ -11,7 +11,7 @@ const en = {
     updated: "updated {date}",
     language: "Language",
   },
-  nav: { rankings: "Rankings", belts: "Belts", wanted: "Most Wanted", legends: "Legends", compare: "Compare", methodology: "Methodology", special: "Special belts" },
+  nav: { rankings: "Rankings", upcoming: "Upcoming", belts: "Belts", wanted: "Most Wanted", legends: "Legends", compare: "Compare", methodology: "Methodology", special: "Special belts" },
   search: {
     button: "Search fighters…",
     short: "Search",
@@ -59,11 +59,13 @@ const en = {
     womenOf: "Women's {div}",
   } as Record<string, string>,
   home: {
+    upcoming: "Upcoming fights",
     kicker: "World boxing ratings",
     h1a: "Every fighter.",
     h1b: "One number.",
     intro:
-      "Rankings built on a Glicko-2 rating model tuned for boxing — knockouts count more than split decisions, inactivity raises uncertainty, and moving up in weight costs you.",
+      "Who is the best boxer in the world right now? Every fight counts: a knockout of a top opponent lifts a fighter more than a close win over a nobody. Rankings, upcoming fights, legends and dream match-ups in one place.",
+    ctaUpcoming: "Upcoming fights",
     ctaP4p: "Pound-for-pound",
     ctaH2H: "Head-to-head",
     p4p: "Pound-for-Pound",
@@ -97,6 +99,7 @@ const en = {
     empty: "No fighters match these filters.",
   },
   fighter: {
+    nextFight: "Next fight",
     metaTitle: "{name} — Record, Rating & Fight History",
     metaDesc: "{name} ({record}), {div}.",
     legend: "Legend",
@@ -147,6 +150,21 @@ const en = {
       "Retired all-time greats. Each career is replayed through the same Glicko-2 engine as today's fighters; the number shown is the fighter's **peak rating**. Ratings across eras are a curiosity, not a verdict: older records are thinner, so opponents are estimated more roughly.",
     titles: { one: "{n} major title won", other: "{n} major titles won" } as Record<string, string>,
     bestWin: "Best win:",
+  },
+  upcoming: {
+    title: "Upcoming fights",
+    metaDesc: "Boxing schedule: upcoming world title fights and big cards, with belts on the line and the CORNER. rating pick for every fight.",
+    intro: "The big cards of the coming weeks. Tap a fighter for his or her record and story; the bar shows who our ratings favour.",
+    undercard: { one: "{n} more fight on the card", other: "{n} more fights on the card" } as Record<string, string>,
+    worldTitle: "World title",
+    interim: "Interim title",
+    vacant: "Vacant title",
+    rounds: "{n} rounds",
+    tba: "Opponent TBA",
+    pick: "Rating pick",
+    pickNote: "Win chance from the CORNER. ratings of both fighters. Just numbers: no injuries, styles or weight cuts.",
+    none: "No fights scheduled right now. Check back after the next update.",
+    sourceNote: "Dates and cards change often; schedule taken from",
   },
   special: {
     title: "Special belts",

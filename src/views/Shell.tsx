@@ -36,12 +36,12 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
   const { t, href, date } = i18n(locale);
   const NAV = [
     { href: "/rankings/p4p", label: t.nav.rankings },
+    { href: "/upcoming", label: t.nav.upcoming },
     { href: "/organizations", label: t.nav.belts },
     { href: "/special-belts", label: t.nav.special },
     { href: "/matchups", label: t.nav.wanted },
     { href: "/legends", label: t.nav.legends },
     { href: "/compare", label: t.nav.compare },
-    { href: "/methodology", label: t.nav.methodology },
   ];
   return (
     <html lang={locale} className={`${anton.variable} ${inter.variable}`}>
@@ -77,7 +77,8 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
           <footer className="safe-x safe-b mt-16 border-t border-line">
             <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-xs text-mute md:flex-row md:justify-between md:gap-8">
               <span>
-                <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · {t.meta.about}
+                <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · {t.meta.about}{" "}
+                <Link href={href("/methodology")} className="underline hover:text-white">{t.nav.methodology}</Link>
               </span>
               <span>
                 {t.meta.dataFrom}{" "}
