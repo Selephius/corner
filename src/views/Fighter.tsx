@@ -302,31 +302,24 @@ export default function Fighter({
           </div>
         </div>
         {f.image && (
-          <p className="border-t border-line px-6 py-2 text-[11px] text-mute md:px-10">
-            {t.fighter.photo}:{" "}
-            <a
-              href={f.image.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-white"
-            >
-              {f.image.author}
-            </a>
-            ,{" "}
-            {f.image.licenseUrl ? (
-              <a
-                href={f.image.licenseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-white"
-              >
-                {f.image.license}
+          // the licence asks for author and licence; they stay one click away instead of filling a line
+          <details className="group px-6 py-1.5 text-right text-[10px] text-mute md:px-10">
+            <summary className="cursor-pointer list-none hover:text-white">{t.fighter.photoSource} ⓘ</summary>
+            <span className="mt-1 block">
+              <a href={f.image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+                {f.image.author}
               </a>
-            ) : (
-              f.image.license
-            )}
-            , {t.fighter.viaCommons}
-          </p>
+              ,{" "}
+              {f.image.licenseUrl ? (
+                <a href={f.image.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+                  {f.image.license}
+                </a>
+              ) : (
+                f.image.license
+              )}
+              , {t.fighter.viaCommons}
+            </span>
+          </details>
         )}
       </section>
 

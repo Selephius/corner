@@ -105,6 +105,7 @@ const de: Messages = {
     empty: "Keine Boxer entsprechen diesen Filtern.",
   },
   fighter: {
+    photoSource: "Bildquelle",
     readMore: "Weiterlesen",
     showAll: "Ganze Bilanz anzeigen ({n} Kämpfe)",
     showLess: "Weniger anzeigen",

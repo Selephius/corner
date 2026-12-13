@@ -105,6 +105,7 @@ const cs: Messages = {
     empty: "Filtrům neodpovídá žádný boxer.",
   },
   fighter: {
+    photoSource: "Zdroj fotky",
     readMore: "Číst dál",
     showAll: "Zobrazit celou bilanci ({n} zápasů)",
     showLess: "Zobrazit méně",
