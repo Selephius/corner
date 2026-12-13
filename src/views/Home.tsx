@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Avatar, Belts, Card, FormDots, Movement, Stars, flag, record } from "@/components/ui";
 import { getBiggestMovers, getChampions, getDreamFights, getLegends, getRankings } from "@/lib/data";
+import { DateBadge, FightLine } from "@/components/FightCard";
+import { HidePast } from "@/components/HidePast";
+import { getUpcoming } from "@/lib/upcoming";
 import { i18n, type Locale } from "@/i18n";
 
 export default function Home({ locale }: { locale: Locale }) {
@@ -9,6 +12,10 @@ export default function Home({ locale }: { locale: Locale }) {
   const dream = getDreamFights().slice(0, 4);
   const movers = getBiggestMovers(6);
   const legends = getLegends().slice(0, 8);
+  // next big cards: the main event of each card with a tracked fighter; a few spare ones in case some pass before the next build
+  const upcoming = getUpcoming()
+    .filter((e) => (e.bouts[0].a.fighter || e.bouts[0].b.fighter) && (e.bouts[0].title || (e.bouts[0].a.fighter && e.bouts[0].b.fighter)))
+    .slice(0, 6);
   const champs = getChampions()
     .filter((f) => f.sex === "M")
     .sort((a, b) => b.titles.length - a.titles.length || b.rating - a.rating)
@@ -27,11 +34,34 @@ export default function Home({ locale }: { locale: Locale }) {
           <Link href={href("/rankings/p4p")} className="rounded-lg bg-blood px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-red-500">
             {t.home.ctaP4p}
           </Link>
+          <Link href={href("/upcoming")} className="rounded-lg border border-line px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:border-mute">
+            {t.home.ctaUpcoming}
+          </Link>
           <Link href={href("/compare")} className="rounded-lg border border-line px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:border-mute">
             {t.home.ctaH2H}
           </Link>
         </div>
       </section>
+
+      {upcoming.length > 0 && (
+        <Card title={t.home.upcoming} href={href("/upcoming")} more={t.common.viewAll}>
+          <HidePast />
+          <div data-fight-max={4} className="grid gap-px bg-line md:grid-cols-2">
+            {upcoming.map((e, i) => (
+              <div key={e.date + e.place} data-fight-date={e.date} hidden={i >= 4} className="bg-panel">
+                <div className="flex items-center gap-3 px-4 pt-4 sm:px-5">
+                  <DateBadge iso={e.date} locale={locale} />
+                  <div className="min-w-0 text-sm">
+                    <div className="truncate font-semibold">{e.place}</div>
+                    {e.tv && <div className="text-xs text-mute">📺 {e.tv}</div>}
+                  </div>
+                </div>
+                <FightLine b={e.bouts[0]} locale={locale} big />
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-3">
         <Card title={t.home.p4p} href={href("/rankings/p4p")} more={t.common.viewAll} className="lg:col-span-2">

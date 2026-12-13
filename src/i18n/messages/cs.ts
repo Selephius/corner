@@ -11,7 +11,7 @@ const cs: Messages = {
     updated: "aktualizováno {date}",
     language: "Jazyk",
   },
-  nav: { rankings: "Žebříčky", belts: "Pásy", wanted: "Nejžádanější", legends: "Legendy", compare: "Srovnání", methodology: "Metodika", special: "Speciální pásy" },
+  nav: { rankings: "Žebříčky", upcoming: "Nadcházející", belts: "Pásy", wanted: "Nejžádanější", legends: "Legendy", compare: "Srovnání", methodology: "Metodika", special: "Speciální pásy" },
   search: {
     button: "Hledat boxery…",
     short: "Hledat",
@@ -59,11 +59,13 @@ const cs: Messages = {
     womenOf: "Ženy – {div}",
   },
   home: {
+    upcoming: "Nadcházející zápasy",
     kicker: "Světové boxerské ratingy",
     h1a: "Každý boxer.",
     h1b: "Jedno číslo.",
     intro:
-      "Žebříčky postavené na ratingovém modelu Glicko-2 upraveném pro box — knokaut má větší váhu než verdikt na body, nečinnost zvyšuje nejistotu a přechod do vyšší váhy se nevyplácí.",
+      "Kdo je teď nejlepší boxer světa? Počítá se každý zápas: knokaut silného soupeře posune boxera víc než těsná výhra nad outsiderem. Žebříčky, nadcházející zápasy, legendy a vysněné souboje na jednom místě.",
+    ctaUpcoming: "Nadcházející zápasy",
     ctaP4p: "Pound-for-pound",
     ctaH2H: "Tváří v tvář",
     p4p: "Pound-for-Pound",
@@ -97,6 +99,7 @@ const cs: Messages = {
     empty: "Filtrům neodpovídá žádný boxer.",
   },
   fighter: {
+    nextFight: "Příští zápas",
     metaTitle: "{name} — bilance, rating a historie zápasů",
     metaDesc: "{name} ({record}), {div}.",
     legend: "Legenda",
@@ -147,6 +150,21 @@ const cs: Messages = {
       "Největší boxeři všech dob, kteří už ukončili kariéru. Každá kariéra je přepočítána stejným enginem Glicko-2 jako u dnešních boxerů; zobrazené číslo je **nejvyšší rating**, kterého boxer dosáhl. Srovnání napříč érami je zajímavost, ne verdikt: starší záznamy jsou chudší, a soupeři se proto odhadují hruběji.",
     titles: { one: "{n} velký titul", few: "{n} velké tituly", many: "{n} velkého titulu", other: "{n} velkých titulů" },
     bestWin: "Nejcennější výhra:",
+  },
+  upcoming: {
+    title: "Nadcházející zápasy",
+    metaDesc: "Boxerský program: nadcházející zápasy o titul mistra světa a velké galavečery, pásy ve hře a tip podle ratingu CORNER. u každého zápasu.",
+    intro: "Velké galavečery následujících týdnů. Klikni na boxera a uvidíš jeho bilanci a příběh; lišta ukazuje, komu dávají šanci naše ratingy.",
+    undercard: { one: "{n} další zápas večera", few: "{n} další zápasy večera", many: "{n} dalších zápasů večera", other: "{n} dalších zápasů večera" } as Record<string, string>,
+    worldTitle: "Titul mistra světa",
+    interim: "Prozatímní titul",
+    vacant: "Uprázdněný titul",
+    rounds: "{n} kol",
+    tba: "Soupeř bude oznámen",
+    pick: "Tip podle ratingu",
+    pickNote: "Šance na výhru podle ratingů CORNER. obou boxerů. Jen čísla: nezná zranění, styly ani shazování váhy.",
+    none: "Teď nejsou naplánované žádné zápasy. Mrkni sem po další aktualizaci.",
+    sourceNote: "Termíny a karty se často mění; program převzat z",
   },
   special: {
     title: "Speciální pásy",

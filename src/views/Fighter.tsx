@@ -21,6 +21,9 @@ import {
 } from "@/lib/data";
 import { alternates, fmt, i18n, type I18n, type Locale } from "@/i18n";
 import { storyFor } from "@/lib/stories";
+import { getUpcoming } from "@/lib/upcoming";
+import { DateBadge, FightLine } from "@/components/FightCard";
+import { HidePast } from "@/components/HidePast";
 
 export const fighterParams = () => getFighters().map((f) => ({ slug: f.slug }));
 
@@ -113,6 +116,9 @@ export default function Fighter({
   const f = getFighter(slug);
   if (!f) notFound();
   const { t, href, date, div, plural, status, stance } = i18n(locale);
+  const next = getUpcoming()
+    .flatMap((e) => e.bouts.map((b) => ({ e, b })))
+    .find(({ b }) => b.a.fighter?.slug === f.slug || b.b.fighter?.slug === f.slug);
   const divRank =
     f.status === "Active"
       ? getRankings(f.division).find((r) => r.fighter.slug === f.slug)?.rank
@@ -279,7 +285,6 @@ export default function Fighter({
               <div className="font-display text-5xl text-blood tabular">
                 {Math.round(f.rating)}
               </div>
-              <div className="text-xs text-mute">±{Math.round(f.rd)} RD</div>
             </div>
             <div className={f.legend ? "hidden" : undefined}>
               <div className="text-[11px] uppercase tracking-wider text-mute">
@@ -355,6 +360,22 @@ export default function Fighter({
           value={<span className="text-base">{date(f.lastFight)}</span>}
         />
       </div>
+
+      {next && (
+        <div data-fight-date={next.e.date}>
+          <HidePast />
+          <Card title={t.fighter.nextFight} href={href("/upcoming")} more={t.common.viewAll}>
+            <div className="flex items-center gap-3 px-4 pt-4 sm:px-5">
+              <DateBadge iso={next.e.date} locale={locale} />
+              <div className="min-w-0 text-sm">
+                <div className="truncate font-semibold">{next.e.place}</div>
+                {next.e.tv && <div className="text-xs text-mute">📺 {next.e.tv}</div>}
+              </div>
+            </div>
+            <FightLine b={next.b} locale={locale} big />
+          </Card>
+        </div>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <Card title={t.fighter.history}>

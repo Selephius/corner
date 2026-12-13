@@ -1,0 +1,635 @@
+{
+ "fetchedAt": "2026-12-13",
+ "source": "https://www.espn.com/boxing/story/_/id/12508267/boxing-schedule",
+ "events": [
+  {
+   "date": "2026-12-19",
+   "place": "San Francisco",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Devin Haney",
+     "b": "Liam Paro",
+     "rounds": 12,
+     "division": "welterweight",
+     "women": false,
+     "belts": [
+      "IBF",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Jesus Ramos Jr.",
+     "b": "Francis Hogan",
+     "rounds": 12,
+     "division": "middleweight",
+     "women": false,
+     "belts": [
+      "WBC"
+     ],
+     "interim": true,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Brian Norman Jr.",
+     "b": "Abel Ramos",
+     "rounds": 10,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Delante Johnson",
+     "b": "Julio Luna Avila",
+     "rounds": 10,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Benjamin Johnson",
+     "b": "Juan Aranda",
+     "rounds": 8,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Jordan Roach",
+     "b": "Guillermo Gutierrez",
+     "rounds": 8,
+     "division": "super-flyweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Julius Ballo",
+     "b": "Luis Hernandez",
+     "rounds": 8,
+     "division": "featherweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "place": "Belfast, Northern Ireland",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Anthony Cacace",
+     "b": "Nick Ball",
+     "rounds": 12,
+     "division": "super-featherweight",
+     "women": false,
+     "belts": [
+      "WBA"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Lewis Crocker",
+     "b": "Owen Cooper",
+     "rounds": 10,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Henry Turner",
+     "b": "Tyrone McKenna",
+     "rounds": 10,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Steven Cairns",
+     "b": "Josh Blenkiron",
+     "rounds": 10,
+     "division": "lightweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Eoghan Lavin",
+     "b": "Graham McCormack",
+     "rounds": 8,
+     "division": "middleweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "place": "Accra, Ghana",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Jarrell Miller",
+     "b": "Tony Yoka",
+     "rounds": 10,
+     "division": "heavyweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Odel Kamara",
+     "b": "TBA",
+     "rounds": 4,
+     "division": "super-welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "place": "Dubai, United Arab Emirates",
+   "tv": "Prime Video and DAZN",
+   "bouts": [
+    {
+     "a": "Jake Paul",
+     "b": "Cedric Doumbe",
+     "rounds": 8,
+     "division": "cruiserweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Chantelle Cameron",
+     "b": "Mikaela Mayer",
+     "rounds": 10,
+     "division": "women-super-welterweight",
+     "women": true,
+     "belts": [
+      "WBA",
+      "WBC",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Alistair Overeem",
+     "b": "Jimi Manuwa",
+     "rounds": 6,
+     "division": "heavyweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Jahmal Harvey",
+     "b": "Craig Morgan",
+     "rounds": 8,
+     "division": "lightweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Tamm Thibeault",
+     "b": "Melinda Watpool",
+     "rounds": 10,
+     "division": "women-middleweight",
+     "women": true,
+     "belts": [
+      "IBF",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Skye Nicolson",
+     "b": "Narymane Benloucif Berche",
+     "rounds": 10,
+     "division": "women-super-bantamweight",
+     "women": true,
+     "belts": [
+      "WBC"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Mizuki Hiruta",
+     "b": "Stephanie Silva",
+     "rounds": 10,
+     "division": "women-super-flyweight",
+     "women": true,
+     "belts": [
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Yokasta Valle",
+     "b": "Brook Sibrian",
+     "rounds": 10,
+     "division": "women-minimumweight",
+     "women": true,
+     "belts": [
+      "WBC"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Avious Griffin",
+     "b": "Jhan Carlos Ubarnes",
+     "rounds": 10,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Nelvie Tiafack",
+     "b": "Seun Salami",
+     "rounds": 8,
+     "division": "heavyweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Luan Medeiros",
+     "b": "Keshan Jacoby Koaly",
+     "rounds": 8,
+     "division": "lightweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Pedro Conceicao",
+     "b": "Noah Villaverde",
+     "rounds": 6,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Albina Moldazhanova",
+     "b": "Helene Connart",
+     "rounds": 8,
+     "division": "women-super-lightweight",
+     "women": true,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Anahit Aroyan",
+     "b": "Sharadene Fortuin",
+     "rounds": 10,
+     "division": "women-bantamweight",
+     "women": true,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "place": "San Juan, Puerto Rico",
+   "tv": "TNT and DAZN",
+   "bouts": [
+    {
+     "a": "Amanda Serrano",
+     "b": "Skye Falzon",
+     "rounds": 12,
+     "division": "women-featherweight",
+     "women": true,
+     "belts": [
+      "WBA",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Oscar Collazo",
+     "b": "Joey Canoy",
+     "rounds": 12,
+     "division": "minimumweight",
+     "women": false,
+     "belts": [
+      "WBA"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Jan Paul Rivera",
+     "b": "TBA",
+     "rounds": 10,
+     "division": "featherweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Shurretta Metcalf",
+     "b": "Krystal Rosado",
+     "rounds": 8,
+     "division": "bantamweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Juanmita Lopez",
+     "b": "TBA",
+     "rounds": 8,
+     "division": "super-flyweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "place": "Bournemouth, England",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Ryan Garner",
+     "b": "James Dickens",
+     "rounds": 12,
+     "division": "super-featherweight",
+     "women": false,
+     "belts": [
+      "WBC"
+     ],
+     "interim": true,
+     "vacant": false,
+     "title": true
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "place": "Tokyo",
+   "tv": null,
+   "bouts": [
+    {
+     "a": "Shokichi Iwata",
+     "b": "Rene Santiago",
+     "rounds": 12,
+     "division": "super-featherweight",
+     "women": false,
+     "belts": [
+      "WBA",
+      "WBC",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    },
+    {
+     "a": "Mikito Nakano",
+     "b": "Cristobal Lorente",
+     "rounds": 10,
+     "division": "featherweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    },
+    {
+     "a": "Tenshin Nasukawa",
+     "b": "Antonio Vargas",
+     "rounds": 10,
+     "division": "bantamweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "place": "Anaheim, California",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Arnold Barboza Jr.",
+     "b": "Oscar Duarte",
+     "rounds": 12,
+     "division": "welterweight",
+     "women": false,
+     "belts": [],
+     "interim": false,
+     "vacant": false,
+     "title": false
+    }
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "place": "Horsens, Denmark",
+   "tv": null,
+   "bouts": [
+    {
+     "a": "Jacob Bank",
+     "b": "Zhanibek Alimkhanuly",
+     "rounds": 12,
+     "division": "super-middleweight",
+     "women": false,
+     "belts": [
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": true,
+     "title": true
+    }
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "place": "Manchester, England",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Daniel Dubois",
+     "b": "Joseph Parker",
+     "rounds": 12,
+     "division": "heavyweight",
+     "women": false,
+     "belts": [
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    }
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "place": "Las Vegas",
+   "tv": "DAZN",
+   "bouts": [
+    {
+     "a": "Ryan Garcia",
+     "b": "Teofimo Lopez",
+     "rounds": 12,
+     "division": "welterweight",
+     "women": false,
+     "belts": [
+      "WBC"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    }
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "place": "Tokyo",
+   "tv": null,
+   "bouts": [
+    {
+     "a": "Junto Nakatani",
+     "b": "Ramon Cardenas",
+     "rounds": 12,
+     "division": "super-bantamweight",
+     "women": false,
+     "belts": [
+      "WBC"
+     ],
+     "interim": true,
+     "vacant": true,
+     "title": true
+    }
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "place": "El Paso, Texas",
+   "tv": "ESPN",
+   "bouts": [
+    {
+     "a": "Caroline Dubois",
+     "b": "Stephanie Han",
+     "rounds": 10,
+     "division": "women-lightweight",
+     "women": true,
+     "belts": [
+      "WBA",
+      "WBC",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    }
+   ]
+  },
+  {
+   "date": "2027-02-27",
+   "place": "Atlanta, Georgia",
+   "tv": "TNT and DAZN",
+   "bouts": [
+    {
+     "a": "Jaron Ennis",
+     "b": "Josh Kelly",
+     "rounds": 12,
+     "division": "super-welterweight",
+     "women": false,
+     "belts": [
+      "WBA",
+      "IBF",
+      "WBO"
+     ],
+     "interim": false,
+     "vacant": false,
+     "title": true
+    }
+   ]
+  }
+ ]
+}

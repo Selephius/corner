@@ -569,3 +569,18 @@ export function getOrgChampions(code: OrgCode) {
 export function getWomenChampions(code: OrgCode) {
   return DB.fighters.filter((f) => f.sex === "F" && f.titles.includes(code));
 }
+
+// ───────────────────────────────────────── name lookup (upcoming fights)
+let NAME_INDEX: Map<string, Fighter> | null = null;
+const nameKey = (s: string) => fold(s).replace(/\b(jr|sr|ii|iii)\b/g, "").replace(/\s+/g, " ").trim();
+/** Tracked, non-legend fighter by full name or alias ("Jesus Ramos Jr." finds "Jesús Ramos"). */
+export function findFighterByName(name: string): Fighter | null {
+  if (!NAME_INDEX) {
+    NAME_INDEX = new Map();
+    for (const f of DB.fighters) {
+      if (f.legend) continue;
+      for (const n of [f.name, ...f.aliases]) NAME_INDEX.set(nameKey(n), f);
+    }
+  }
+  return NAME_INDEX.get(nameKey(name)) ?? null;
+}

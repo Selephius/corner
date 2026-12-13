@@ -11,7 +11,7 @@ const de: Messages = {
     updated: "aktualisiert am {date}",
     language: "Sprache",
   },
-  nav: { rankings: "Ranglisten", belts: "Gürtel", wanted: "Wunschkämpfe", legends: "Legenden", compare: "Vergleich", methodology: "Methodik", special: "Sondergürtel" },
+  nav: { rankings: "Ranglisten", upcoming: "Kommende", belts: "Gürtel", wanted: "Wunschkämpfe", legends: "Legenden", compare: "Vergleich", methodology: "Methodik", special: "Sondergürtel" },
   search: {
     button: "Boxer suchen…",
     short: "Suche",
@@ -59,11 +59,13 @@ const de: Messages = {
     womenOf: "Frauen – {div}",
   },
   home: {
+    upcoming: "Kommende Kämpfe",
     kicker: "Weltweite Box-Ratings",
     h1a: "Jeder Boxer.",
     h1b: "Eine Zahl.",
     intro:
-      "Ranglisten auf Basis eines für das Boxen angepassten Glicko-2-Modells — K.-o.-Siege zählen mehr als Split Decisions, Inaktivität erhöht die Unsicherheit und der Aufstieg in eine höhere Gewichtsklasse kostet.",
+      "Wer ist gerade der beste Boxer der Welt? Jeder Kampf zählt: Ein K.-o. gegen einen starken Gegner bringt mehr als ein knapper Sieg gegen einen Außenseiter. Ranglisten, kommende Kämpfe, Legenden und Traumkämpfe an einem Ort.",
+    ctaUpcoming: "Kommende Kämpfe",
     ctaP4p: "Pound-for-Pound",
     ctaH2H: "Direktvergleich",
     p4p: "Pound-for-Pound",
@@ -97,6 +99,7 @@ const de: Messages = {
     empty: "Keine Boxer entsprechen diesen Filtern.",
   },
   fighter: {
+    nextFight: "Nächster Kampf",
     metaTitle: "{name} — Bilanz, Rating & Kampfhistorie",
     metaDesc: "{name} ({record}), {div}.",
     legend: "Legende",
@@ -147,6 +150,21 @@ const de: Messages = {
       "Zurückgetretene Größen aller Zeiten. Jede Karriere wird mit derselben Glicko-2-Engine wie bei heutigen Boxern nachgerechnet; angezeigt wird das **höchste Rating** des Boxers. Vergleiche über Epochen hinweg sind eine Kuriosität, kein Urteil: Ältere Bilanzen sind lückenhafter, daher werden Gegner gröber geschätzt.",
     titles: { one: "{n} großer Titel gewonnen", other: "{n} große Titel gewonnen" },
     bestWin: "Bester Sieg:",
+  },
+  upcoming: {
+    title: "Kommende Kämpfe",
+    metaDesc: "Box-Kalender: kommende WM-Kämpfe und große Kampfabende, die Gürtel, um die es geht, und der CORNER.-Rating-Tipp für jeden Kampf.",
+    intro: "Die großen Kampfabende der nächsten Wochen. Tippe auf einen Boxer für Bilanz und Geschichte; der Balken zeigt, wen unsere Ratings vorne sehen.",
+    undercard: { one: "{n} weiterer Kampf des Abends", other: "{n} weitere Kämpfe des Abends" } as Record<string, string>,
+    worldTitle: "WM-Titel",
+    interim: "Interims-Titel",
+    vacant: "Vakanter Titel",
+    rounds: "{n} Runden",
+    tba: "Gegner noch offen",
+    pick: "Rating-Tipp",
+    pickNote: "Siegchance laut CORNER.-Ratings beider Boxer. Nur Zahlen: keine Verletzungen, Stile oder Gewichtmachen.",
+    none: "Derzeit sind keine Kämpfe angesetzt. Schau nach dem nächsten Update wieder vorbei.",
+    sourceNote: "Termine und Kampfkarten ändern sich oft; Kalender übernommen von",
   },
   special: {
     title: "Sondergürtel",
