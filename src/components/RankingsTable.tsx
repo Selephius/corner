@@ -104,10 +104,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
         id: "rating",
         header: t.table.rating,
         cell: (c) => (
-          <span className="tabular">
-            <span className="font-display text-xl">{Math.round(c.getValue())}</span>
-            <span className="ml-1 hidden text-xs text-mute sm:inline">±{Math.round(c.row.original.rd)}</span>
-          </span>
+          <span className="tabular font-display text-xl">{Math.round(c.getValue())}</span>
         ),
       }),
     ],

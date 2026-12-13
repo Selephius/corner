@@ -1,10 +1,14 @@
 import Link from "@/components/Link";
 import type { ReactNode } from "react";
 
+// withdrawn codes that older data still carries → today's country, so no flag image is ever missing
+const WITHDRAWN: Record<string, string> = { DD: "DE", UK: "GB", FX: "FR", YU: "RS", CS: "RS", SU: "RU", AN: "CW", VD: "VN", TP: "TL", ZR: "CD", BU: "MM" };
+
 /** SVG flag (emoji flags don't render on Windows). Codes are ISO 3166-1 alpha-2. */
 export function flag(code: string | null | undefined) {
   if (!code || !/^[A-Z]{2}$/i.test(code)) return null;
-  const c = code.toUpperCase();
+  const up = code.toUpperCase();
+  const c = WITHDRAWN[up] ?? up;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

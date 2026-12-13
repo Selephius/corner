@@ -23,6 +23,7 @@ import { LOCALE_META, alternates, fmt, i18n, localePath, type I18n, type Locale 
 import { storyFor } from "@/lib/stories";
 import { getUpcoming } from "@/lib/upcoming";
 import { DateBadge, FightLine } from "@/components/FightCard";
+import { place } from "@/lib/places";
 import { HidePast } from "@/components/HidePast";
 
 export const fighterParams = () => getFighters().map((f) => ({ slug: f.slug }));
@@ -95,7 +96,7 @@ function Opp({ b, href }: { b: BoutView; href: I18n["href"] }) {
   );
 }
 
-const toRecordRows = (bouts: BoutView[]): RecordRow[] =>
+const toRecordRows = (bouts: BoutView[], locale: Locale): RecordRow[] =>
   bouts.map((b) => ({
     n: b.no,
     r: b.result,
@@ -107,7 +108,7 @@ const toRecordRows = (bouts: BoutView[]): RecordRow[] =>
     rs: b.rounds,
     d: b.date,
     c: b.country,
-    l: b.location || null,
+    l: place(b.location, locale) || null,
     x: b.notes,
     t: b.titleFight,
     dl: Math.round((b.ratingAfter - b.ratingBefore) * 10) / 10,
@@ -368,7 +369,7 @@ export default function Fighter({
             <div className="flex items-center gap-3 px-4 pt-4 sm:px-5">
               <DateBadge iso={next.e.date} locale={locale} />
               <div className="min-w-0 text-sm">
-                <div className="truncate font-semibold">{next.e.place}</div>
+                <div className="truncate font-semibold">{place(next.e.place, locale)}</div>
                 {next.e.tv && <div className="text-xs text-mute">📺 {next.e.tv}</div>}
               </div>
             </div>
@@ -513,7 +514,7 @@ export default function Fighter({
         {f.bouts.length === 0 ? (
           <p className="px-5 py-6 text-sm text-mute">{t.fighter.noBouts}</p>
         ) : (
-          <RecordTable rows={toRecordRows(f.bouts)} />
+          <RecordTable rows={toRecordRows(f.bouts, locale)} />
         )}
         <p className="border-t border-line px-5 py-2 text-[11px] text-mute">
           {fmt(t.fighter.recordNote, { wiki: "Wikipedia" })}

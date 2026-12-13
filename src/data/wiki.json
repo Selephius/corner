@@ -231,7 +231,7 @@
      "time": "2:12",
      "date": "2017-09-09",
      "location": "Max-Schmeling-Halle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO cruiserweight title;World Boxing Super Series: cruiserweight quarter-final",
      "division": "cruiserweight"
     },
@@ -381,7 +381,7 @@
      "time": "1:43",
      "date": "2014-04-26",
      "location": "König Pilsener Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -1389,7 +1389,7 @@
      "time": "2:21",
      "date": "2014-04-26",
      "location": "König Pilsener Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won WBA-PABA interim heavyweight title",
      "division": "heavyweight"
     },
@@ -1776,7 +1776,7 @@
      "time": null,
      "date": "2015-11-28",
      "location": "Esprit Arena, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -2731,7 +2731,7 @@
     "total_fights": 28,
     "wins": 28
    },
-   "country": "DD",
+   "country": "DE",
    "story": [
     "Agit Kabayel (born 23 September 1992) is a German professional boxer. He has held the World Boxing Council (WBC) heavyweight title since June 2026. At regional level, he has held multiple heavyweight championships, including the European title twice between 2017 and 2024.",
     "As of December 2026, Kabayel is ranked as the world's second-best active heavyweight by The Ring and BoxRec."
@@ -2758,7 +2758,7 @@
      "time": "2:42",
      "date": "2026-11-28",
      "location": "Merkur Spiel-Arena, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -2773,7 +2773,7 @@
      "time": "2:36",
      "date": "2026-01-10",
      "location": "Rudolf Weber-Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC interim heavyweight title",
      "division": "heavyweight"
     },
@@ -2833,7 +2833,7 @@
      "time": "2:37",
      "date": "2023-03-04",
      "location": "RuhrCongress, Bochum, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -2848,7 +2848,7 @@
      "time": "1:50",
      "date": "2022-05-14",
      "location": "Seebühne, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -2863,7 +2863,7 @@
      "time": null,
      "date": "2021-06-05",
      "location": "Seebühne, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -2878,7 +2878,7 @@
      "time": null,
      "date": "2020-07-18",
      "location": "Seebühne, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBA Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -2893,7 +2893,7 @@
      "time": null,
      "date": "2019-03-02",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained European heavyweight title",
      "division": "heavyweight"
     },
@@ -2908,7 +2908,7 @@
      "time": "2:25",
      "date": "2018-04-21",
      "location": "Estrel Berlin Convention Hall II, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained European heavyweight title",
      "division": "heavyweight"
     },
@@ -2938,7 +2938,7 @@
      "time": null,
      "date": "2017-02-24",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -2953,7 +2953,7 @@
      "time": "0:20",
      "date": "2016-06-04",
      "location": "Seebühne, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European Union heavyweight title",
      "division": "heavyweight"
     },
@@ -2968,7 +2968,7 @@
      "time": "2:29",
      "date": "2016-01-09",
      "location": "Maritim proArte Hotel, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -2983,7 +2983,7 @@
      "time": "1:27",
      "date": "2015-12-05",
      "location": "Saarlandhalle, Saarbrücken, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -2998,7 +2998,7 @@
      "time": null,
      "date": "2015-10-17",
      "location": "Dm-Arena, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3013,7 +3013,7 @@
      "time": null,
      "date": "2014-12-14",
      "location": "Maritim Hotel Köln, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3058,7 +3058,7 @@
      "time": "2:05",
      "date": "2013-12-15",
      "location": "Docks, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3088,7 +3088,7 @@
      "time": "1:42",
      "date": "2013-07-27",
      "location": "Kugelbake-Halle, Cuxhaven, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3103,7 +3103,7 @@
      "time": "2:20",
      "date": "2013-04-06",
      "location": "SPC Vojvodina, Novi Sad, Serbia",
-     "country": "CS",
+     "country": "RS",
      "notes": null,
      "division": null
     },
@@ -3118,7 +3118,7 @@
      "time": null,
      "date": "2012-06-02",
      "location": "Kolpinghaus Beckum, Beckum, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3133,7 +3133,7 @@
      "time": "1:50",
      "date": "2012-03-30",
      "location": "Maritim Hotel Köln, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3148,7 +3148,7 @@
      "time": null,
      "date": "2011-07-23",
      "location": "Tai-Kien Gym, Aachen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -3163,7 +3163,7 @@
      "time": null,
      "date": "2011-06-23",
      "location": "Butan Gym, Wuppertal, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -24171,7 +24171,7 @@
      "time": null,
      "date": "1951-06-24",
      "location": "Waldbühne, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -24291,7 +24291,7 @@
      "time": null,
      "date": "1950-12-25",
      "location": "Haus der Technik, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -41788,7 +41788,7 @@
      "time": null,
      "date": "2015-11-28",
      "location": "Esprit Arena, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41818,7 +41818,7 @@
      "time": "2:11",
      "date": "2014-11-15",
      "location": "O2 World, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41833,7 +41833,7 @@
      "time": "2:05",
      "date": "2014-04-26",
      "location": "König Pilsener Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41863,7 +41863,7 @@
      "time": "2:52",
      "date": "2013-05-04",
      "location": "SAP Arena, Mannheim, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41878,7 +41878,7 @@
      "time": null,
      "date": "2012-11-10",
      "location": "O2 World, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41908,7 +41908,7 @@
      "time": "1:12",
      "date": "2012-03-03",
      "location": "Esprit Arena, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41923,7 +41923,7 @@
      "time": null,
      "date": "2011-07-02",
      "location": "Volksparkstadion, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF, WBO, IBO, and The Ring heavyweight titles;Won WBA (Unified) heavyweight title",
      "division": "heavyweight"
     },
@@ -41938,7 +41938,7 @@
      "time": "1:22",
      "date": "2010-09-11",
      "location": "Commerzbank-Arena, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41953,7 +41953,7 @@
      "time": "2:55",
      "date": "2010-03-20",
      "location": "Esprit Arena, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -41968,7 +41968,7 @@
      "time": "3:00",
      "date": "2009-06-20",
      "location": "Veltins-Arena, Gelsenkirchen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF, WBO, and IBO heavyweight titles;Won vacant The Ring heavyweight title",
      "division": "heavyweight"
     },
@@ -41983,7 +41983,7 @@
      "time": "0:44",
      "date": "2008-12-13",
      "location": "SAP Arena, Mannheim, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF, WBO, and IBO heavyweight titles",
      "division": "heavyweight"
     },
@@ -41998,7 +41998,7 @@
      "time": "1:38",
      "date": "2008-07-12",
      "location": "Color Line Arena, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF, WBO, and IBO heavyweight titles",
      "division": "heavyweight"
     },
@@ -42028,7 +42028,7 @@
      "time": "3:00",
      "date": "2007-07-07",
      "location": "Kölnarena, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF and IBO heavyweight titles",
      "division": "heavyweight"
     },
@@ -42043,7 +42043,7 @@
      "time": "1:23",
      "date": "2007-03-10",
      "location": "SAP Arena, Mannheim, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF and IBO heavyweight titles",
      "division": "heavyweight"
     },
@@ -42073,7 +42073,7 @@
      "time": "0:41",
      "date": "2006-04-22",
      "location": "SAP Arena, Mannheim, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won IBF and vacant IBO heavyweight titles",
      "division": "heavyweight"
     },
@@ -42103,7 +42103,7 @@
      "time": "2:51",
      "date": "2005-04-23",
      "location": "Westfalenhallen, Dortmund, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42148,7 +42148,7 @@
      "time": "1:44",
      "date": "2003-12-20",
      "location": "Ostseehalle, Kiel, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -42163,7 +42163,7 @@
      "time": "1:49",
      "date": "2003-08-30",
      "location": "Olympiahalle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -42178,7 +42178,7 @@
      "time": "0:27",
      "date": "2003-03-08",
      "location": "Preussag Arena, Hanover, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -42223,7 +42223,7 @@
      "time": "0:47",
      "date": "2002-03-16",
      "location": "Hanns-Martin-Schleyer-Halle, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -42253,7 +42253,7 @@
      "time": "2:09",
      "date": "2001-03-24",
      "location": "Rudi-Sedlmayer-Halle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -42268,7 +42268,7 @@
      "time": null,
      "date": "2000-10-14",
      "location": "Kölnarena, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -42313,7 +42313,7 @@
      "time": "1:30",
      "date": "2000-03-18",
      "location": "Alsterdorfer Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC International heavyweight title",
      "division": "heavyweight"
     },
@@ -42328,7 +42328,7 @@
      "time": "2:35",
      "date": "1999-12-04",
      "location": "Stadionsporthalle, Hanover, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Inter-Continental and European heavyweight titles",
      "division": "heavyweight"
     },
@@ -42358,7 +42358,7 @@
      "time": "2:42",
      "date": "1999-09-25",
      "location": "Kölnarena, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Inter-Continental heavyweight title;Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -42373,7 +42373,7 @@
      "time": "3:00",
      "date": "1999-07-17",
      "location": "Philips Halle, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -42403,7 +42403,7 @@
      "time": null,
      "date": "1999-04-24",
      "location": "Circus Krone Building, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42418,7 +42418,7 @@
      "time": "1:02",
      "date": "1999-02-13",
      "location": "Maritim Hotel, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42448,7 +42448,7 @@
      "time": null,
      "date": "1998-11-14",
      "location": "Circus Krone Building, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42463,7 +42463,7 @@
      "time": "2:26",
      "date": "1998-10-03",
      "location": "Prinz-Garden Halle, Augsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42478,7 +42478,7 @@
      "time": null,
      "date": "1998-09-19",
      "location": "Arena Oberhausen, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42508,7 +42508,7 @@
      "time": null,
      "date": "1998-07-10",
      "location": "Circus Krone Building, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International heavyweight title",
      "division": "heavyweight"
     },
@@ -42523,7 +42523,7 @@
      "time": null,
      "date": "1998-05-23",
      "location": "Oberrheinhalle, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International heavyweight title",
      "division": "heavyweight"
     },
@@ -42538,7 +42538,7 @@
      "time": null,
      "date": "1998-03-13",
      "location": "Sporthalle Wandsbek, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42553,7 +42553,7 @@
      "time": null,
      "date": "1998-02-14",
      "location": "Maritim Hotel, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC International heavyweight title",
      "division": "heavyweight"
     },
@@ -42568,7 +42568,7 @@
      "time": null,
      "date": "1997-12-20",
      "location": "Oberrheinhalle, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42583,7 +42583,7 @@
      "time": null,
      "date": "1997-12-13",
      "location": "Alsterdorfer Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42598,7 +42598,7 @@
      "time": null,
      "date": "1997-12-06",
      "location": "Stadthalle, Offenbach am Main, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42613,7 +42613,7 @@
      "time": null,
      "date": "1997-10-11",
      "location": "Stadthalle, Cottbus, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42628,7 +42628,7 @@
      "time": null,
      "date": "1997-09-20",
      "location": "Tivoli Eissporthalle, Aachen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42643,7 +42643,7 @@
      "time": "0:02",
      "date": "1997-08-23",
      "location": "Maritim Hotel, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Botowamungu disqualified after his cornermen refused to leave the ring",
      "division": null
     },
@@ -42658,7 +42658,7 @@
      "time": null,
      "date": "1997-07-12",
      "location": "Berlet-Halle, Hagen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42673,7 +42673,7 @@
      "time": null,
      "date": "1997-06-27",
      "location": "Oberrheinhalle, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42688,7 +42688,7 @@
      "time": "1:25",
      "date": "1997-06-13",
      "location": "Arena Oberhausen, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42703,7 +42703,7 @@
      "time": "2:58",
      "date": "1997-05-10",
      "location": "Ballsporthalle, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42718,7 +42718,7 @@
      "time": "3:00",
      "date": "1997-04-12",
      "location": "Eurogress, Aachen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42733,7 +42733,7 @@
      "time": "0:34",
      "date": "1997-02-15",
      "location": "Stadthalle, Cottbus, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Monroe disqualified for a headbutt",
      "division": null
     },
@@ -42748,7 +42748,7 @@
      "time": "0:36",
      "date": "1997-01-25",
      "location": "Maritim Hotel, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42763,7 +42763,7 @@
      "time": "1:21",
      "date": "1996-12-21",
      "location": "Zoological Garden, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -42793,7 +42793,7 @@
      "time": "1:35",
      "date": "1996-11-16",
      "location": "Sporthalle Wandsbek, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -42865,7 +42865,7 @@
      "time": null,
      "date": "2012-02-18",
      "location": "Olympiahalle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -42895,7 +42895,7 @@
      "time": "3:00",
      "date": "2011-03-19",
      "location": "Lanxess Arena, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -42910,7 +42910,7 @@
      "time": null,
      "date": "2010-10-16",
      "location": "O2 World, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -42925,7 +42925,7 @@
      "time": "2:30",
      "date": "2010-05-29",
      "location": "Veltins-Arena, Gelsenkirchen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -42970,7 +42970,7 @@
      "time": "1:49",
      "date": "2009-03-21",
      "location": "Hanns-Martin-Schleyer-Halle, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -42985,7 +42985,7 @@
      "time": "3:00",
      "date": "2008-10-11",
      "location": "O2 World, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -43060,7 +43060,7 @@
      "time": "2:35",
      "date": "2002-11-23",
      "location": "Westfalenhallen, Dortmund, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -43075,7 +43075,7 @@
      "time": "1:40",
      "date": "2002-02-08",
      "location": "Volkswagen Halle, Braunschweig, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -43090,7 +43090,7 @@
      "time": "1:16",
      "date": "2001-12-08",
      "location": "König Pilsener Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -43105,7 +43105,7 @@
      "time": "1:09",
      "date": "2001-01-27",
      "location": "Rudi-Sedlmayer-Halle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBA Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -43120,7 +43120,7 @@
      "time": null,
      "date": "2000-11-25",
      "location": "Preussag Arena, Hanover, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -43135,7 +43135,7 @@
      "time": "3:00",
      "date": "2000-04-01",
      "location": "Estrel Hotel, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -43150,7 +43150,7 @@
      "time": "3:00",
      "date": "1999-12-11",
      "location": "Alsterdorfer Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -43165,7 +43165,7 @@
      "time": "1:45",
      "date": "1999-10-09",
      "location": "Arena Oberhausen, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO heavyweight title",
      "division": "heavyweight"
     },
@@ -43195,7 +43195,7 @@
      "time": "1:30",
      "date": "1999-02-20",
      "location": "Alsterdorfer Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained European heavyweight title",
      "division": "heavyweight"
     },
@@ -43225,7 +43225,7 @@
      "time": "2:00",
      "date": "1998-10-24",
      "location": "Alsterdorfer Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -43255,7 +43255,7 @@
      "time": "2:13",
      "date": "1998-06-05",
      "location": "Sporthalle Wandsbek, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43270,7 +43270,7 @@
      "time": null,
      "date": "1998-05-02",
      "location": "Hansehalle, Lübeck, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -43285,7 +43285,7 @@
      "time": null,
      "date": "1998-04-18",
      "location": "Eurogress, Aachen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43300,7 +43300,7 @@
      "time": null,
      "date": "1998-03-20",
      "location": "Ballsporthalle, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43315,7 +43315,7 @@
      "time": null,
      "date": "1998-03-07",
      "location": "Sartory Saale, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43330,7 +43330,7 @@
      "time": null,
      "date": "1998-01-30",
      "location": "Berdux Filmstudios, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43345,7 +43345,7 @@
      "time": null,
      "date": "1998-01-17",
      "location": "Sport- und Erholungszentrum, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43360,7 +43360,7 @@
      "time": null,
      "date": "1997-12-20",
      "location": "Oberrheinhalle, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43375,7 +43375,7 @@
      "time": null,
      "date": "1997-11-29",
      "location": "Rheinstrandhalle, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43390,7 +43390,7 @@
      "time": "2:50",
      "date": "1997-11-08",
      "location": "Ballsporthalle, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43405,7 +43405,7 @@
      "time": null,
      "date": "1997-10-04",
      "location": "Stadionsporthalle, Hanover, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43420,7 +43420,7 @@
      "time": null,
      "date": "1997-06-14",
      "location": "Saaltheater Hubert Geulen, Aachen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43435,7 +43435,7 @@
      "time": "2:16",
      "date": "1997-05-10",
      "location": "Ballsporthalle, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43450,7 +43450,7 @@
      "time": "2:14",
      "date": "1997-04-12",
      "location": "Eurogress, Aachen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43465,7 +43465,7 @@
      "time": "2:58",
      "date": "1997-03-08",
      "location": "Sartory Saale, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43480,7 +43480,7 @@
      "time": "1:14",
      "date": "1997-02-22",
      "location": "Sporthalle Wandsbek, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43495,7 +43495,7 @@
      "time": "0:32",
      "date": "1997-01-25",
      "location": "Maritim Hotel, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43510,7 +43510,7 @@
      "time": "1:08",
      "date": "1996-12-21",
      "location": "Zoological Garden, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -43540,7 +43540,7 @@
      "time": "1:14",
      "date": "1996-11-16",
      "location": "Sporthalle Wandsbek, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -46555,7 +46555,7 @@
      "time": null,
      "date": "1994-02-05",
      "location": "Deutschlandhalle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO super-middleweight title",
      "division": "middleweight"
     },
@@ -47271,7 +47271,7 @@
      "time": "2:18",
      "date": "2005-05-07",
      "location": "Volkswagen Halle, Braunschweig, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO super-middleweight title",
      "division": "middleweight"
     },
@@ -56561,7 +56561,7 @@
      "time": null,
      "date": "1986-11-01",
      "location": "Ergilio Hato Stadium, Willemstad, Curaçao",
-     "country": "AN",
+     "country": "CW",
      "notes": "Retained WBA super-flyweight title",
      "division": "flyweight"
     },
@@ -60258,7 +60258,7 @@
      "time": null,
      "date": "1957-06-02",
      "location": "Killesberghalle, Stuttgart, Baden-Württemberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -60273,7 +60273,7 @@
      "time": null,
      "date": "1957-05-01",
      "location": "Dubois-Arena, Essen, Nordrhein-Westfalen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -68388,7 +68388,7 @@
      "time": "1:50",
      "date": "2018-06-09",
      "location": "Postpalast, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -68403,7 +68403,7 @@
      "time": null,
      "date": "2018-02-24",
      "location": "Arena Nürnberger Versicherung, Nuremberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -68433,7 +68433,7 @@
      "time": "2:59",
      "date": "2017-10-27",
      "location": "Sport- und Kongresshalle, Schwerin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -68593,7 +68593,7 @@
      "time": "1:27",
      "date": "2022-08-26",
      "location": "Belgrade Waterfront Plato Arena, Belgrade, Serbia",
-     "country": "CS",
+     "country": "RS",
      "notes": "Won vacant EBP heavyweight title",
      "division": "heavyweight"
     },
@@ -68788,7 +68788,7 @@
      "time": "2:46",
      "date": "2014-08-30",
      "location": "Gerry Weber Stadion, Halle, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -70536,7 +70536,7 @@
      "time": "2:01",
      "date": "2023-10-07",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBO super-middleweight title",
      "division": "middleweight"
     },
@@ -70626,7 +70626,7 @@
      "time": "1:18",
      "date": "2020-02-08",
      "location": "EWS Arena, Göppingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -70641,7 +70641,7 @@
      "time": "0:23",
      "date": "2019-11-09",
      "location": "Kuppel, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -70656,7 +70656,7 @@
      "time": "1:05",
      "date": "2019-09-08",
      "location": "Work Your Champ Arena, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -71634,7 +71634,7 @@
      "time": "2:19",
      "date": "2008-09-12",
      "location": "Kugelbake-Halle, Cuxhaven, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -77815,7 +77815,7 @@
      "time": null,
      "date": "2026-01-10",
      "location": "Rudolf Weber-Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC interim lightweight title",
      "division": "lightweight"
     },
@@ -88781,7 +88781,7 @@
      "time": null,
      "date": "2025-12-06",
      "location": "Lambert Arena im Weberpark, Göppingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost IBF female light-heavyweight title",
      "division": "heavyweight"
     },
@@ -90994,7 +90994,7 @@
     "wins": 21,
     "losses": 3
    },
-   "country": "DD",
+   "country": "DE",
    "story": [
     "Nina Meinke (born 4 March 1993) is a German professional boxer. She has held IBF female featherweight title since September 2024 and the IBO female featherweight title since March 2026."
    ],
@@ -91020,7 +91020,7 @@
      "time": null,
      "date": "2026-03-20",
      "location": "Fischauktionshalle Altona, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF featherweight title;Won vacant IBO featherweight title",
      "division": "featherweight"
     },
@@ -91035,7 +91035,7 @@
      "time": null,
      "date": "2025-05-10",
      "location": "Stadthalle, Rostock, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF featherweight title",
      "division": "featherweight"
     },
@@ -91050,7 +91050,7 @@
      "time": null,
      "date": "2024-09-21",
      "location": "Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF featherweight title",
      "division": "featherweight"
     },
@@ -91065,7 +91065,7 @@
      "time": null,
      "date": "2023-10-28",
      "location": "Zenith Halle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF Inter-Continental featherweight title",
      "division": "featherweight"
     },
@@ -91080,7 +91080,7 @@
      "time": null,
      "date": "2023-06-24",
      "location": "Stadthalle, Rostock, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91095,7 +91095,7 @@
      "time": null,
      "date": "2023-03-25",
      "location": "Grand Elysée, Rotherbaum, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91110,7 +91110,7 @@
      "time": null,
      "date": "2022-11-05",
      "location": "Porsche Zentrum, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WIBF & GBU featherweight titles",
      "division": "featherweight"
     },
@@ -91125,7 +91125,7 @@
      "time": null,
      "date": "2022-10-08",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91140,7 +91140,7 @@
      "time": null,
      "date": "2022-07-16",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91170,7 +91170,7 @@
      "time": null,
      "date": "2021-04-17",
      "location": "Boxsporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91185,7 +91185,7 @@
      "time": null,
      "date": "2020-12-12",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91200,7 +91200,7 @@
      "time": null,
      "date": "2020-07-18",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91215,7 +91215,7 @@
      "time": null,
      "date": "2019-04-13",
      "location": "Erdgas Sportpark, Halle, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained European featherweight title",
      "division": "featherweight"
     },
@@ -91230,7 +91230,7 @@
      "time": null,
      "date": "2018-11-17",
      "location": "Anhalt Arena, Dessau, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European featherweight title",
      "division": "featherweight"
     },
@@ -91245,7 +91245,7 @@
      "time": null,
      "date": "2018-05-18",
      "location": "MBS Arena, Potsdam, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost WIBF featherweight title;For GBU featherweight title",
      "division": "featherweight"
     },
@@ -91260,7 +91260,7 @@
      "time": null,
      "date": "2018-02-17",
      "location": "MHPArena, Ludwigsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WIBF featherweight title",
      "division": "featherweight"
     },
@@ -91275,7 +91275,7 @@
      "time": "2:00",
      "date": "2017-11-18",
      "location": "Burg-Waechter Castello, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91305,7 +91305,7 @@
      "time": "0:45",
      "date": "2017-03-04",
      "location": "Argensporthalle, Wangen im Allgäu, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC Youth super-featherweight title",
      "division": "featherweight"
     },
@@ -91320,7 +91320,7 @@
      "time": "0:57",
      "date": "2016-11-05",
      "location": "Ballhaus Forum, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91335,7 +91335,7 @@
      "time": null,
      "date": "2016-08-27",
      "location": "Huxleys, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91350,7 +91350,7 @@
      "time": null,
      "date": "2016-07-23",
      "location": "Iron Gym - Forckenberckstr 9-13, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -91365,7 +91365,7 @@
      "time": null,
      "date": "2016-05-06",
      "location": "Huxleys, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -92370,7 +92370,7 @@
      "time": null,
      "date": "2017-10-27",
      "location": "Sport- und Kongresshalle, Schwerin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -92460,7 +92460,7 @@
      "time": "0:27",
      "date": "2015-10-31",
      "location": "Universum Gym, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -92505,7 +92505,7 @@
      "time": "0:30",
      "date": "2015-02-28",
      "location": "Boxsporthalle Braamkamp, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -95301,7 +95301,7 @@
      "time": null,
      "date": "2026-10-31",
      "location": "Messe Karlsruhe, Baden-Württemberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO and WBA mini-flyweight titles",
      "division": "flyweight"
     },
@@ -95316,7 +95316,7 @@
      "time": null,
      "date": "2025-10-18",
      "location": "Sporthalle Wandsbek, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO mini-flyweight title;Won WBA mini-flyweight title",
      "division": "flyweight"
     },
@@ -95331,7 +95331,7 @@
      "time": null,
      "date": "2025-04-26",
      "location": "Glaspalast Sindelfingen, Sindelfingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO mini-flyweight title",
      "division": "flyweight"
     },
@@ -95346,7 +95346,7 @@
      "time": null,
      "date": "2024-12-14",
      "location": "Weihnachtscirkus, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO mini-flyweight title",
      "division": "flyweight"
     },
@@ -95361,7 +95361,7 @@
      "time": null,
      "date": "2024-05-04",
      "location": "Friedrich-Ebert-Halle, Ludwigshafen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBO mini-flyweight title",
      "division": "flyweight"
     },
@@ -95376,7 +95376,7 @@
      "time": null,
      "date": "2023-12-16",
      "location": "Weihnachtscirkus, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For WBA and WBC light-flyweight titles",
      "division": "flyweight"
     },
@@ -95391,7 +95391,7 @@
      "time": null,
      "date": "2023-06-24",
      "location": "Arena Ludwigsburg, Ludwigsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained Interim WBC mini-flyweight title;Won Interim IBF mini-flyweight title",
      "division": "flyweight"
     },
@@ -95406,7 +95406,7 @@
      "time": null,
      "date": "2023-05-13",
      "location": "Stadthalle, Offenbach am Main, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won Interim WBC mini-flyweight title",
      "division": "flyweight"
     },
@@ -95421,7 +95421,7 @@
      "time": null,
      "date": "2022-09-24",
      "location": "Friedrich-Ebert-Halle, Ludwigshafen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC Silver mini-flyweight title",
      "division": "flyweight"
     },
@@ -95436,7 +95436,7 @@
      "time": null,
      "date": "2022-05-21",
      "location": "Stadion am Bieberer Berg, Offenbach am Main, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC Silver mini-flyweight title;Won vacant IBO mini-flyweight title",
      "division": "flyweight"
     },
@@ -95451,7 +95451,7 @@
      "time": null,
      "date": "2021-05-21",
      "location": "Hyatt Regency, Belgrade, Serbia",
-     "country": "CS",
+     "country": "RS",
      "notes": "Won vacant WBF, WIBF, GBU and WBC Silver mini-flyweight titles",
      "division": "flyweight"
     },
@@ -95466,7 +95466,7 @@
      "time": null,
      "date": "2019-12-14",
      "location": "Weihnachtscirkus, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBF, WIBF and GBU light-flyweight titles",
      "division": "flyweight"
     },
@@ -95481,7 +95481,7 @@
      "time": null,
      "date": "2019-05-04",
      "location": "Süwag Energie ARENA, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WIBF and GBU light-flyweight titles;Won WBF light-flyweight title",
      "division": "flyweight"
     },
@@ -95496,7 +95496,7 @@
      "time": null,
      "date": "2019-01-26",
      "location": "Ufgauhalle, Rheinstetten, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WIBF and GBU light-flyweight titles",
      "division": "flyweight"
     },
@@ -95511,7 +95511,7 @@
      "time": null,
      "date": "2018-12-22",
      "location": "Challenge Club Arena, Offenbach am Main, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WIBF and GBU light-flyweight titles",
      "division": "flyweight"
     },
@@ -95526,7 +95526,7 @@
      "time": "0:30",
      "date": "2018-12-01",
      "location": "Altrheinhalle, Rastatt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -95541,7 +95541,7 @@
      "time": "0:40",
      "date": "2018-11-03",
      "location": "Hansehalle, Lübeck, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -95556,7 +95556,7 @@
      "time": null,
      "date": "2018-06-16",
      "location": "Wildparkstadion, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WIBF and GBU light-flyweight titles",
      "division": "flyweight"
     },
@@ -95571,7 +95571,7 @@
      "time": "1:56",
      "date": "2018-05-12",
      "location": "Curt Frenzel Stadium, Augsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant BDB International flyweight title",
      "division": "flyweight"
     },
@@ -95586,7 +95586,7 @@
      "time": "0:55",
      "date": "2018-03-31",
      "location": "Altrheinhalle, Plittersdorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -95601,7 +95601,7 @@
      "time": "0:21",
      "date": "2018-03-17",
      "location": "Altrheinhalle, Rastatt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -95616,7 +95616,7 @@
      "time": "1:58",
      "date": "2018-03-03",
      "location": "Ufgauhalle, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -95631,7 +95631,7 @@
      "time": "0:34",
      "date": "2017-12-15",
      "location": "Tagungszentrum, Furth im Wald, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -96016,7 +96016,7 @@
      "time": null,
      "date": "2018-06-16",
      "location": "Ballhausforum, Unterschleißheim, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For WBC interim female mini-flyweight title",
      "division": "flyweight"
     },
@@ -96726,7 +96726,7 @@
      "time": null,
      "date": "2025-04-26",
      "location": "Glaspalast Sindelfingen, Sindelfingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For WBO female mini-flyweight title",
      "division": "flyweight"
     },
@@ -99922,7 +99922,7 @@
      "time": null,
      "date": "2017-03-18",
      "location": "Arena Leipzig, Leipzig, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF East/West Europe heavyweight title",
      "division": "heavyweight"
     },
@@ -100027,7 +100027,7 @@
      "time": null,
      "date": "2012-11-10",
      "location": "02 World, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For WBA (Super), IBF, WBO, IBO, and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -100117,7 +100117,7 @@
      "time": "1:56",
      "date": "2010-07-17",
      "location": "Sport Center, Mecklenburg-Vorpommern, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -100147,7 +100147,7 @@
      "time": null,
      "date": "2009-02-07",
      "location": "Stadthalle, Mecklenburg-Vorpommern, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -100402,7 +100402,7 @@
      "time": null,
      "date": "2005-10-01",
      "location": "EWE-Arena, Niedersachsen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101139,7 +101139,7 @@
      "time": "0:37",
      "date": "2016-11-26",
      "location": "Loewensaal, Nuremberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101154,7 +101154,7 @@
      "time": "2:34",
      "date": "2016-10-22",
      "location": "Sporthalle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101169,7 +101169,7 @@
      "time": "1:11",
      "date": "2016-10-08",
      "location": "Kampfsportcenter, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101184,7 +101184,7 @@
      "time": "1:29",
      "date": "2016-05-07",
      "location": "Kampfsportcenter, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -101849,7 +101849,7 @@
      "time": "3:00",
      "date": "2014-12-06",
      "location": "Große EWE Arena, Oldenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101879,7 +101879,7 @@
      "time": "2:50",
      "date": "2014-08-30",
      "location": "Gerry Weber Stadion, Halle, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101909,7 +101909,7 @@
      "time": null,
      "date": "2014-01-25",
      "location": "Hanns-Martin-Schleyer-Halle, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101924,7 +101924,7 @@
      "time": null,
      "date": "2013-11-23",
      "location": "Stechert Arena, Bamberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -101939,7 +101939,7 @@
      "time": "2:53",
      "date": "2013-10-26",
      "location": "EWE Arena, Oldenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -102015,7 +102015,7 @@
      "time": "2:42",
      "date": "2026-11-28",
      "location": "Merkur Spiel-Arena, Düsseldorf, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For WBC heavyweight title",
      "division": "heavyweight"
     },
@@ -102075,7 +102075,7 @@
      "time": "0:40",
      "date": "2025-04-12",
      "location": "RuhrCongress, Bochum, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -102090,7 +102090,7 @@
      "time": "1:38",
      "date": "2025-03-08",
      "location": "Wolf-Ferrari-Haus, Ottobrunn, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -102195,7 +102195,7 @@
      "time": "1:06",
      "date": "2023-12-16",
      "location": "Challenge Club Arena, Offenbach, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -102240,7 +102240,7 @@
      "time": "2:10",
      "date": "2023-09-09",
      "location": "Ostermann-Arena, Leverkusen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC-CISBB heavyweight title",
      "division": "heavyweight"
     },
@@ -102345,7 +102345,7 @@
      "time": "2:17",
      "date": "2022-09-24",
      "location": "No Limit Boxing, Leverkusen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -102452,7 +102452,7 @@
      "time": "2:36",
      "date": "2026-01-10",
      "location": "Rudolf Weber-Arena, Oberhausen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For WBC interim heavyweight title",
      "division": "heavyweight"
     },
@@ -103332,7 +103332,7 @@
      "time": null,
      "date": "2017-09-09",
      "location": "Max-Schmeling-Halle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103362,7 +103362,7 @@
      "time": null,
      "date": "2016-10-14",
      "location": "Inselparkhalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO International cruiserweight title",
      "division": "cruiserweight"
     },
@@ -103377,7 +103377,7 @@
      "time": null,
      "date": "2016-05-07",
      "location": "Barclays Arena, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO International cruiserweight title",
      "division": "cruiserweight"
     },
@@ -103392,7 +103392,7 @@
      "time": null,
      "date": "2016-01-09",
      "location": "Baden-Arena, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBO International cruiserweight title",
      "division": "cruiserweight"
     },
@@ -103407,7 +103407,7 @@
      "time": null,
      "date": "2015-09-05",
      "location": "EnergieVerbund Arena, Dresden, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO International cruiserweight title",
      "division": "cruiserweight"
     },
@@ -103422,7 +103422,7 @@
      "time": null,
      "date": "2015-07-18",
      "location": "OWL Arena, Halle, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103437,7 +103437,7 @@
      "time": "2:07",
      "date": "2015-04-25",
      "location": "Columbiahalle, Kreuzberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103452,7 +103452,7 @@
      "time": null,
      "date": "2015-02-21",
      "location": "O2 World Arena, Kreuzberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103482,7 +103482,7 @@
      "time": "1:18",
      "date": "2014-09-27",
      "location": "Sparkassen-Arena, Kiel, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103497,7 +103497,7 @@
      "time": null,
      "date": "2014-08-16",
      "location": "Messe Erfurt, Erfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103512,7 +103512,7 @@
      "time": "2:29",
      "date": "2014-06-07",
      "location": "Sport- und Kongresshalle, Schwerin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103527,7 +103527,7 @@
      "time": null,
      "date": "2014-05-03",
      "location": "Velodrom, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO Youth cruiserweight title",
      "division": "cruiserweight"
     },
@@ -103542,7 +103542,7 @@
      "time": "1:45",
      "date": "2014-01-25",
      "location": "Hanns-Martin-Schleyer-Halle, Stuttgart, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103557,7 +103557,7 @@
      "time": null,
      "date": "2013-11-23",
      "location": "Brose Arena, Bamberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103572,7 +103572,7 @@
      "time": null,
      "date": "2013-06-08",
      "location": "Max-Schmeling-Halle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103587,7 +103587,7 @@
      "time": "2:30",
      "date": "2013-03-16",
      "location": "Sportforum, Bernau, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103617,7 +103617,7 @@
      "time": null,
      "date": "2012-07-07",
      "location": "Boxsporthalle Braamkamp, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103632,7 +103632,7 @@
      "time": "3:00",
      "date": "2012-05-11",
      "location": "EWS Arena, Göppingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103647,7 +103647,7 @@
      "time": null,
      "date": "2011-09-03",
      "location": "Kugelbake-Halle, Cuxhaven, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103662,7 +103662,7 @@
      "time": "1:38",
      "date": "2011-07-15",
      "location": "EWS Arena, Göppingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -103677,7 +103677,7 @@
      "time": null,
      "date": "2011-05-27",
      "location": "Alte Brauerei, Stralsund, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -104880,7 +104880,7 @@
      "time": null,
      "date": "2020-09-26",
      "location": "Plazamedia Broadcasting Center, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost IBF cruiserweight title;For vacant The Ring cruiserweight title;World Boxing Super Series: Cruiserweight final",
      "division": "cruiserweight"
     },
@@ -105864,7 +105864,7 @@
      "time": null,
      "date": "2018-02-24",
      "location": "Arena Nürnberger Versicherung, Nuremberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "World Boxing Super Series: super-middleweight semi-final",
      "division": "middleweight"
     },
@@ -106235,7 +106235,7 @@
     "wins": 13,
     "losses": 2
    },
-   "country": "DD",
+   "country": "DE",
    "story": [
     "Michael Eifert (born 30 December 1997) is a German professional boxer. He competes in the light-heavyweight division, where he challenged for the Unified light-heavyweight championship in 2026."
    ],
@@ -106276,7 +106276,7 @@
      "time": "1:00",
      "date": "2024-08-24",
      "location": "Wolfgang-Lakenmacher-Halle, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -106306,7 +106306,7 @@
      "time": null,
      "date": "2022-07-16",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF Inter-Continental light heavyweight title",
      "division": "light-heavyweight"
     },
@@ -106321,7 +106321,7 @@
      "time": "2:48",
      "date": "2022-04-22",
      "location": "Berg Tal Resort Lueneburger Heide, Bispingen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -106336,7 +106336,7 @@
      "time": "1:53",
      "date": "2021-12-18",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won the vacant BDB German light heavyweight title",
      "division": "light-heavyweight"
     },
@@ -106351,7 +106351,7 @@
      "time": null,
      "date": "2021-07-17",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won IBF Youth and vacant WBC Youth light heavyweight titles.",
      "division": "light-heavyweight"
     },
@@ -106366,7 +106366,7 @@
      "time": null,
      "date": "2021-06-05",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO Youth light heavyweight title",
      "division": "light-heavyweight"
     },
@@ -106381,7 +106381,7 @@
      "time": null,
      "date": "2020-08-22",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For vacant IBF Youth light heavyweight title.",
      "division": "light-heavyweight"
     },
@@ -106411,7 +106411,7 @@
      "time": null,
      "date": "2019-05-11",
      "location": "Stadthalle, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -106441,7 +106441,7 @@
      "time": "2:00",
      "date": "2018-11-17",
      "location": "Anhalt Arena, Dessau-Roßlau, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -106456,7 +106456,7 @@
      "time": "0:30",
      "date": "2018-10-27",
      "location": "Stadthalle, Weißenfels, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -106471,7 +106471,7 @@
      "time": null,
      "date": "2018-06-02",
      "location": "weeArena, Bad Tölz, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -106719,7 +106719,7 @@
      "time": "2:00",
      "date": "2019-02-09",
      "location": "Verti Music Hall, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -106794,7 +106794,7 @@
      "time": "1:53",
      "date": "2016-12-18",
      "location": "Sportpalast, Bielefeld, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBF International light heavyweight title",
      "division": "light-heavyweight"
     },
@@ -109084,7 +109084,7 @@
      "time": "1:00",
      "date": "2026-07-03",
      "location": "Eissporthalle Essen, Essen, Nordrhein-Westfalen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109129,7 +109129,7 @@
      "time": null,
      "date": "2024-10-19",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF super-middleweight title",
      "division": "middleweight"
     },
@@ -109159,7 +109159,7 @@
      "time": null,
      "date": "2023-10-07",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109174,7 +109174,7 @@
      "time": null,
      "date": "2022-11-12",
      "location": "AGON Sportpark, Charlottenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109189,7 +109189,7 @@
      "time": null,
      "date": "2022-07-02",
      "location": "Stadtwerke Arena, Erding, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109204,7 +109204,7 @@
      "time": null,
      "date": "2021-11-26",
      "location": "AGON Sportpark, Charlottenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF Latino super-middleweight title",
      "division": "middleweight"
     },
@@ -109219,7 +109219,7 @@
      "time": null,
      "date": "2021-05-28",
      "location": "AGON Sportpark, Charlottenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBO International super-middleweight title",
      "division": "middleweight"
     },
@@ -109234,7 +109234,7 @@
      "time": null,
      "date": "2021-02-27",
      "location": "AGON Sportpark, Charlottenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBO International super-middleweight title",
      "division": "middleweight"
     },
@@ -109249,7 +109249,7 @@
      "time": null,
      "date": "2020-08-28",
      "location": "Havelstudios, Charlottenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109264,7 +109264,7 @@
      "time": null,
      "date": "2019-09-21",
      "location": "Sporthalle, Zinnowitz, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109294,7 +109294,7 @@
      "time": null,
      "date": "2019-06-15",
      "location": "Sport- und Kongresshalle, Schwerin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -109324,7 +109324,7 @@
      "time": null,
      "date": "2018-11-10",
      "location": "Sporthalle Zur Kuhdrift 1, Neustadt-Glewe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -112787,7 +112787,7 @@
      "time": "3:00",
      "date": "2024-04-06",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won IBF Inter-Continental light-middleweight title",
      "division": "middleweight"
     },
@@ -112802,7 +112802,7 @@
      "time": null,
      "date": "2023-11-25",
      "location": "Verti Music Hall, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -114799,7 +114799,7 @@
      "time": null,
      "date": "2026-05-23",
      "location": "Oberhausen, Nordrhein-Westfalen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won WBC Silver light middleweight title",
      "division": "super-welterweight"
     },
@@ -114844,7 +114844,7 @@
      "time": null,
      "date": "2024-12-12",
      "location": "Grand Elysée, Rotherbaum, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International light middleweight title",
      "division": "super-welterweight"
     },
@@ -114859,7 +114859,7 @@
      "time": null,
      "date": "2024-06-21",
      "location": "Motorworld, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International light middleweight title",
      "division": "super-welterweight"
     },
@@ -114874,7 +114874,7 @@
      "time": null,
      "date": "2024-01-27",
      "location": "Motorworld, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International light middleweight title",
      "division": "super-welterweight"
     },
@@ -116685,7 +116685,7 @@
     "wins": 18,
     "losses": 2
    },
-   "country": "DD",
+   "country": "DE",
    "story": [
     "Abass Baraou (born 28 October 1994) is a German-French professional boxer who has held the World Boxing Association (WBA) light-middleweight title from 2025 to 2026. As an amateur, he won a bronze medal at the 2017 World Championships and a gold at the 2017 European Championships, both while competing at welterweight."
    ],
@@ -116809,7 +116809,7 @@
      "time": "1:55",
      "date": "2022-03-19",
      "location": "Tempodrom, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBO Continental light-middleweight title",
      "division": "middleweight"
     },
@@ -116824,7 +116824,7 @@
      "time": null,
      "date": "2021-12-03",
      "location": "Harzlandhalle, Ilsenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -116854,7 +116854,7 @@
      "time": null,
      "date": "2020-08-28",
      "location": "Havelstudios, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -116869,7 +116869,7 @@
      "time": "3:00",
      "date": "2020-01-25",
      "location": "Work Your Champ Arena, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -116914,7 +116914,7 @@
      "time": "2:52",
      "date": "2019-05-04",
      "location": "Fraport Arena, Frankfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -116929,7 +116929,7 @@
      "time": null,
      "date": "2019-02-16",
      "location": "Conlog Arena, Koblenz, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC International light-middleweight title",
      "division": "middleweight"
     },
@@ -116944,7 +116944,7 @@
      "time": null,
      "date": "2018-12-01",
      "location": "Schwalbe Arena, Gummersbach, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -116959,7 +116959,7 @@
      "time": "3:00",
      "date": "2018-10-06",
      "location": "Wolfsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained German light-middleweight title",
      "division": "middleweight"
     },
@@ -116974,7 +116974,7 @@
      "time": null,
      "date": "2018-06-02",
      "location": "Stadionsporthalle, Hanover, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won German light-middleweight title",
      "division": "middleweight"
     },
@@ -116989,7 +116989,7 @@
      "time": "2:17",
      "date": "2018-04-28",
      "location": "Baden-Arena, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -137134,7 +137134,7 @@
     "wins": 23,
     "losses": 2
    },
-   "country": "DD",
+   "country": "DE",
    "story": [
     "Peter Kadiru (born 24 June 1997) is a German professional boxer. He has challenged once for the WBA heavyweight title in July 2026. At regional level, he held the German heavyweight title from 2020 to 2021. As an amateur, he won a silver medal at the 2014 Youth World Championships, and gold at the 2014 Youth Olympics, and at the 2014 and 2015 European Youth Championships. He holds a notable win over former world cruiserweight champion Victor Emilio Ramírez."
    ],
@@ -137168,7 +137168,7 @@
      "time": null,
      "date": "2026-05-15",
      "location": "SAP Arena, Mannheim, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBA Continental Europe heavyweight title",
      "division": "heavyweight"
     },
@@ -137183,7 +137183,7 @@
      "time": null,
      "date": "2026-03-20",
      "location": "Fischauktionshalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137198,7 +137198,7 @@
      "time": "0:48",
      "date": "2025-12-06",
      "location": "Boxsporthalle Braamkamp, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137213,7 +137213,7 @@
      "time": "2:16",
      "date": "2025-04-05",
      "location": "Kuhn Witte Audi Terminal, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137228,7 +137228,7 @@
      "time": "1:25",
      "date": "2024-09-21",
      "location": "Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -137243,7 +137243,7 @@
      "time": "3:00",
      "date": "2024-03-16",
      "location": "Vogelsanghalle, Stralsund, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF Inter-Continental heavyweight title",
      "division": "heavyweight"
     },
@@ -137258,7 +137258,7 @@
      "time": null,
      "date": "2023-10-28",
      "location": "Zenith - Die Kulturhalle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137273,7 +137273,7 @@
      "time": "1:47",
      "date": "2023-06-24",
      "location": "Stadthalle, Rostock, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137303,7 +137303,7 @@
      "time": "0:56",
      "date": "2022-11-05",
      "location": "Porsche Zentrum, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137318,7 +137318,7 @@
      "time": "3:00",
      "date": "2022-06-18",
      "location": "Stadthalle, Rostock, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137348,7 +137348,7 @@
      "time": null,
      "date": "2021-10-09",
      "location": "GETEC Arena, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained German heavyweight title",
      "division": "heavyweight"
     },
@@ -137363,7 +137363,7 @@
      "time": "1:33",
      "date": "2021-07-17",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137378,7 +137378,7 @@
      "time": null,
      "date": "2020-10-10",
      "location": "GETEC Arena, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won German heavyweight title",
      "division": "heavyweight"
     },
@@ -137393,7 +137393,7 @@
      "time": "1:25",
      "date": "2020-08-22",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137408,7 +137408,7 @@
      "time": "3:00",
      "date": "2020-07-18",
      "location": "Seebühne Elbauenpark, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137423,7 +137423,7 @@
      "time": "2:20",
      "date": "2020-01-18",
      "location": "Edel-Optics.de Arena, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC Youth heavyweight title",
      "division": "heavyweight"
     },
@@ -137438,7 +137438,7 @@
      "time": "3:00",
      "date": "2019-11-16",
      "location": "Halle Messe Arena, Halle, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137453,7 +137453,7 @@
      "time": null,
      "date": "2019-09-28",
      "location": "Stadthalle, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137483,7 +137483,7 @@
      "time": null,
      "date": "2019-05-11",
      "location": "Stadthalle, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137498,7 +137498,7 @@
      "time": "0:52",
      "date": "2019-04-13",
      "location": "Erdgas Arena, Halle, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137513,7 +137513,7 @@
      "time": null,
      "date": "2019-03-02",
      "location": "Maritim Hotel, Magdeburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -137748,7 +137748,7 @@
      "time": null,
      "date": "2016-05-07",
      "location": "Barclaycard Arena, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -137763,7 +137763,7 @@
      "time": "1:59",
      "date": "2015-12-05",
      "location": "Inselparkhalle Wilhelmsburg, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137778,7 +137778,7 @@
      "time": null,
      "date": "2015-10-17",
      "location": "Max-Schmeling-Halle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137793,7 +137793,7 @@
      "time": "2:11",
      "date": "2014-11-15",
      "location": "O2 World, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For IBF and The Ring heavyweight titles",
      "division": "heavyweight"
     },
@@ -137808,7 +137808,7 @@
      "time": "3:00",
      "date": "2014-04-05",
      "location": "StadtHalle, Rostock, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137823,7 +137823,7 @@
      "time": "3:00",
      "date": "2013-12-14",
      "location": "Jahnsportforum, Neubrandenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF International heavyweight title",
      "division": "heavyweight"
     },
@@ -137838,7 +137838,7 @@
      "time": null,
      "date": "2013-08-24",
      "location": "Sport Center, Schwerin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF International heavyweight title",
      "division": "heavyweight"
     },
@@ -137853,7 +137853,7 @@
      "time": "1:28",
      "date": "2012-09-29",
      "location": "Alsterdorfer Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF International and European heavyweight titles",
      "division": "heavyweight"
     },
@@ -137868,7 +137868,7 @@
      "time": "2:59",
      "date": "2012-05-05",
      "location": "Messe, Erfurt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF International heavyweight title;Won vacant European heavyweight title",
      "division": "heavyweight"
     },
@@ -137883,7 +137883,7 @@
      "time": "3:00",
      "date": "2012-01-14",
      "location": "Baden-Arena, Offenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBF International heavyweight title",
      "division": "heavyweight"
     },
@@ -137898,7 +137898,7 @@
      "time": null,
      "date": "2011-10-22",
      "location": "Arena Ludwigsburg, Ludwigsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF International heavyweight title",
      "division": "heavyweight"
     },
@@ -137913,7 +137913,7 @@
      "time": null,
      "date": "2011-07-16",
      "location": "Olympia Eishalle, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137958,7 +137958,7 @@
      "time": null,
      "date": "2010-12-18",
      "location": "Max-Schmeling-Halle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137973,7 +137973,7 @@
      "time": null,
      "date": "2010-10-30",
      "location": "StadtHalle, Rostock, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -137988,7 +137988,7 @@
      "time": "0:16",
      "date": "2010-05-01",
      "location": "Weser-Ems-Halle, Oldenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Orlov disqualified for rabbit punching",
      "division": null
     },
@@ -138003,7 +138003,7 @@
      "time": "0:45",
      "date": "2010-03-13",
      "location": "Max-Schmeling-Halle, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -138033,7 +138033,7 @@
      "time": "2:14",
      "date": "2010-01-30",
      "location": "Jahnsportforum, Neubrandenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -138048,7 +138048,7 @@
      "time": null,
      "date": "2009-12-05",
      "location": "Arena Ludwigsburg, Ludwigsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -138063,7 +138063,7 @@
      "time": null,
      "date": "2009-11-07",
      "location": "Nuremberg Arena, Nuremberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -138078,7 +138078,7 @@
      "time": "0:56",
      "date": "2009-10-17",
      "location": "O2 World, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -138093,7 +138093,7 @@
      "time": "2:05",
      "date": "2009-09-19",
      "location": "Jahnsportforum, Neubrandenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -142005,7 +142005,7 @@
      "time": null,
      "date": "2021-12-03",
      "location": "Harzlandhalle, Ilsenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -142035,7 +142035,7 @@
      "time": null,
      "date": "2021-06-19",
      "location": "Universum Gym, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -142471,7 +142471,7 @@
      "time": null,
      "date": "2024-10-19",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "For vacant IBF super-middleweight title",
      "division": "middleweight"
     },
@@ -142816,7 +142816,7 @@
      "time": "2:13",
      "date": "2024-09-07",
      "location": "Motorworld, Cologne, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International super middleweight title",
      "division": "super-middleweight"
     },
@@ -142831,7 +142831,7 @@
      "time": "2:00",
      "date": "2024-06-22",
      "location": "Showpalast, Munich, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -142846,7 +142846,7 @@
      "time": "2:35",
      "date": "2024-04-06",
      "location": "Frankenstolz Arena, Aschaffenburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBC International super middleweight title",
      "division": "super-middleweight"
     },
@@ -142876,7 +142876,7 @@
      "time": "2:10",
      "date": "2023-06-03",
      "location": "Universum Gym, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBC International Silver super middleweight title",
      "division": "super-middleweight"
     },
@@ -142891,7 +142891,7 @@
      "time": "2:49",
      "date": "2023-02-04",
      "location": "Friedrich-Ebert-Halle, Ludwigshafen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -142936,7 +142936,7 @@
      "time": "3:00",
      "date": "2022-02-19",
      "location": "Universum Gym, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -142951,7 +142951,7 @@
      "time": "1:12",
      "date": "2018-03-17",
      "location": "Altrheinhalle, Rastatt, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     }
@@ -144321,7 +144321,7 @@
      "time": null,
      "date": "2025-05-03",
      "location": "Millenium Event Halle, Braunschweig, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -144643,7 +144643,7 @@
      "time": null,
      "date": "2025-09-12",
      "location": "Uber Eats Music Hall, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -144658,7 +144658,7 @@
      "time": "2:30",
      "date": "2024-09-14",
      "location": "AGON Sportpark, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -144673,7 +144673,7 @@
      "time": null,
      "date": "2024-04-06",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF International middleweight title",
      "division": "middleweight"
     },
@@ -144688,7 +144688,7 @@
      "time": null,
      "date": "2023-11-25",
      "location": "Cultura, Rietberg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained IBO middleweight title",
      "division": "middleweight"
     },
@@ -144703,7 +144703,7 @@
      "time": null,
      "date": "2023-07-01",
      "location": "Unihalle, Wuppertal, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBO middleweight title",
      "division": "middleweight"
     },
@@ -144718,7 +144718,7 @@
      "time": "1:22",
      "date": "2023-02-24",
      "location": "AGON Sportpark, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO Inter-Continental middleweight title",
      "division": "middleweight"
     },
@@ -145830,7 +145830,7 @@
      "time": "2:50",
      "date": "2024-04-06",
      "location": "Stadthalle, Falkensee, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant IBF light-middleweight title",
      "division": "middleweight"
     },
@@ -157133,7 +157133,7 @@
      "time": "1:51",
      "date": "2015-02-21",
      "location": "Mercedes-Benz Arena, Berlin, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": null,
      "division": null
     },
@@ -177443,7 +177443,7 @@
      "time": null,
      "date": "2018-05-12",
      "location": "Eisstadion, Augsburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBO female super-middleweight title",
      "division": "middleweight"
     },
@@ -178712,7 +178712,7 @@
      "time": null,
      "date": "2024-05-04",
      "location": "Ostermann-Arena, Leverkusen, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Won vacant WBA Gold female super-featherweight title",
      "division": "featherweight"
     },
@@ -183764,7 +183764,7 @@
      "time": null,
      "date": "2023-12-16",
      "location": "Weihnachtscirkus, Karlsruhe, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Retained WBA and WBC light-flyweight titles",
      "division": "flyweight"
     },
@@ -184275,7 +184275,7 @@
      "time": null,
      "date": "2025-10-18",
      "location": "Wandersbeker Sporthalle, Hamburg, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost WBA female minimumweight title; for WBO minimumweight title",
      "division": "minimumweight"
     },
@@ -185566,7 +185566,7 @@
      "time": null,
      "date": "2025-04-05",
      "location": "MBS Arena, Potsdam, Germany",
-     "country": "DD",
+     "country": "DE",
      "notes": "Lost IBF female atomweight title; For WBA, WBC, WBO, and The Ring female atomweight titles",
      "division": null
     },
@@ -190825,7 +190825,7 @@
      "time": null,
      "date": "2022-12-10",
      "location": "The Grand Ho Tram Strip, Vung Tau, Vietnam",
-     "country": "VD",
+     "country": "VN",
      "notes": "Won vacant IBF Asia super featherweight title",
      "division": "super-featherweight"
     },

@@ -6,6 +6,7 @@ import { getFighter } from "@/lib/data";
 import { getSpecialBelts, type BeltWinner } from "@/lib/special";
 import { SPECIAL_BELTS_SOURCE } from "@/data/special-belts";
 import { BELT_STORIES } from "@/data/special-belt-stories";
+import { place } from "@/lib/places";
 import { alternates, fmt, i18n, type Locale } from "@/i18n";
 
 export function specialBeltsMeta(locale: Locale): Metadata {
@@ -135,7 +136,7 @@ export default function SpecialBelts({ locale }: { locale: Locale }) {
                     {where && (
                       <>
                         {" "}
-                        · {where.country && flag(where.country)} {where.location}
+                        · {where.country && flag(where.country)} {place(where.location, locale)}
                       </>
                     )}
                   </div>
