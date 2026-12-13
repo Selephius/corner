@@ -54,7 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/wiki.json src/data/stories.json src/data/upcoming.json public/img/fighters
+          git add src/data/wiki.json src/data/stories.json src/data/upcoming.json public/img/fighters public/thumbs
           if git diff --cached --quiet; then
             echo "No changes this week."
             exit 0

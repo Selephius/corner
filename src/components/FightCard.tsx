@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Avatar, Belts, flag, record } from "@/components/ui";
 import type { UpcomingBout, UpcomingSide } from "@/lib/upcoming";
 import { fmt, i18n, type Locale } from "@/i18n";

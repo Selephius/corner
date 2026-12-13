@@ -22,6 +22,10 @@ const en = {
     rankings: "Rankings",
   },
   common: {
+    showMore: "Show {n} more",
+    showLess: "Show less",
+    allDivisions: "All divisions",
+    division: "Division",
     viewAll: "View all →",
     vs: "vs",
     peak: "peak",
@@ -170,6 +174,7 @@ const en = {
     sourceNote: "Dates and cards change often; schedule taken from",
   },
   special: {
+    readStory: "Read the story",
     title: "Special belts",
     metaDesc: "One-off WBC commemorative belts made for a single historic fight: King of the Nile, Money belt, Huichol, Maya and more, with the fight and its result.",
     intro: "One-off belts the WBC makes for a single historic fight, on top of the regular world title. Each went to the fighter the WBC honoured that night and was never defended. The fight and result come from our own bout data.",

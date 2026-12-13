@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { rankingKeys } from "@/lib/data";
 import { alternates, i18n, type Locale } from "@/i18n";

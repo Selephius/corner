@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { i18n, type Locale } from "@/i18n";
 
 export default function NotFound({ locale = "en" }: { locale?: Locale }) {

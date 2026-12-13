@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
-import { asset, flag, methodLabel } from "@/components/ui";
+import { asset, flag, methodLabel, thumb } from "@/components/ui";
+import { ShowMore } from "@/components/ShowMore";
 import { getFighter } from "@/lib/data";
 import { getSpecialBelts, type BeltWinner } from "@/lib/special";
 import { SPECIAL_BELTS_SOURCE } from "@/data/special-belts";
@@ -35,13 +36,13 @@ function Winner({ w, locale }: { w: BeltWinner; locale: Locale }) {
       {f?.image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={asset(f.image.src)}
+          src={asset(thumb(f.image.src, "s"))}
           alt=""
           loading="lazy"
-          className="h-11 w-11 shrink-0 rounded-full object-cover object-top"
+          className="hidden h-9 w-9 shrink-0 rounded-full object-cover object-top sm:block"
         />
       ) : (
-        <span className="h-11 w-11 shrink-0 rounded-full bg-ink" />
+        <span className="hidden h-9 w-9 shrink-0 rounded-full bg-ink sm:block" />
       )}
       <div className="min-w-0 text-sm">
         <div className="truncate">{name}</div>
@@ -93,58 +94,53 @@ export default function SpecialBelts({ locale }: { locale: Locale }) {
         </p>
       </header>
 
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <ShowMore limit={12} more={t.common.showMore} less={t.common.showLess} className="grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
         {fights.map((b) => {
           const where = b.winners.find((w) => w.bout)?.bout;
           const st = BELT_STORIES[b.name];
           return (
             <article
               key={b.name}
-              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-panel"
+              className="flex overflow-hidden rounded-2xl border border-line bg-panel sm:flex-col"
             >
+              {/* phones: small picture on the left; larger screens: picture on top */}
               {st?.photo ? (
-                <figure className="relative bg-black">
+                <figure className="relative h-24 w-28 shrink-0 self-start bg-black sm:h-auto sm:w-auto sm:self-auto">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={asset(st.photo)}
+                    src={asset(thumb(st.photo, "belts"))}
                     alt={`WBC ${b.name}`}
                     loading="lazy"
-                    className="h-48 w-full object-contain"
+                    className="h-24 w-full object-contain sm:h-44"
                   />
-                  <figcaption className="absolute bottom-1 right-2 rounded bg-black/60 px-1 text-[10px] text-white/70">
+                  <figcaption className="absolute bottom-0.5 right-1 rounded bg-black/60 px-1 text-[9px] text-white/70">
                     {t.special.photoCredit}
                   </figcaption>
-                  <div className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 font-display text-lg uppercase leading-tight text-amber-300">
-                    {b.name}
-                  </div>
                 </figure>
               ) : (
-                <div className="relative flex h-28 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#1f7a46,#0b3a22_70%)] px-4">
-                  <div
-                    aria-hidden
-                    className="absolute inset-x-0 top-1/2 h-10 -translate-y-1/2 bg-black/25"
-                  />
-                  <div className="relative rounded-full border-2 border-amber-300/80 bg-gradient-to-b from-amber-200 to-amber-500 px-5 py-2 text-center shadow-lg">
-                    <div className="text-[9px] font-bold uppercase tracking-[0.25em] text-emerald-950">
-                      WBC
-                    </div>
-                    <div className="max-w-[16rem] truncate font-display text-xl uppercase leading-tight text-emerald-950">
+                <div className="relative flex h-24 w-28 shrink-0 items-center justify-center self-start overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#1f7a46,#0b3a22_70%)] p-2 sm:h-44 sm:w-auto sm:self-auto">
+                  <div className="relative rounded-full border-2 border-amber-300/80 bg-gradient-to-b from-amber-200 to-amber-500 px-3 py-1.5 text-center shadow-lg sm:px-5 sm:py-2">
+                    <div className="text-[8px] font-bold uppercase tracking-[0.25em] text-emerald-950">WBC</div>
+                    <div className="hidden max-w-[14rem] truncate font-display text-lg uppercase leading-tight text-emerald-950 sm:block">
                       {b.name}
                     </div>
                   </div>
                 </div>
               )}
-              <div className="flex flex-1 flex-col gap-3 p-4">
-                <div className="text-xs text-mute">
-                  {date(b.date)}
-                  {where && (
-                    <>
-                      {" "}
-                      · {where.country && flag(where.country)} {where.location}
-                    </>
-                  )}
+              <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
+                <div>
+                  <h2 className="font-display text-xl uppercase leading-tight text-amber-300">{b.name}</h2>
+                  <div className="truncate text-xs text-mute">
+                    {date(b.date)}
+                    {where && (
+                      <>
+                        {" "}
+                        · {where.country && flag(where.country)} {where.location}
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {b.winners.map((w) => (
                     <Winner key={w.name} w={w} locale={locale} />
                   ))}
@@ -153,28 +149,28 @@ export default function SpecialBelts({ locale }: { locale: Locale }) {
                   <p className="text-xs text-mute">{t.special.exhibition}</p>
                 )}
                 {st && (
-                  <p
-                    className="text-sm leading-relaxed text-white/85"
-                    lang={locale}
-                  >
-                    {st.story[locale]}
-                  </p>
-                )}
-                {st && (
-                  <a
-                    href={st.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto text-xs font-semibold text-gold hover:underline"
-                  >
-                    {t.special.readMore}
-                  </a>
+                  <details className="group mt-auto">
+                    <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-wider text-gold hover:underline">
+                      {t.special.readStory} <span className="group-open:hidden">▾</span><span className="hidden group-open:inline">▴</span>
+                    </summary>
+                    <p className="mt-2 text-sm leading-relaxed text-white/85" lang={locale}>
+                      {st.story[locale]}
+                    </p>
+                    <a
+                      href={st.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block text-xs text-mute hover:text-white"
+                    >
+                      {t.special.readMore}
+                    </a>
+                  </details>
                 )}
               </div>
             </article>
           );
         })}
-      </div>
+      </ShowMore>
 
       <section className="rounded-2xl border border-line bg-panel p-5">
         <h2 className="font-display text-2xl uppercase">{t.special.honour}</h2>
@@ -187,9 +183,14 @@ export default function SpecialBelts({ locale }: { locale: Locale }) {
                 · {b.recipients.join(", ")} · {date(b.date)}
               </span>
               {BELT_STORIES[b.name] && (
-                <p className="text-xs text-mute" lang={locale}>
-                  {BELT_STORIES[b.name].story[locale]}
-                </p>
+                <details className="group">
+                  <summary className="cursor-pointer list-none text-xs font-semibold text-gold hover:underline">
+                    {t.special.readStory} <span className="group-open:hidden">▾</span><span className="hidden group-open:inline">▴</span>
+                  </summary>
+                  <p className="mt-1 text-xs text-mute" lang={locale}>
+                    {BELT_STORIES[b.name].story[locale]}
+                  </p>
+                </details>
               )}
             </li>
           ))}

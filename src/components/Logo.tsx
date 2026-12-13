@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 export function Logo({ size = "md", href = "/" }: { size?: "md" | "xl"; href?: string }) {
   const cls = size === "xl" ? "text-7xl md:text-9xl" : "text-3xl";

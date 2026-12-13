@@ -343,5 +343,175 @@ export const BELT_STORIES: Record<string, BeltStory> = {
       "pl": "Na walkę Mayweather – Pacquiao: logo WBC wysadzane szmaragdami oraz portrety Mayweathera, Pacquiao, José Sulaimána i Muhammada Alego. Kibice wybrali tę zieloną wersję zamiast czarnej z onyksu.",
       "de": "Für Mayweather gegen Pacquiao: das WBC-Logo mit Smaragden besetzt, dazu Porträts von Mayweather, Pacquiao, José Sulaimán und Muhammad Ali. Die Fans wählten diese grüne Version statt einer schwarzen aus Onyx."
     }
+  },
+  "Freedom 2021": {
+    "source": "https://wbcboxing.com/en/wbc-unveils-the-2026-freedom-belt-unbroken-legacy-juneteenth-freedom-day/",
+    "photo": "/img/special-belts/freedom-2021.jpg",
+    "story": {
+      "en": "The first WBC Freedom belt, made for Juneteenth, the day the end of slavery in the United States is celebrated. Jermall Charlo won it in Houston by beating Juan Macías Montiel on points, and the belt has returned every June since.",
+      "cs": "První pás WBC Freedom, vyrobený k Juneteenth, dni oslav konce otroctví ve Spojených státech. V Houstonu ho získal Jermall Charlo výhrou na body nad Juanem Macíasem Montielem a od té doby se pás vrací každý červen.",
+      "pl": "Pierwszy pas WBC Freedom, wykonany na Juneteenth, dzień świętowania końca niewolnictwa w Stanach Zjednoczonych. W Houston zdobył go Jermall Charlo, wygrywając na punkty z Juanem Macíasem Montielem, a pas wraca co roku w czerwcu.",
+      "de": "Der erste WBC-Freedom-Gürtel, gemacht für Juneteenth, den Tag, an dem das Ende der Sklaverei in den USA gefeiert wird. Jermall Charlo gewann ihn in Houston mit einem Punktsieg über Juan Macías Montiel; seitdem kehrt der Gürtel jeden Juni zurück."
+    }
+  },
+  "Union": {
+    "source": "https://wbcboxing.com/en/union-belt-is-top-notch-in-england/",
+    "photo": "/img/special-belts/union.jpg",
+    "story": {
+      "en": "Made for Tyson Fury against Dillian Whyte at Wembley, the first all-British heavyweight world title fight in decades, in front of about 94,000 fans. The white belt carries the Union Jack and British emblems; before the fight it toured London's landmarks. Fury won by knockout in round six.",
+      "cs": "Vyrobený pro souboj Tysona Furyho s Dillianem Whytem ve Wembley, první čistě britský zápas o titul v těžké váze po desítkách let, před zhruba 94 000 diváky. Bílý pás nese britskou vlajku a britské symboly; před zápasem objížděl londýnské památky. Fury vyhrál KO v 6. kole.",
+      "pl": "Wykonany na walkę Tysona Fury'ego z Dillianem Whyte'em na Wembley, pierwsze od dekad czysto brytyjskie starcie o mistrzostwo wagi ciężkiej, przy około 94 000 widzów. Biały pas zdobi flaga Wielkiej Brytanii i brytyjskie symbole; przed walką objeżdżał londyńskie zabytki. Fury wygrał przez nokaut w 6. rundzie.",
+      "de": "Gemacht für Tyson Fury gegen Dillian Whyte im Wembley-Stadion, den ersten rein britischen Schwergewichts-WM-Kampf seit Jahrzehnten, vor rund 94.000 Fans. Der weiße Gürtel trägt den Union Jack und britische Symbole; vor dem Kampf tourte er durch Londons Wahrzeichen. Fury gewann durch K. o. in Runde sechs."
+    }
+  },
+  "Elizabethan": {
+    "source": "https://wbcboxing.com/wp-content/uploads/2022/Elizabeth_II_Belt.jpg",
+    "photo": "/img/special-belts/elizabethan.jpg",
+    "story": {
+      "en": "A purple belt in honour of Queen Elizabeth II, who died a month before Claressa Shields fought Savannah Marshall at London's O2 Arena, on the first all-women card to headline there. Shields won on points and became undisputed middleweight champion again.",
+      "cs": "Fialový pás na počest královny Alžběty II., která zemřela měsíc předtím, než se Claressa Shields utkala se Savannah Marshall v londýnské O2 Areně, na prvním čistě ženském galavečeru, který tam byl hlavní akcí. Shields vyhrála na body a znovu se stala absolutní šampionkou střední váhy.",
+      "pl": "Fioletowy pas na cześć królowej Elżbiety II, która zmarła miesiąc przed walką Claressy Shields z Savannah Marshall w londyńskiej O2 Arenie, na pierwszej gali z samymi kobietami w roli gwiazd wieczoru. Shields wygrała na punkty i ponownie została niekwestionowaną mistrzynią wagi średniej.",
+      "de": "Ein violetter Gürtel zu Ehren von Königin Elisabeth II., die einen Monat bevor Claressa Shields in Londons O2 Arena gegen Savannah Marshall boxte, gestorben war, beim ersten reinen Frauen-Kampfabend dort als Hauptkampf. Shields siegte nach Punkten und war wieder unumstrittene Mittelgewichtsweltmeisterin."
+    }
+  },
+  "Freedom 2023": {
+    "source": "https://wbcboxing.com/wp-content/uploads/2023/Juneteenth-2.jpg",
+    "photo": "/img/special-belts/freedom-2023.jpg",
+    "story": {
+      "en": "The 2023 edition of the WBC Juneteenth Freedom belt, celebrating the end of slavery in the United States. It went to Floyd Mayweather after his exhibition with John Gotti III in Florida.",
+      "cs": "Ročník 2023 pásu WBC Juneteenth Freedom, který oslavuje konec otroctví ve Spojených státech. Získal ho Floyd Mayweather po exhibici s Johnem Gottim III na Floridě.",
+      "pl": "Edycja 2023 pasa WBC Juneteenth Freedom, upamiętniającego koniec niewolnictwa w Stanach Zjednoczonych. Otrzymał go Floyd Mayweather po pokazowej walce z Johnem Gottim III na Florydzie.",
+      "de": "Die Ausgabe 2023 des WBC-Juneteenth-Freedom-Gürtels, der das Ende der Sklaverei in den USA feiert. Er ging nach dem Schaukampf gegen John Gotti III in Florida an Floyd Mayweather."
+    }
+  },
+  "Freedom 2024": {
+    "source": "https://wbcboxing.com/en/wbc-unveils-the-2026-freedom-belt-unbroken-legacy-juneteenth-freedom-day/",
+    "photo": "/img/special-belts/freedom-2024.jpg",
+    "story": {
+      "en": "The 2024 Juneteenth Freedom belt was not won in a fight: in an emotional ceremony the WBC presented it to the Russell brothers in memory of their late father and trainer, Gary Russell Sr.",
+      "cs": "Pás Juneteenth Freedom 2024 se nevybojoval v ringu: WBC ho v dojemném ceremoniálu předala bratrům Russellovým na památku jejich zesnulého otce a trenéra Garyho Russella st.",
+      "pl": "Pas Juneteenth Freedom 2024 nie został wywalczony w ringu: podczas wzruszającej ceremonii WBC przekazała go braciom Russellom ku pamięci ich zmarłego ojca i trenera, Gary'ego Russella seniora.",
+      "de": "Der Juneteenth-Freedom-Gürtel 2024 wurde nicht im Ring gewonnen: In einer bewegenden Zeremonie überreichte ihn der WBC den Russell-Brüdern im Gedenken an ihren verstorbenen Vater und Trainer Gary Russell Sr."
+    }
+  },
+  "Undisputed I": {
+    "source": "https://wbcboxing.com/wp-content/uploads/2026/09/undisputed-fury-usyk.jpg",
+    "photo": "/img/special-belts/undisputed-i.jpg",
+    "story": {
+      "en": "Made for Oleksandr Usyk against Tyson Fury in Riyadh, the first fight for the undisputed heavyweight title in almost 25 years. The belt joins the colours of Ukraine and Great Britain. Usyk won a split decision and became the first undisputed heavyweight champion since Lennox Lewis.",
+      "cs": "Vyrobený pro souboj Oleksandra Usyka s Tysonem Furym v Rijádu, první zápas o absolutní titul v těžké váze po téměř 25 letech. Pás spojuje barvy Ukrajiny a Velké Británie. Usyk vyhrál dělenými body a stal se prvním absolutním šampionem těžké váhy od Lennoxe Lewise.",
+      "pl": "Wykonany na walkę Ołeksandra Usyka z Tysonem Furym w Rijadzie, pierwszą od prawie 25 lat walkę o niekwestionowane mistrzostwo wagi ciężkiej. Pas łączy barwy Ukrainy i Wielkiej Brytanii. Usyk wygrał niejednogłośnie na punkty i został pierwszym niekwestionowanym mistrzem wagi ciężkiej od czasów Lennoxa Lewisa.",
+      "de": "Gemacht für Oleksandr Usyk gegen Tyson Fury in Riad, den ersten Kampf um die unumstrittene Schwergewichtskrone seit fast 25 Jahren. Der Gürtel verbindet die Farben der Ukraine und Großbritanniens. Usyk gewann nach geteilter Punktwertung und wurde der erste unumstrittene Schwergewichtsweltmeister seit Lennox Lewis."
+    }
+  },
+  "Guerrero Azteca I": {
+    "source": "https://wbcboxing.com/en/pitbull-cruz-presented-with-his-wbc-guerrero-azteca-belt/",
+    "photo": "/img/special-belts/guerrero-azteca-i.jpg",
+    "story": {
+      "en": "The first “Aztec Warrior” belt, created for fights between Mexican boxers in honour of rivalries such as Morales–Barrera and Vázquez–Márquez. Isaac “Pitbull” Cruz won it by beating Ángel Fierro on points over ten rounds in Las Vegas.",
+      "cs": "První pás „Aztécký válečník“, vytvořený pro zápasy mezi mexickými boxery na počest rivalit jako Morales–Barrera nebo Vázquez–Márquez. Isaac „Pitbull“ Cruz ho získal v Las Vegas výhrou na body nad Ángelem Fierrem po deseti kolech.",
+      "pl": "Pierwszy pas „Aztecki Wojownik”, stworzony na walki meksykańskich bokserów ku czci rywalizacji takich jak Morales–Barrera czy Vázquez–Márquez. Isaac „Pitbull” Cruz zdobył go w Las Vegas, pokonując na punkty Ángela Fierro po dziesięciu rundach.",
+      "de": "Der erste „Aztekenkrieger“-Gürtel, geschaffen für Kämpfe zwischen mexikanischen Boxern zu Ehren von Rivalitäten wie Morales–Barrera und Vázquez–Márquez. Isaac „Pitbull“ Cruz gewann ihn in Las Vegas mit einem Punktsieg über zehn Runden gegen Ángel Fierro."
+    }
+  },
+  "Super Bowl LIX": {
+    "source": "https://wbcboxing.com/en/sweet-wbc-and-wynn-resorts-celebrate-super-bowl-winner/",
+    "photo": "/img/special-belts/super-bowl-lix.jpg",
+    "story": {
+      "en": "An American-football belt: the WBC and Wynn Resorts in Las Vegas made it for the winner of Super Bowl LIX. The Philadelphia Eagles beat the Kansas City Chiefs and stopped their bid for a third title in a row; champions Stephen Fulton and Caleb Plant handed the belts to the players.",
+      "cs": "Pás pro americký fotbal: WBC a Wynn Resorts v Las Vegas ho vyrobily pro vítěze Super Bowlu LIX. Philadelphia Eagles porazili Kansas City Chiefs a zastavili jejich cestu za třetím titulem v řadě; hráčům pásy předali šampioni Stephen Fulton a Caleb Plant.",
+      "pl": "Pas dla futbolu amerykańskiego: WBC i Wynn Resorts w Las Vegas przygotowały go dla zwycięzcy Super Bowl LIX. Philadelphia Eagles pokonali Kansas City Chiefs, przerywając ich marsz po trzeci tytuł z rzędu; pasy wręczyli zawodnikom mistrzowie Stephen Fulton i Caleb Plant.",
+      "de": "Ein Football-Gürtel: Der WBC und Wynn Resorts in Las Vegas ließen ihn für den Sieger des Super Bowl LIX fertigen. Die Philadelphia Eagles schlugen die Kansas City Chiefs und stoppten deren Jagd auf den dritten Titel in Folge; die Weltmeister Stephen Fulton und Caleb Plant überreichten die Gürtel."
+    }
+  },
+  "Undisputed II": {
+    "source": "https://wbcboxing.com/wp-content/uploads/beterbiev-bivol-2-belt.jpg",
+    "photo": "/img/special-belts/undisputed-ii.jpg",
+    "story": {
+      "en": "Made for the rematch of Artur Beterbiev and Dmitry Bivol in Riyadh with all four light-heavyweight belts at stake; the strap carries both fighters' names and portraits. Bivol avenged his only loss on points and became undisputed champion.",
+      "cs": "Vyrobený pro odvetu Artura Beterbieva s Dmitrijem Bivolem v Rijádu, kde šly do hry všechny čtyři pásy polotěžké váhy; řemen nese jména a portréty obou boxerů. Bivol na body oplatil svou jedinou porážku a stal se absolutním šampionem.",
+      "pl": "Wykonany na rewanż Artura Beterbijewa z Dmitrijem Biwołem w Rijadzie, w którym stawką były wszystkie cztery pasy wagi półciężkiej; na pasie widnieją nazwiska i portrety obu pięściarzy. Biwoł zrewanżował się na punkty za jedyną porażkę i został niekwestionowanym mistrzem.",
+      "de": "Gemacht für das Rückkampf-Duell von Artur Beterbiew und Dmitri Biwol in Riad, bei dem alle vier Halbschwergewichtsgürtel auf dem Spiel standen; das Band trägt Namen und Porträts beider Boxer. Biwol revanchierte sich nach Punkten für seine einzige Niederlage und wurde unumstrittener Weltmeister."
+    }
+  },
+  "Homecoming": {
+    "source": "https://wbcboxing.com/en/nicolson-vs-brown-only-one-can-wear-the-tiarra/",
+    "photo": "/img/special-belts/homecoming.jpg",
+    "story": {
+      "en": "A red belt with Australian dot-art patterns for Skye Nicolson's first title defence at home, in Sydney, against American Tiara Brown. Brown spoiled the homecoming: she won on points and took the WBC featherweight title.",
+      "cs": "Červený pás s australskými tečkovanými motivy pro první domácí obhajobu Skye Nicolson v Sydney proti Američance Tiaře Brown. Brown jí návrat domů pokazila: vyhrála na body a vzala si titul WBC v pérové váze.",
+      "pl": "Czerwony pas z australijskimi wzorami kropkowymi na pierwszą obronę tytułu Skye Nicolson u siebie, w Sydney, przeciwko Amerykance Tiarze Brown. Brown zepsuła jej powrót do domu: wygrała na punkty i odebrała tytuł WBC w wadze piórkowej.",
+      "de": "Ein roter Gürtel mit australischer Punktkunst für Skye Nicolsons erste Titelverteidigung in der Heimat, in Sydney, gegen die US-Amerikanerin Tiara Brown. Brown verdarb die Heimkehr: Sie gewann nach Punkten und holte den WBC-Federgewichtstitel."
+    }
+  },
+  "Freedom 2025": {
+    "source": "https://wbcboxing.com/en/juneteenth-belt-franchon-crews-dezurn-vs-citlali-ortiz/",
+    "photo": "/img/special-belts/freedom-2025.jpg",
+    "story": {
+      "en": "The 2025 Juneteenth Freedom belt, painted in bold colours. Franchón Crews-Dezurn won it by beating Citlali Ortiz on points on the Hall of Fame Fight Night in upstate New York.",
+      "cs": "Pás Juneteenth Freedom 2025 v pestrých barvách. Franchón Crews-Dezurn ho získala výhrou na body nad Citlali Ortiz na galavečeru Hall of Fame Fight Night ve státě New York.",
+      "pl": "Pas Juneteenth Freedom 2025 w żywych kolorach. Franchón Crews-Dezurn zdobyła go, wygrywając na punkty z Citlali Ortiz na gali Hall of Fame Fight Night w stanie Nowy Jork.",
+      "de": "Der Juneteenth-Freedom-Gürtel 2025 in kräftigen Farben. Franchón Crews-Dezurn gewann ihn mit einem Punktsieg über Citlali Ortiz bei der Hall of Fame Fight Night im Bundesstaat New York."
+    }
+  },
+  "Africa": {
+    "source": "https://wbcboxing.com/en/the-year-of-africa-tabiti-knocks-out-dickson-in-a-striking-strident-performance/",
+    "photo": "/img/special-belts/africa.jpg",
+    "story": {
+      "en": "Part of the WBC's “Year of Africa”. Nigerian-born Andrew Tabiti won it at the Bukom Arena in Accra, Ghana, knocking down local hero Jacob Dickson three times and stopping him in round four.",
+      "cs": "Součást „Roku Afriky“ WBC. V Bukom Areně v ghanské Akkře ho získal Andrew Tabiti, rodák z Nigérie, který domácího Jacoba Dicksona třikrát poslal k zemi a ve 4. kole ukončil zápas.",
+      "pl": "Część „Roku Afryki” WBC. W Bukom Arenie w Akrze w Ghanie zdobył go urodzony w Nigerii Andrew Tabiti, który trzykrotnie posłał na deski miejscowego Jacoba Dicksona i zakończył walkę w 4. rundzie.",
+      "de": "Teil des „Jahres Afrikas“ des WBC. Der gebürtige Nigerianer Andrew Tabiti gewann ihn in der Bukom Arena in Accra (Ghana): Er schickte Lokalmatador Jacob Dickson dreimal zu Boden und beendete den Kampf in Runde vier."
+    }
+  },
+  "Guerrero Azteca II": {
+    "source": "https://wbcboxing.com/wp-content/uploads/guerrero-azteca-fundora-and-manny.jpg",
+    "photo": "/img/special-belts/guerrero-azteca-ii.jpg",
+    "story": {
+      "en": "The second “Aztec Warrior” belt, from the night Mario Barrios and Manny Pacquiao fought to a draw at the MGM Grand in Las Vegas. The WBC presented it to Pacquiao and to Sebastian Fundora, who won on the same card.",
+      "cs": "Druhý pás „Aztécký válečník“, z večera, kdy Mario Barrios a Manny Pacquiao remizovali v MGM Grand v Las Vegas. WBC ho předala Pacquiaovi a Sebastianu Fundorovi, který na stejném galavečeru vyhrál.",
+      "pl": "Drugi pas „Aztecki Wojownik”, z wieczoru, gdy Mario Barrios i Manny Pacquiao zremisowali w MGM Grand w Las Vegas. WBC przekazała go Pacquiao oraz Sebastianowi Fundorze, który wygrał na tej samej gali.",
+      "de": "Der zweite „Aztekenkrieger“-Gürtel, aus der Nacht, in der Mario Barrios und Manny Pacquiao im MGM Grand in Las Vegas unentschieden boxten. Der WBC überreichte ihn Pacquiao und Sebastian Fundora, der am selben Abend gewann."
+    }
+  },
+  "Reynosa Tamaulipas": {
+    "source": "https://wbcboxing.com/en/seventh-heaven-for-alacran-in-reynosa/",
+    "photo": "/img/special-belts/reynosa-tamaulipas.jpg",
+    "story": {
+      "en": "A green belt honouring the boxing city of Reynosa in Tamaulipas, Mexico. Miguel “Alacrán” Berchelt won it in his comeback fight: Venezuelan Edixon Pérez stayed on his stool after round seven. The mayor and WBC president Mauricio Sulaimán put it on him.",
+      "cs": "Zelený pás na počest boxerského města Reynosa v mexickém Tamaulipasu. Miguel „Alacrán“ Berchelt ho získal v zápase po návratu: Venezuelan Edixon Pérez po 7. kole zůstal sedět v rohu. Pás mu předali starosta a prezident WBC Mauricio Sulaimán.",
+      "pl": "Zielony pas na cześć bokserskiego miasta Reynosa w meksykańskim stanie Tamaulipas. Miguel „Alacrán” Berchelt zdobył go w walce po powrocie: Wenezuelczyk Edixon Pérez nie wyszedł z narożnika po 7. rundzie. Pas wręczyli mu burmistrz i prezydent WBC Mauricio Sulaimán.",
+      "de": "Ein grüner Gürtel zu Ehren der Boxstadt Reynosa im mexikanischen Tamaulipas. Miguel „Alacrán“ Berchelt gewann ihn bei seinem Comeback: Der Venezolaner Edixon Pérez blieb nach Runde sieben in seiner Ecke sitzen. Bürgermeister und WBC-Präsident Mauricio Sulaimán legten ihm den Gürtel um."
+    }
+  },
+  "Samurai": {
+    "source": "https://wbcboxing.com/en/november-2025-wbc-activity/",
+    "photo": "/img/special-belts/samurai.jpg",
+    "story": {
+      "en": "A one-off belt named “Samurai”, made for Takuma Inoue's WBC bantamweight title fight in Tokyo; he won and kept it as a souvenir of the night.",
+      "cs": "Jednorázový pás s názvem „Samuraj“, vyrobený pro zápas Takumy Inoueho o titul WBC v bantamové váze v Tokiu; Inoue vyhrál a pás si nechal na památku večera.",
+      "pl": "Jednorazowy pas o nazwie „Samuraj”, wykonany na walkę Takumy Inoue o tytuł WBC w wadze koguciej w Tokio; Inoue wygrał i zachował pas na pamiątkę tego wieczoru.",
+      "de": "Ein einmaliger Gürtel namens „Samurai“, gemacht für Takuma Inoues Kampf um den WBC-Titel im Bantamgewicht in Tokio; Inoue gewann und behielt ihn als Andenken an den Abend."
+    }
+  },
+  "Freedom 2026": {
+    "source": "https://wbcboxing.com/en/wbc-unveils-the-2026-freedom-belt-unbroken-legacy-juneteenth-freedom-day/",
+    "photo": "/img/special-belts/freedom-2026.jpg",
+    "story": {
+      "en": "“Unbroken Legacy – Juneteenth Freedom Day”: the 2026 Freedom belt, its centre ringed with the flags of the world around a raised fist. It was made for unbeaten Tiara Brown against Hannah Rapp in Orlando, Florida, as a tribute to freedom and the end of slavery in the United States.",
+      "cs": "„Unbroken Legacy – Juneteenth Freedom Day“: pás Freedom 2026, jehož střed obklopují vlajky celého světa kolem zdvižené pěsti. Vznikl pro souboj neporažené Tiary Brown s Hannah Rapp v Orlandu na Floridě jako pocta svobodě a konci otroctví ve Spojených státech.",
+      "pl": "„Unbroken Legacy – Juneteenth Freedom Day”: pas Freedom 2026, którego środek otaczają flagi całego świata wokół uniesionej pięści. Powstał na walkę niepokonanej Tiary Brown z Hannah Rapp w Orlando na Florydzie jako hołd dla wolności i końca niewolnictwa w Stanach Zjednoczonych.",
+      "de": "„Unbroken Legacy – Juneteenth Freedom Day“: der Freedom-Gürtel 2026, dessen Mitte die Flaggen der Welt um eine erhobene Faust zeigt. Er entstand für die ungeschlagene Tiara Brown gegen Hannah Rapp in Orlando (Florida), als Hommage an die Freiheit und das Ende der Sklaverei in den USA."
+    }
+  },
+  "Frontline Battle": {
+    "source": "https://wbcboxing.com/wp-content/uploads/2020/TysonJones-1.jpg",
+    "photo": "/img/special-belts/frontline-battle.jpg",
+    "story": {
+      "en": "Made for the exhibition between Mike Tyson and Roy Jones Jr. in Los Angeles in the middle of the COVID-19 pandemic, dedicated to the doctors, nurses and other frontline workers. The WBC's judges scored it a draw and both legends took a belt home.",
+      "cs": "Vyrobený pro exhibici Mika Tysona s Royem Jonesem ml. v Los Angeles uprostřed pandemie covidu-19, věnovaný lékařům, sestrám a dalším pracovníkům v první linii. Rozhodčí WBC ji vyhodnotili jako remízu a oba velikáni si odnesli pás.",
+      "pl": "Wykonany na pokazową walkę Mike'a Tysona z Royem Jonesem juniorem w Los Angeles w środku pandemii COVID-19, zadedykowany lekarzom, pielęgniarkom i innym pracownikom pierwszej linii. Sędziowie WBC orzekli remis i obaj mistrzowie dostali pas.",
+      "de": "Gemacht für den Schaukampf zwischen Mike Tyson und Roy Jones Jr. in Los Angeles mitten in der Corona-Pandemie, gewidmet Ärzten, Pflegekräften und allen an vorderster Front. Die WBC-Punktrichter werteten unentschieden, und beide Legenden nahmen einen Gürtel mit nach Hause."
+    }
   }
 };

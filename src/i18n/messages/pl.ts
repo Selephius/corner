@@ -22,6 +22,10 @@ const pl: Messages = {
     rankings: "Ranking",
   },
   common: {
+    showMore: "Pokaż więcej ({n})",
+    showLess: "Pokaż mniej",
+    allDivisions: "Wszystkie kategorie",
+    division: "Kategoria",
     viewAll: "Zobacz wszystko →",
     vs: "vs",
     peak: "szczyt",
@@ -170,6 +174,7 @@ const pl: Messages = {
     sourceNote: "Daty i karty walk często się zmieniają; kalendarz pochodzi z",
   },
   special: {
+    readStory: "Czytaj historię",
     title: "Pasy specjalne",
     metaDesc: "Jednorazowe pamiątkowe pasy WBC wykonane na jedną historyczną walkę: King of the Nile, Money belt, Huichol, Maya i inne, z walką i wynikiem.",
     intro: "Jednorazowe pasy, które WBC wykonuje na jedną historyczną walkę, oprócz zwykłego tytułu mistrza świata. Każdy otrzymał bokser wyróżniony przez WBC tej nocy i nigdy nie był broniony. Walka i wynik pochodzą z naszych własnych danych.",

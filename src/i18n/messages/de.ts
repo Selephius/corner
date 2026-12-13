@@ -22,6 +22,10 @@ const de: Messages = {
     rankings: "Rangliste",
   },
   common: {
+    showMore: "{n} weitere anzeigen",
+    showLess: "Weniger anzeigen",
+    allDivisions: "Alle Gewichtsklassen",
+    division: "Gewichtsklasse",
     viewAll: "Alle ansehen →",
     vs: "vs",
     peak: "Spitze",
@@ -170,6 +174,7 @@ const de: Messages = {
     sourceNote: "Termine und Kampfkarten ändern sich oft; Kalender übernommen von",
   },
   special: {
+    readStory: "Geschichte lesen",
     title: "Sondergürtel",
     metaDesc: "Einmalige WBC-Gedenkgürtel für einen einzigen historischen Kampf: King of the Nile, Money Belt, Huichol, Maya und mehr – mit Kampf und Ergebnis.",
     intro: "Einmalige Gürtel, die der WBC zusätzlich zum regulären WM-Titel für einen einzigen historischen Kampf anfertigt. Jeder ging an den vom WBC an diesem Abend geehrten Boxer und wurde nie verteidigt. Kampf und Ergebnis stammen aus unseren eigenen Kampfdaten.",

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Inter } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Logo } from "@/components/Logo";
 import { CommandK } from "@/components/CommandK";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";

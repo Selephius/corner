@@ -1,7 +1,7 @@
 "use client";
 // Full professional record. A client component fed with compact rows, so the page's
 // server payload carries the data once instead of a large pre-rendered element tree.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState } from "react";
 import { FormDots, flag, methodLabel } from "./ui";
 import { useI18n } from "@/i18n/client";
