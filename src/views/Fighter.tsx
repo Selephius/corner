@@ -19,7 +19,7 @@ import {
   getRankings,
   type BoutView,
 } from "@/lib/data";
-import { alternates, fmt, i18n, type I18n, type Locale } from "@/i18n";
+import { LOCALE_META, alternates, fmt, i18n, localePath, type I18n, type Locale } from "@/i18n";
 import { storyFor } from "@/lib/stories";
 import { getUpcoming } from "@/lib/upcoming";
 import { DateBadge, FightLine } from "@/components/FightCard";
@@ -33,21 +33,28 @@ export function fighterMeta(locale: Locale, slug: string): Metadata {
   const { t, div } = i18n(locale);
   const [w, l, d] = f.record;
   const title = fmt(t.fighter.metaTitle, { name: f.name });
+  const description =
+    `${fmt(t.fighter.metaDesc, { name: f.name, record: `${w}-${l}-${d}`, div: div(f.division) })} ${(storyFor(locale, f.slug)?.story ?? f.story)[0]?.slice(0, 140) ?? ""}`.trim();
+  const alt = `${f.name} · ${w}-${l}-${d}`;
+  // one share card per fighter (with the licensed photo when there is one), shared by all languages
+  const image = { url: `/og/${f.slug}.png`, width: 1200, height: 630, alt };
+  const [firstName, ...rest] = f.name.split(" ");
   return {
     title,
-    description:
-      `${fmt(t.fighter.metaDesc, { name: f.name, record: `${w}-${l}-${d}`, div: div(f.division) })} ${(storyFor(locale, f.slug)?.story ?? f.story)[0]?.slice(0, 140) ?? ""}`.trim(),
+    description,
     alternates: alternates(locale, `/fighters/${f.slug}/`),
-    // one share card per fighter, shared by all languages
     openGraph: {
       siteName: "CORNER.",
       type: "profile",
+      url: localePath(locale, `/fighters/${f.slug}/`),
+      locale: LOCALE_META[locale].intl.replace("-", "_"),
       title,
-      images: [
-        { url: `/og/${f.slug}.png`, width: 1200, height: 630, alt: f.name },
-      ],
+      description,
+      images: [image],
+      firstName,
+      lastName: rest.join(" ") || undefined,
     },
-    twitter: { card: "summary_large_image", images: [`/og/${f.slug}.png`] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt }] },
   };
 }
 
