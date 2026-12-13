@@ -22,6 +22,10 @@ const cs: Messages = {
     rankings: "Žebříček",
   },
   common: {
+    showMore: "Zobrazit další ({n})",
+    showLess: "Zobrazit méně",
+    allDivisions: "Všechny váhy",
+    division: "Váha",
     viewAll: "Zobrazit vše →",
     vs: "vs",
     peak: "vrchol",
@@ -170,6 +174,7 @@ const cs: Messages = {
     sourceNote: "Termíny a karty se často mění; program převzat z",
   },
   special: {
+    readStory: "Číst příběh",
     title: "Speciální pásy",
     metaDesc: "Jedinečné pamětní pásy WBC vyrobené pro jeden historický zápas: King of the Nile, Money belt, Huichol, Maya a další, se zápasem a výsledkem.",
     intro: "Jedinečné pásy, které WBC vyrábí pro jeden historický zápas navíc k běžnému titulu mistra světa. Každý dostal boxer, kterého WBC ten večer ocenila, a nikdy se neobhajoval. Zápas a výsledek bereme z našich vlastních dat.",

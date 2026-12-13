@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { Avatar, Belts, Card, asset, flag } from "@/components/ui";
 import { ORGANIZATIONS, WEIGHT_CLASSES, getOrgChampions, getWomenChampions } from "@/lib/data";

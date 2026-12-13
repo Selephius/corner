@@ -8,8 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "import:wiki": "node --no-warnings scripts/import-wikipedia.mjs",
-    "prebuild": "node scripts/copy-flags.mjs",
-    "predev": "node scripts/copy-flags.mjs"
+    "prebuild": "node scripts/copy-flags.mjs && node scripts/thumbs.mjs",
+    "predev": "node scripts/copy-flags.mjs && node scripts/thumbs.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

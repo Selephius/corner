@@ -1,6 +1,7 @@
 "use client";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import Link from "@/components/Link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ShowMore } from "./ShowMore";
 import { Avatar, Card, Stars, flag } from "./ui";
 import { useI18n } from "@/i18n/client";
 
@@ -26,8 +27,16 @@ const TAG_STYLE: Record<string, string> = {
 
 export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
   const { t, href, div, locale } = useI18n();
-  const min = Number(useSearchParams().get("min") ?? 1);
-  const list = fights.filter((u) => u.stars >= min);
+  const params = useSearchParams();
+  const router = useRouter();
+  const min = Number(params.get("min") ?? 1);
+  const dv = params.get("div") ?? "";
+  // divisions that have at least one fight, lightest first (dictionary keys follow the weight order)
+  const order = Object.keys(t.div);
+  const rank = (d: string) => order.indexOf(d.replace(/^women-/, "")) + (d.startsWith("women-") ? 100 : 0);
+  const divisions = [...new Set(fights.flatMap((u) => u.divisions))].sort((a, b) => rank(a) - rank(b));
+  const list = fights.filter((u) => u.stars >= min && (!dv || u.divisions.includes(dv)));
+  const url = (m: number, d: string) => href(`/matchups${m > 1 || d ? "?" : ""}${[m > 1 ? `min=${m}` : "", d ? `div=${d}` : ""].filter(Boolean).join("&")}`);
   const pct = (p: number) => new Intl.NumberFormat(locale, { style: "percent" }).format(Math.round(p * 100) / 100);
   return (
     <div className="space-y-6">
@@ -36,15 +45,29 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
           <h1 className="font-display text-4xl uppercase sm:text-5xl">{t.wanted.title}</h1>
           <p className="mt-1 max-w-2xl text-sm text-mute">{t.wanted.intro}</p>
         </div>
-        <div className="flex gap-1 text-sm">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <label className="sr-only" htmlFor="div-filter">{t.common.division}</label>
+          <select
+            id="div-filter"
+            value={dv}
+            onChange={(e) => router.push(url(min, e.target.value))}
+            className="rounded-md border border-line bg-panel px-3 py-1.5 text-sm"
+          >
+            <option value="">{t.common.allDivisions}</option>
+            {divisions.map((d) => (
+              <option key={d} value={d}>{div(d)}</option>
+            ))}
+          </select>
+          <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
-            <Link key={n} href={href(`/matchups?min=${n}`)} className={`rounded-md px-3 py-1.5 ${n === min ? "bg-blood font-semibold" : "border border-line text-mute hover:text-white"}`}>
+            <Link key={n} href={url(n, dv)} className={`rounded-md px-3 py-1.5 ${n === min ? "bg-blood font-semibold" : "border border-line text-mute hover:text-white"}`}>
               {n}★+
             </Link>
           ))}
+          </div>
         </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <ShowMore key={`${min}-${dv}`} limit={12} more={t.common.showMore} less={t.common.showLess} className="grid gap-4 md:grid-cols-2">
         {list.map((u) => (
           <Card key={u.id}>
             <div className="flex items-center justify-between border-b border-line px-5 py-3 text-xs uppercase tracking-wider text-mute">
@@ -88,8 +111,8 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
             </div>
           </Card>
         ))}
-        {list.length === 0 && <p className="text-sm text-mute">{t.wanted.none}</p>}
-      </div>
+      </ShowMore>
+      {list.length === 0 && <p className="text-sm text-mute">{t.wanted.none}</p>}
     </div>
   );
 }

@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
-import { Silhouette, asset, flag, methodLabel } from "@/components/ui";
+import { Silhouette, asset, flag, methodLabel, thumb } from "@/components/ui";
+import { ShowMore } from "@/components/ShowMore";
 import { getLegends } from "@/lib/data";
 import { alternates, i18n, rich, type Locale } from "@/i18n";
 
@@ -19,7 +20,7 @@ export default function Legends({ locale }: { locale: Locale }) {
         <p className="mt-2 max-w-3xl text-mute">{rich(t.legends.intro)}</p>
       </header>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ShowMore limit={12} more={t.common.showMore} less={t.common.showLess} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {legends.map((f, i) => {
           const [w, l, d, ko] = f.record;
           const best = f.bigWins[0];
@@ -33,7 +34,7 @@ export default function Legends({ locale }: { locale: Locale }) {
               <div className="relative w-32 shrink-0 bg-ink">
                 {f.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={asset(f.image.src)} alt={f.name} loading="lazy" className="h-full w-full object-cover object-top grayscale transition group-hover:grayscale-0" />
+                  <img src={asset(thumb(f.image.src, "p"))} alt={f.name} loading="lazy" className="h-full w-full object-cover object-top grayscale transition group-hover:grayscale-0" />
                 ) : (
                   <Silhouette name={f.name} initials={f.name.split(" ").map((x) => x[0]).slice(0, 2).join("")} size={128} tall />
                 )}
@@ -67,7 +68,7 @@ export default function Legends({ locale }: { locale: Locale }) {
             </Link>
           );
         })}
-      </div>
+      </ShowMore>
     </div>
   );
 }

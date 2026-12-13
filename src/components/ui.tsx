@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { ReactNode } from "react";
 
 /** SVG flag (emoji flags don't render on Windows). Codes are ISO 3166-1 alpha-2. */
@@ -21,6 +21,15 @@ export function flag(code: string | null | undefined) {
 /** Prefix a public asset path with the deploy base path (GitHub Pages serves under /corner). */
 export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${p}`;
 
+/**
+ * Small WebP version of a local photo (made by scripts/thumbs.mjs): "s" 128×128 for avatars,
+ * "p" 256×336 portraits, "belts" 640 px wide. Other sources are returned unchanged.
+ */
+export function thumb(src: string, kind: "s" | "p" | "belts") {
+  const m = src.match(/^\/img\/(fighters|special-belts)\/(.+)\.(jpe?g|png|webp)$/i);
+  return m ? `/thumbs/${kind}/${m[2]}.webp` : src;
+}
+
 export function Avatar({ name, image, size = 40, className = "" }: { name: string; image?: string | null; size?: number; className?: string }) {
   const initials = name
     .split(" ")
@@ -31,7 +40,7 @@ export function Avatar({ name, image, size = 40, className = "" }: { name: strin
   return image ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={asset(image)}
+      src={asset(size <= 64 ? thumb(image, "s") : image)}
       alt={name}
       width={size}
       height={size}

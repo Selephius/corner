@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Avatar, Belts, Card, FormDots, Movement, Stars, flag, record } from "@/components/ui";
 import { getChampions, getDreamFights, getRankings } from "@/lib/data";
 import { DateBadge, FightLine } from "@/components/FightCard";
