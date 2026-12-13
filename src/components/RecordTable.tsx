@@ -2,6 +2,7 @@
 // Full professional record. A client component fed with compact rows, so the page's
 // server payload carries the data once instead of a large pre-rendered element tree.
 import Link from "next/link";
+import { useState } from "react";
 import { FormDots, flag, methodLabel } from "./ui";
 import { useI18n } from "@/i18n/client";
 
@@ -26,7 +27,11 @@ export interface RecordRow {
 export function RecordTable({ rows }: { rows: RecordRow[] }) {
   const { t, href, date } = useI18n();
   const c = t.fighter.cols;
+  const LIMIT = 10;
+  const [all, setAll] = useState(false);
+  const shown = all ? rows : rows.slice(0, LIMIT);
   return (
+    <>
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead className="text-xs uppercase tracking-wider text-mute">
@@ -37,7 +42,7 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((b, i) => (
+          {shown.map((b, i) => (
             <tr key={i} className={`border-t border-line ${b.t ? "bg-amber-400/[0.04]" : ""}`}>
               <td className="px-4 py-2.5 text-mute tabular">{b.n ?? rows.length - i}</td>
               <td className="px-4 py-2.5"><FormDots form={[b.r]} /></td>
@@ -74,5 +79,15 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
         </tbody>
       </table>
     </div>
+    {rows.length > LIMIT && (
+      <button
+        type="button"
+        onClick={() => setAll(!all)}
+        className="w-full border-t border-line px-5 py-3 text-sm font-semibold uppercase tracking-wider text-mute hover:bg-panel-2 hover:text-white"
+      >
+        {all ? `${t.fighter.showLess} ▴` : `${t.fighter.showAll.replace("{n}", String(rows.length))} ▾`}
+      </button>
+    )}
+    </>
   );
 }

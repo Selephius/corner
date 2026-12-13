@@ -64,7 +64,7 @@ const en = {
     h1a: "Every fighter.",
     h1b: "One number.",
     intro:
-      "Who is the best boxer in the world right now? Every fight counts: a knockout of a top opponent lifts a fighter more than a close win over a nobody. Rankings, upcoming fights, legends and dream match-ups in one place.",
+      "Who is the best boxer in the world right now? Rankings, upcoming fights and legends, computed from every fight.",
     ctaUpcoming: "Upcoming fights",
     ctaP4p: "Pound-for-pound",
     ctaH2H: "Head-to-head",
@@ -99,6 +99,9 @@ const en = {
     empty: "No fighters match these filters.",
   },
   fighter: {
+    readMore: "Read more",
+    showAll: "Show full record ({n} fights)",
+    showLess: "Show less",
     nextFight: "Next fight",
     metaTitle: "{name} — Record, Rating & Fight History",
     metaDesc: "{name} ({record}), {div}.",

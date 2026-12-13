@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Avatar, Belts, Card, FormDots, Movement, Stars, flag, record } from "@/components/ui";
-import { getBiggestMovers, getChampions, getDreamFights, getLegends, getRankings } from "@/lib/data";
+import { getChampions, getDreamFights, getRankings } from "@/lib/data";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { HidePast } from "@/components/HidePast";
 import { getUpcoming } from "@/lib/upcoming";
@@ -8,10 +8,8 @@ import { i18n, type Locale } from "@/i18n";
 
 export default function Home({ locale }: { locale: Locale }) {
   const { t, href, div } = i18n(locale);
-  const p4p = getRankings("p4p", 10);
-  const dream = getDreamFights().slice(0, 4);
-  const movers = getBiggestMovers(6);
-  const legends = getLegends().slice(0, 8);
+  const p4p = getRankings("p4p", 5);
+  const dream = getDreamFights().slice(0, 2);
   // next big cards: the main event of each card with a tracked fighter; a few spare ones in case some pass before the next build
   const upcoming = getUpcoming()
     .filter((e) => (e.bouts[0].a.fighter || e.bouts[0].b.fighter) && (e.bouts[0].title || (e.bouts[0].a.fighter && e.bouts[0].b.fighter)))
@@ -19,10 +17,10 @@ export default function Home({ locale }: { locale: Locale }) {
   const champs = getChampions()
     .filter((f) => f.sex === "M")
     .sort((a, b) => b.titles.length - a.titles.length || b.rating - a.rating)
-    .slice(0, 12);
+    .slice(0, 8);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <section className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-ink px-6 py-12 md:px-12">
         <div className="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-blood/20 blur-3xl" />
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blood">{t.home.kicker}</p>
@@ -31,13 +29,13 @@ export default function Home({ locale }: { locale: Locale }) {
         </h1>
         <p className="mt-4 max-w-xl text-mute">{t.home.intro}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={href("/rankings/p4p")} className="rounded-lg bg-blood px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-red-500">
+          <Link href={href("/rankings/p4p")} className="rounded-lg bg-blood px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm uppercase tracking-wider hover:bg-red-500">
             {t.home.ctaP4p}
           </Link>
-          <Link href={href("/upcoming")} className="rounded-lg border border-line px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:border-mute">
+          <Link href={href("/upcoming")} className="rounded-lg border border-line px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm uppercase tracking-wider hover:border-mute">
             {t.home.ctaUpcoming}
           </Link>
-          <Link href={href("/compare")} className="rounded-lg border border-line px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:border-mute">
+          <Link href={href("/compare")} className="rounded-lg border border-line px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm uppercase tracking-wider hover:border-mute">
             {t.home.ctaH2H}
           </Link>
         </div>
@@ -67,40 +65,22 @@ export default function Home({ locale }: { locale: Locale }) {
         <Card title={t.home.p4p} href={href("/rankings/p4p")} more={t.common.viewAll} className="lg:col-span-2">
           <ol>
             {p4p.map(({ rank, movement, fighter: f }) => (
-              <li key={f.slug} className="flex items-center gap-4 border-t border-line px-5 py-3 first:border-t-0 hover:bg-panel-2">
-                <span className="w-7 font-display text-2xl tabular">{rank}</span>
-                <span className="w-10"><Movement m={movement} isNew={t.common.isNew} /></span>
+              <li key={f.slug} className="flex items-center gap-3 border-t border-line px-4 py-3 first:border-t-0 hover:bg-panel-2 sm:gap-4 sm:px-5">
+                <span className="w-5 font-display text-xl tabular sm:w-7 sm:text-2xl">{rank}</span>
+                <span className="hidden w-10 sm:block"><Movement m={movement} isNew={t.common.isNew} /></span>
                 <Avatar name={f.name} image={f.image?.src} size={40} />
                 <Link href={href(`/fighters/${f.slug}`)} className="min-w-0 flex-1 hover:text-blood">
-                  <span className="font-semibold">{flag(f.country)} {f.name}</span>
-                  <span className="block text-xs text-mute">{div(f.division)} · {record(f.record)}</span>
+                  <span className="block truncate font-semibold">{flag(f.country)} {f.name}</span>
+                  <span className="block truncate text-xs text-mute">{div(f.division)} · {record(f.record)}</span>
                 </Link>
                 <span className="hidden sm:block"><FormDots form={f.form} /></span>
-                <span className="w-14 text-right font-display text-xl tabular">{Math.round(f.rating)}</span>
+                <span className="w-11 text-right font-display text-lg tabular sm:w-14 sm:text-xl">{Math.round(f.rating)}</span>
               </li>
             ))}
           </ol>
         </Card>
 
-        <div className="space-y-8">
-          <Card title={t.home.movers}>
-            <ul>
-              {movers.map(({ fighter: f, change }) => (
-                <li key={f.slug} className="flex items-center justify-between border-t border-line px-5 py-2.5 first:border-t-0">
-                  <Link href={href(`/fighters/${f.slug}`)} className="flex items-center gap-2 hover:text-blood">
-                    <Avatar name={f.name} image={f.image?.src} size={28} />
-                    <span className="font-medium">{f.name}</span>
-                  </Link>
-                  <span className={`font-semibold tabular ${change > 0 ? "text-win" : "text-loss"}`}>
-                    {change > 0 ? "▲ +" : "▼ "}
-                    {Math.round(change)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="border-t border-line px-5 py-2 text-[11px] text-mute">{t.home.moversNote}</p>
-          </Card>
-
+        <div className="space-y-10">
           <Card title={t.home.wanted} href={href("/matchups")} more={t.common.viewAll}>
             <ul>
               {dream.map((u) => (
@@ -124,13 +104,13 @@ export default function Home({ locale }: { locale: Locale }) {
       </div>
 
       <Card title={t.home.champions} href={href("/organizations")} more={t.common.viewAll}>
-        <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
           {champs.map((f) => (
-            <Link key={f.slug} href={href(`/fighters/${f.slug}`)} className="bg-panel p-4 hover:bg-panel-2">
-              <div className="text-xs uppercase tracking-wider text-mute">{div(f.division)}</div>
-              <div className="mt-2 flex items-center gap-2 font-semibold">
-                <Avatar name={f.name} image={f.image?.src} size={32} />
-                <span>{flag(f.country)} {f.name}</span>
+            <Link key={f.slug} href={href(`/fighters/${f.slug}`)} className="min-w-0 bg-panel p-3 hover:bg-panel-2 sm:p-4">
+              <div className="truncate text-[10px] uppercase tracking-wider text-mute sm:text-xs">{div(f.division)}</div>
+              <div className="mt-2 flex min-w-0 items-center gap-2 text-sm font-semibold sm:text-base">
+                <Avatar name={f.name} image={f.image?.src} size={32} className="shrink-0" />
+                <span className="min-w-0 leading-tight">{flag(f.country)} {f.name}</span>
               </div>
               <div className="mt-2"><Belts titles={f.titles} undisputed={t.common.undisputed} /></div>
             </Link>
@@ -138,27 +118,6 @@ export default function Home({ locale }: { locale: Locale }) {
         </div>
       </Card>
 
-      {legends.length > 0 && (
-        <Card title={t.home.legends} href={href("/legends")} more={t.common.viewAll}>
-          <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {legends.map((f) => (
-              <Link key={f.slug} href={href(`/fighters/${f.slug}`)} className="flex items-center gap-3 bg-panel p-4 hover:bg-panel-2">
-                <Avatar name={f.name} image={f.image?.src} size={40} />
-                <div className="min-w-0 flex-1">
-                  <div className="truncate font-semibold">{flag(f.country)} {f.name}</div>
-                  <div className="text-xs text-mute">
-                    {f.record[0]}-{f.record[1]}-{f.record[2]} · {f.career.from?.slice(0, 4)}–{f.career.to?.slice(0, 4)}
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="font-display text-xl text-gold tabular">{Math.round(f.peak.rating)}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-mute">{t.common.peak}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </Card>
-      )}
     </div>
   );
 }

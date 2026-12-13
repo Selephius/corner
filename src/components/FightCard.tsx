@@ -8,24 +8,24 @@ function Side({ s, locale, right = false, big }: { s: UpcomingSide; locale: Loca
   const f = s.fighter;
   const tba = /^tba$/i.test(s.name);
   const name = tba ? t.upcoming.tba : f?.name ?? s.name;
-  const size = big ? 56 : 32;
+  const size = big ? 48 : 32;
   const body = (
     <>
       <Avatar name={name} image={f?.image?.src} size={size} className="shrink-0" />
-      <span className={`min-w-0 ${right ? "text-right" : ""}`}>
+      <span className={`min-w-0 ${big ? "max-sm:text-center" : ""} ${right ? "sm:text-right" : ""} ${right && !big ? "text-right" : ""}`}>
         <span className={`block font-semibold leading-tight ${big ? "text-base sm:text-lg" : "text-sm"}`}>
           {f && flag(f.country)} {name}
         </span>
         {f && (
           <span className="block text-xs text-mute tabular">
             {record(f.record)}
-            {big && f.titles.length > 0 && <span className="ml-1.5 inline-block align-middle"><Belts titles={f.titles} undisputed={t.common.undisputed} /></span>}
+            {big && f.titles.length > 0 && <span className="ml-1.5 hidden align-middle sm:inline-block"><Belts titles={f.titles} undisputed={t.common.undisputed} /></span>}
           </span>
         )}
       </span>
     </>
   );
-  const cls = `flex min-w-0 flex-1 items-center gap-2 sm:gap-3 ${right ? "flex-row-reverse" : ""}`;
+  const cls = `flex min-w-0 flex-1 items-center gap-2 sm:gap-3 ${big ? "max-sm:flex-col" : ""} ${right ? (big ? "sm:flex-row-reverse" : "flex-row-reverse") : ""}`;
   return f ? (
     <Link href={href(`/fighters/${f.slug}`)} className={`${cls} hover:text-blood`}>{body}</Link>
   ) : (
