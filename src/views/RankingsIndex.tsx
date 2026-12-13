@@ -10,15 +10,23 @@ export default function RankingsIndex({ locale }: { locale: Locale }) {
   return (
     <div>
       <h1 className="font-display text-5xl uppercase">{t.rankings.title}</h1>
-      <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {rankingKeys().map((k) => (
-          <li key={k}>
-            <Link href={href(`/rankings/${k}`)} className="block rounded-lg border border-line bg-panel px-4 py-3 font-semibold hover:border-mute">
-              {div(k)}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {[
+        { label: t.rankings.men, keys: rankingKeys().filter((k) => k !== "women" && !k.startsWith("women-")), name: (k: string) => div(k) },
+        { label: t.rankings.women, keys: rankingKeys().filter((k) => k === "women" || k.startsWith("women-")), name: (k: string) => div(k === "women" ? "p4p" : k.slice(6)) },
+      ].map((g) => (
+        <section key={g.label} className="mt-8">
+          <h2 className="font-display text-2xl uppercase text-mute">{g.label}</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {g.keys.map((k) => (
+              <li key={k}>
+                <Link href={href(`/rankings/${k}`)} className="block rounded-lg border border-line bg-panel px-4 py-3 font-semibold hover:border-mute">
+                  {g.name(k)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

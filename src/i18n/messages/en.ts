@@ -80,6 +80,8 @@ const en = {
     legends: "Legends",
   },
   rankings: {
+    men: "Men",
+    women: "Women",
     title: "Rankings",
     metaTitle: "{div} Rankings",
     divisions: "Divisions",

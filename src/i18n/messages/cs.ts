@@ -80,6 +80,8 @@ const cs: Messages = {
     legends: "Legendy",
   },
   rankings: {
+    men: "Muži",
+    women: "Ženy",
     title: "Žebříčky",
     metaTitle: "{div} – žebříček",
     divisions: "Váhové kategorie",
