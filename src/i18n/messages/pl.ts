@@ -105,6 +105,7 @@ const pl: Messages = {
     empty: "Żaden zawodnik nie pasuje do filtrów.",
   },
   fighter: {
+    photoSource: "Źródło zdjęcia",
     readMore: "Czytaj dalej",
     showAll: "Pokaż cały bilans ({n} walk)",
     showLess: "Pokaż mniej",

@@ -105,6 +105,7 @@ const en = {
     empty: "No fighters match these filters.",
   },
   fighter: {
+    photoSource: "Photo source",
     readMore: "Read more",
     showAll: "Show full record ({n} fights)",
     showLess: "Show less",
