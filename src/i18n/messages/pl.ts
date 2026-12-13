@@ -80,6 +80,8 @@ const pl: Messages = {
     legends: "Legendy",
   },
   rankings: {
+    men: "Mężczyźni",
+    women: "Kobiety",
     title: "Rankingi",
     metaTitle: "{div} – ranking",
     divisions: "Kategorie wagowe",
