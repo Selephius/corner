@@ -91,12 +91,10 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
             </div>
           </footer>
         </LocaleProvider>
-  <Script
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "50057309fc6247f882ef3f08d3bc37da"}'
-          strategy="afterInteractive"
-        />
+  <script
+  defer
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "50057309fc6247f882ef3f08d3bc37da"}'
 />
       </body>
     </html>
