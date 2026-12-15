@@ -1,0 +1,64 @@
+# CORNER. — notes for Claude
+
+World boxing ratings site: Next.js 16 static export (`output: "export"`), React 19, Tailwind 4, Glicko-2 ratings
+computed at build time. README.md has the full structure; this file holds the rules and the traps.
+
+The owner writes in Czech: answer in Czech, short and plain, no jargon. They review on GitHub in the browser
+and do not run commands themselves.
+
+## Workflow
+
+- Work on a branch (usually `claude/more-photos`), never push to `main`. The owner merges through
+  `https://github.com/Selephius/corner/compare/main...<branch>` ("Create pull request" → "Merge"). Give that link
+  when work is ready. Don't open pull requests unless asked.
+- Before starting, `git fetch` and merge `origin/main`: the weekly data bot and the owner (via the GitHub web UI)
+  both commit to `main`.
+- Pushing `main` deploys automatically: GitHub Pages (https://selephius.github.io/corner/, base path `/corner`)
+  and Cloudflare Workers (https://corner.selephius12.workers.dev/, a few minutes later).
+- Commit everything you change; leave no untracked files. Never put model names in commits or code.
+
+## Check before saying "done"
+
+1. `npm run build` (runs `copy-flags` + `thumbs` first) must exit 0. `npx tsc --noEmit` for a quick check.
+2. Serve `out/` (`python3 -m http.server 8123` inside `out/`) and look with Playwright (preinstalled):
+   phone 375 px and desktop 1280 px, Czech pages (`/cs/...`) as well as English.
+3. No horizontal overflow (`document.documentElement.scrollWidth - innerWidth` must be 0) at 320/375/768/1280,
+   no failed requests.
+
+## Content rules
+
+- **Fighter photos**: only freely licensed (CC / public domain) from Wikimedia Commons, with author and licence
+  credited ("Zdroj fotky ⓘ" toggle on the profile). Never take photos from other websites.
+- **Special belt photos**: from wbcboxing.com, credited "Foto: WBC" with a link to the source — agreed with the
+  owner; remove if WBC objects.
+- **Languages**: en (served at the root), cs, pl, de (`/<code>/`). `src/i18n/messages/en.ts` is the source; every
+  key must exist in all four files (TypeScript enforces it). New UI text = all four languages.
+- **Keep it clean**: the owner does not want visitors overwhelmed. Short lists with "Zobrazit další" (`ShowMore`),
+  long text behind `<details>`, no statistics jargon (no ±RD), compact on phones.
+
+## Data and automation
+
+- `src/data/wiki.json`, `stories.json`, `upcoming.json`, `public/img/fighters/`, `public/thumbs/` are written by
+  scripts — edit the scripts, not the generated data (except one-off fixes).
+- **Weekly data refresh** (`.github/workflows/refresh-data.yml`, Mondays, or "Run workflow" by hand: takes hours)
+  re-imports Wikipedia, missing photos, the ESPN fight schedule and stories, builds, and commits to `main`.
+  Do not add a daily or more frequent auto-pushing workflow (it was refused before).
+- Wikipedia/Commons rate-limit hard (429). Scripts cache in `.wiki-cache/`; don't run full imports locally
+  for long — let the weekly workflow do it.
+- Network from scripts locally: `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node scripts/...`.
+  Use a generic User-Agent; never send the owner's e-mail or name to outside services.
+- Group photos from Commons: crop the stored JPG to the fighter (`public/img/fighters/<slug>.jpg`), then
+  `node scripts/thumbs.mjs`. The refresh only downloads photos that are missing, so the crop stays.
+
+## Code map (the parts that bite)
+
+- `src/views/*` are the pages; `src/app/(en)/` and `src/app/[locale]/` are thin routes rendering them.
+- `src/lib/data.ts` replays all bouts through `src/lib/rating/glicko2.ts` at build time.
+- Import links from `@/components/Link` (no prefetch), not `next/link`.
+- Images: `thumb(src, "s" | "p" | "belts")` and `asset()` in `src/components/ui.tsx` (base path aware).
+- Flags: `flag(code)` in `ui.tsx`; withdrawn codes (DD, CS, YU, SU, …) are mapped to today's countries.
+- Fight locations: `place(text, locale)` in `src/lib/places.ts` translates countries, US states and big cities.
+- Upcoming fights: `scripts/import-upcoming.mjs` (ESPN) → `src/lib/upcoming.ts`; `HidePast` hides past cards
+  in the browser so the static page stays correct between rebuilds.
+- Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
+- Cloudflare Web Analytics beacon is in `Shell.tsx`; `public/google*.html` is Search Console verification — keep both.
