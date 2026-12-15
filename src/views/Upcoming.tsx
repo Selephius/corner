@@ -3,6 +3,7 @@ import { Card } from "@/components/ui";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { HidePast } from "@/components/HidePast";
 import { UPCOMING_SOURCE, getUpcoming, type UpcomingEvent } from "@/lib/upcoming";
+import { place } from "@/lib/places";
 import { alternates, i18n, type Locale } from "@/i18n";
 
 export function upcomingMeta(locale: Locale): Metadata {
@@ -18,7 +19,7 @@ function Event({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
       <header className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
         <DateBadge iso={e.date} locale={locale} />
         <div className="min-w-0">
-          <div className="truncate font-semibold">{e.place}</div>
+          <div className="truncate font-semibold">{place(e.place, locale)}</div>
           {e.tv && <div className="text-xs text-mute">📺 {e.tv}</div>}
         </div>
       </header>

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Inter } from "next/font/google";
 import Link from "@/components/Link";
 import { Logo } from "@/components/Logo";
+import { NavLink } from "@/components/NavLink";
 import { CommandK } from "@/components/CommandK";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleProvider } from "@/i18n/client";
@@ -56,9 +57,9 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
               <Logo href={href("/")} />
               <nav aria-label="Main" className="hidden gap-6 text-sm font-semibold uppercase tracking-wider text-mute xl:flex">
                 {NAV.map((n) => (
-                  <Link key={n.href} href={href(n.href)} className="whitespace-nowrap hover:text-white">
+                  <NavLink key={n.href} href={href(n.href)} section={"/" + n.href.split("/")[1]} className="whitespace-nowrap hover:text-white" activeClassName="text-white underline decoration-blood decoration-2 underline-offset-[10px]">
                     {n.label}
-                  </Link>
+                  </NavLink>
                 ))}
               </nav>
               <div className="ml-auto flex items-center gap-2">
@@ -68,9 +69,9 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
             </div>
             <nav aria-label="Main" className="no-scrollbar mx-auto flex max-w-7xl snap-x gap-1 overflow-x-auto pb-2 pl-2 pr-10 text-xs font-semibold uppercase tracking-wider text-mute [mask-image:linear-gradient(to_right,black_85%,transparent)] xl:hidden">
               {NAV.map((n) => (
-                <Link key={n.href} href={href(n.href)} className="shrink-0 snap-start whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-panel hover:text-white">
+                <NavLink key={n.href} href={href(n.href)} section={"/" + n.href.split("/")[1]} className="shrink-0 snap-start whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-panel hover:text-white" activeClassName="bg-panel text-white shadow-[inset_0_-2px_0_var(--color-blood)]">
                   {n.label}
-                </Link>
+                </NavLink>
               ))}
             </nav>
           </header>

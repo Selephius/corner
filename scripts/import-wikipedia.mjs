@@ -69,6 +69,7 @@ const divisionInText = (t) => {
 };
 
 // country name → ISO alpha-2, built from Intl plus the names boxing tables use
+const FLAGS = new Set(fs.readdirSync(path.join(process.cwd(), "node_modules/country-flag-icons/3x2")).map((f) => f.replace(".svg", "")));
 const COUNTRY = (() => {
   const dn = new Intl.DisplayNames(["en"], { type: "region" });
   const m = new Map();
@@ -77,7 +78,9 @@ const COUNTRY = (() => {
       const code = String.fromCharCode(a, b);
       try {
         const n = dn.of(code);
-        if (n && n !== code && !m.has(fold(n))) m.set(fold(n), code); // first code wins: GB before UK, FR before FX
+        // Intl names withdrawn codes after their successor (DD → "Germany", CS → "Serbia", VD → "Vietnam"):
+        // only codes that still have a flag count, and the first one wins (GB before UK)
+        if (n && n !== code && FLAGS.has(code) && !m.has(fold(n))) m.set(fold(n), code);
       } catch {}
     }
   const extra = {

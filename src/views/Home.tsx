@@ -4,6 +4,7 @@ import { getChampions, getDreamFights, getRankings } from "@/lib/data";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { HidePast } from "@/components/HidePast";
 import { getUpcoming } from "@/lib/upcoming";
+import { place } from "@/lib/places";
 import { i18n, type Locale } from "@/i18n";
 
 export default function Home({ locale }: { locale: Locale }) {
@@ -50,7 +51,7 @@ export default function Home({ locale }: { locale: Locale }) {
                 <div className="flex items-center gap-3 px-4 pt-4 sm:px-5">
                   <DateBadge iso={e.date} locale={locale} />
                   <div className="min-w-0 text-sm">
-                    <div className="truncate font-semibold">{e.place}</div>
+                    <div className="truncate font-semibold">{place(e.place, locale)}</div>
                     {e.tv && <div className="text-xs text-mute">📺 {e.tv}</div>}
                   </div>
                 </div>
