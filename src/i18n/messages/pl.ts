@@ -200,7 +200,7 @@ const pl: Messages = {
     title: "Cztery pasy",
     intro: "CORNER. uznaje cztery główne federacje. Kto ma wszystkie cztery pasy, jest niekwestionowanym mistrzem.",
     founded: "Założona {year}",
-    held: { one: "{n} mistrz w danych →", few: "{n} mistrzów w danych →", many: "{n} mistrzów w danych →", other: "{n} mistrza w danych →" },
+    held: { one: "{n} mistrz w danych", few: "{n} mistrzów w danych", many: "{n} mistrzów w danych", other: "{n} mistrza w danych" },
     byDivision: "Mistrzowie według kategorii",
     division: "Kategoria",
     vacantNote: "„—” = wakat. Mistrzowie według listy obecnych mistrzów świata w Wikipedii.",
@@ -225,7 +225,7 @@ const pl: Messages = {
     title: "Najbardziej wyczekiwane walki",
     intro:
       "Walki, które jeszcze się nie odbyły — a które kibice chcą zobaczyć. Kolejność według popularności obu zawodników, ich ratingów, wyrównania i stawki. Hipotetyczne zestawienia, a nie ogłoszone walki.",
-    tale: "Porównanie →",
+    tale: "Porównanie",
     none: "Brak walk na tym poziomie gwiazdek.",
     tags: {
       "Undisputed on the line": "O tytuł niekwestionowanego",

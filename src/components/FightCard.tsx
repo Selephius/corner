@@ -84,7 +84,7 @@ export function DateBadge({ iso, locale }: { iso: string; locale: Locale }) {
   const { date } = i18n(locale);
   return (
     <div className="w-14 shrink-0 rounded-lg border border-line bg-ink text-center">
-      <div className="rounded-t-lg bg-blood py-0.5 text-[10px] font-bold uppercase tracking-wider">{date(iso, { month: "short" })}</div>
+      <div className="rounded-t-lg bg-blood py-0.5 text-[10px] font-bold">{date(iso, { month: "short" })}</div>
       <div className="font-display text-2xl leading-8 tabular">{date(iso, { day: "numeric" }).replace(".", "")}</div>
       <div className="pb-0.5 text-[10px] uppercase text-mute">{date(iso, { weekday: "short" })}</div>
     </div>

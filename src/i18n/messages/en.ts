@@ -200,7 +200,7 @@ const en = {
     title: "The Four Belts",
     intro: "CORNER. recognises the four major sanctioning bodies. Hold all four and you are undisputed.",
     founded: "Founded {year}",
-    held: { one: "{n} champion in dataset →", other: "{n} champions in dataset →" } as Record<string, string>,
+    held: { one: "{n} champion in dataset", other: "{n} champions in dataset" } as Record<string, string>,
     byDivision: "Champions by division",
     division: "Division",
     vacantNote: "“—” = vacant. Champions from Wikipedia’s list of current world boxing champions.",
@@ -225,7 +225,7 @@ const en = {
     title: "Most Wanted Fights",
     intro:
       "Fights that haven’t happened yet — and that fans want to see. Ranked by both fighters’ popularity, their ratings, how close the fight would be, and what’s at stake. Hypothetical matchups, not announced fights.",
-    tale: "Tale of the tape →",
+    tale: "Tale of the tape",
     none: "No matchups at this star level.",
     tags: {
       "Undisputed on the line": "Undisputed on the line",

@@ -16,7 +16,7 @@ async function photoOf(src: string | undefined) {
     const buf = await sharp(path.join(process.cwd(), "public", src))
       .rotate()
       .resize(520, 630, { fit: "cover", position: "top" })
-      .flatten({ background: "#0b0b0d" })
+      .flatten({ background: "#0f1422" })
       .jpeg({ quality: 82 })
       .toBuffer();
     return `data:image/jpeg;base64,${buf.toString("base64")}`;
@@ -34,16 +34,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const big = f.legend ? Math.round(f.peak.rating) : Math.round(f.rating);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0b0b0d", color: "#f4f4f5", padding: 64, fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0f1422", color: "#eceef2", padding: 64, fontFamily: "sans-serif" }}>
         {photo && (
           <div style={{ display: "flex", position: "absolute", top: 0, right: 0, width: 520, height: 630 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo} width={520} height={630} style={{ objectFit: "cover", objectPosition: "50% 20%" }} alt="" />
-            <div style={{ display: "flex", position: "absolute", top: 0, left: 0, width: 520, height: 630, backgroundImage: "linear-gradient(90deg, #0b0b0d 0%, rgba(11,11,13,0.55) 45%, rgba(11,11,13,0) 100%)" }} />
+            <div style={{ display: "flex", position: "absolute", top: 0, left: 0, width: 520, height: 630, backgroundImage: "linear-gradient(90deg, #0f1422 0%, rgba(15,20,34,0.55) 45%, rgba(15,20,34,0) 100%)" }} />
           </div>
         )}
         <div style={{ display: "flex", alignItems: "baseline", fontSize: 44, fontWeight: 900, letterSpacing: -1 }}>
-          CORNER<span style={{ color: "#e5262d" }}>.</span>
+          CORNER<span style={{ color: "#e0313b" }}>.</span>
           <span style={{ marginLeft: 24, fontSize: 24, color: "#8b8b96", fontWeight: 400 }}>World boxing ratings</span>
         </div>
         <div style={{ display: "flex", flex: 1, alignItems: "flex-end", justifyContent: "space-between" }}>
@@ -56,14 +56,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
             {photo && (
               <div style={{ display: "flex", alignItems: "baseline", marginTop: 14, marginBottom: 20 }}>
                 <div style={{ display: "flex", fontSize: 24, color: "#8b8b96", textTransform: "uppercase", marginRight: 18 }}>{f.legend ? "Peak rating" : "Rating"}</div>
-                <div style={{ display: "flex", fontSize: 96, fontWeight: 900, color: f.legend ? "#d4a72c" : "#e5262d", lineHeight: 1 }}>{big}</div>
+                <div style={{ display: "flex", fontSize: 96, fontWeight: 900, color: f.legend ? "#e3b341" : "#e0313b", lineHeight: 1 }}>{big}</div>
               </div>
             )}
           </div>
           {!photo && (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
             <div style={{ display: "flex", fontSize: 24, color: "#8b8b96", textTransform: "uppercase" }}>{f.legend ? "Peak rating" : "Rating"}</div>
-            <div style={{ display: "flex", fontSize: 150, fontWeight: 900, color: f.legend ? "#d4a72c" : "#e5262d", lineHeight: 1 }}>{big}</div>
+            <div style={{ display: "flex", fontSize: 150, fontWeight: 900, color: f.legend ? "#e3b341" : "#e0313b", lineHeight: 1 }}>{big}</div>
           </div>
           )}
         </div>

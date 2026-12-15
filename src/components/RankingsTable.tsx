@@ -121,7 +121,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
   });
 
   const chip = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${on ? "border-blood bg-blood/15 text-white" : "border-line text-mute hover:text-white"}`;
+    `rounded-full border px-3 py-1 text-xs font-semibold ${on ? "border-blood bg-blood/15 text-white" : "border-line text-mute hover:text-white"}`;
 
   return (
     <div>
@@ -146,7 +146,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left">
-          <thead className="text-xs uppercase tracking-wider text-mute">
+          <thead className="text-xs text-mute">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>
                 {hg.headers.map((hd) => (

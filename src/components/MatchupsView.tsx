@@ -22,7 +22,7 @@ const TAG_STYLE: Record<string, string> = {
   "Undefeated clash": "bg-emerald-500/15 text-emerald-300",
   Superfight: "bg-fuchsia-500/15 text-fuchsia-300",
   "P4P clash": "bg-blood/20 text-red-300",
-  "Fan favourite": "bg-sky-500/15 text-sky-300",
+  "Fan favourite": "bg-corner-blue/15 text-blue-300",
 };
 
 export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
@@ -70,7 +70,7 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
       <ShowMore key={`${min}-${dv}`} limit={12} more={t.common.showMore} less={t.common.showLess} className="grid gap-4 md:grid-cols-2">
         {list.map((u) => (
           <Card key={u.id}>
-            <div className="flex items-center justify-between border-b border-line px-5 py-3 text-xs uppercase tracking-wider text-mute">
+            <div className="flex items-center justify-between border-b border-line px-5 py-3 text-xs text-mute">
               <span>{u.divisions.map(div).join(" / ")}</span>
               <Stars n={u.stars} label={t.common.stars.replace("{n}", String(u.stars))} />
             </div>
@@ -92,7 +92,7 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
             {u.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 px-5 pb-3">
                 {u.tags.map((tag) => (
-                  <span key={tag} className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${TAG_STYLE[tag] ?? "bg-panel-2 text-mute"}`}>
+                  <span key={tag} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${TAG_STYLE[tag] ?? "bg-panel-2 text-mute"}`}>
                     {t.wanted.tags[tag] ?? tag}
                   </span>
                 ))}
@@ -101,7 +101,7 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
             <div className="px-5 pb-5">
               <div className="flex h-2 overflow-hidden rounded-full bg-panel-2">
                 <div className="bg-blood" style={{ width: `${u.pA * 100}%` }} />
-                <div className="flex-1 bg-sky-500" />
+                <div className="flex-1 bg-corner-blue" />
               </div>
               <div className="mt-1 flex justify-between text-xs text-mute tabular">
                 <span>{pct(u.pA)}</span>

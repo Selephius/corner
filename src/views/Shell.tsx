@@ -56,7 +56,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
           <header className="site-header safe-x sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
             <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:h-16 sm:gap-4 lg:gap-8">
               <Logo href={href("/")} />
-              <nav aria-label="Main" className="hidden gap-6 text-sm font-semibold uppercase tracking-wider text-mute xl:flex">
+              <nav aria-label="Main" className="hidden gap-6 text-sm font-semibold text-mute xl:flex">
                 {NAV.map((n) => (
                   <NavLink key={n.href} href={href(n.href)} section={"/" + n.href.split("/")[1]} className="whitespace-nowrap hover:text-white" activeClassName="text-white underline decoration-blood decoration-2 underline-offset-[10px]">
                     {n.label}
@@ -68,7 +68,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
                 <LanguageSwitcher />
               </div>
             </div>
-            <nav aria-label="Main" className="no-scrollbar mx-auto flex max-w-7xl snap-x gap-1 overflow-x-auto pb-2 pl-2 pr-10 text-xs font-semibold uppercase tracking-wider text-mute [mask-image:linear-gradient(to_right,black_85%,transparent)] xl:hidden">
+            <nav aria-label="Main" className="no-scrollbar mx-auto flex max-w-7xl snap-x gap-1 overflow-x-auto pb-2 pl-2 pr-10 text-xs font-semibold text-mute [mask-image:linear-gradient(to_right,black_85%,transparent)] xl:hidden">
               {NAV.map((n) => (
                 <NavLink key={n.href} href={href(n.href)} section={"/" + n.href.split("/")[1]} className="shrink-0 snap-start whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-panel hover:text-white" activeClassName="bg-panel text-white shadow-[inset_0_-2px_0_var(--color-blood)]">
                   {n.label}

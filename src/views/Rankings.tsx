@@ -28,7 +28,7 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
   // inside the women's tab the "Women's" prefix is implied
   const short = (k: string) => (k === "women" ? div("p4p") : isWomen ? div(k.replace(/^women-/, "")) : div(k));
   const tabs = (
-    <div role="tablist" aria-label={t.rankings.title} className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-panel p-1 text-sm font-bold uppercase tracking-wider">
+    <div role="tablist" aria-label={t.rankings.title} className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-panel p-1 text-sm font-bold">
       {[
         { key: "p4p", label: t.rankings.men, on: !isWomen },
         { key: "women", label: t.rankings.women, on: isWomen },
@@ -55,7 +55,7 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
       </div>
       <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
         {tabs}
-        <h2 className="mb-3 mt-5 text-xs font-semibold uppercase tracking-wider text-mute">{t.rankings.divisions}</h2>
+        <h2 className="mb-3 mt-5 text-xs font-semibold text-mute">{t.rankings.divisions}</h2>
         <ul className="flex flex-col gap-1">
           {keys.map((k) => (
             <li key={k}>

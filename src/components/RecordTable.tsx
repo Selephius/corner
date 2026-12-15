@@ -34,7 +34,7 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
     <>
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="text-xs uppercase tracking-wider text-mute">
+        <thead className="text-xs text-mute">
           <tr>
             {[c.no, c.result, c.opponent, c.method, c.date, c.location, c.notes, c.delta].map((x) => (
               <th key={x} className="whitespace-nowrap px-4 py-3 font-semibold">{x}</th>
@@ -83,7 +83,7 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
       <button
         type="button"
         onClick={() => setAll(!all)}
-        className="w-full border-t border-line px-5 py-3 text-sm font-semibold uppercase tracking-wider text-mute hover:bg-panel-2 hover:text-white"
+        className="w-full border-t border-line px-5 py-3 text-sm font-semibold text-mute hover:bg-panel-2 hover:text-white"
       >
         {all ? `${t.fighter.showLess} ▴` : `${t.fighter.showAll.replace("{n}", String(rows.length))} ▾`}
       </button>

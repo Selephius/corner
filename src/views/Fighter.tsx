@@ -61,8 +61,9 @@ export function fighterMeta(locale: Locale, slug: string): Metadata {
 
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="bg-panel p-4">
-      <div className="text-[11px] uppercase tracking-wider text-mute">
+    // tale of the tape: each measurement under a heavy rule, like the cards shown before a fight
+    <div className="border-t-2 border-canvas/70 pt-2">
+      <div className="text-xs text-mute">
         {label}
       </div>
       <div className="mt-1 font-display text-2xl tabular">{value}</div>
@@ -223,14 +224,14 @@ export default function Fighter({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-ink">
-        <div className="flex flex-col gap-6 p-6 md:flex-row md:items-end md:p-10">
+      <section className="relative">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end">
           {f.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={asset(f.image.src)}
               alt={f.name}
-              className="h-56 w-44 shrink-0 rounded-xl border border-line object-cover object-top md:h-64 md:w-52"
+              className="h-56 w-44 shrink-0 rounded-xl object-cover object-top md:h-64 md:w-52"
             />
           ) : (
             <Silhouette
@@ -252,7 +253,7 @@ export default function Fighter({
               {f.legend && (
                 <Link
                   href={href("/legends")}
-                  className="ml-2 rounded border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold"
+                  className="ml-2 rounded border border-gold/60 bg-gold/10 px-1.5 py-0.5 text-[10px] font-bold text-gold"
                 >
                   {t.fighter.legend}
                 </Link>
@@ -277,7 +278,7 @@ export default function Fighter({
           <div className="flex gap-6 md:text-right">
             {f.legend ? (
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-mute">
+                <div className="text-xs text-mute">
                   {t.fighter.peak}
                 </div>
                 <div className="font-display text-5xl text-gold tabular">
@@ -287,7 +288,7 @@ export default function Fighter({
               </div>
             ) : null}
             <div className={f.legend ? "hidden" : undefined}>
-              <div className="text-[11px] uppercase tracking-wider text-mute">
+              <div className="text-xs text-mute">
                 {t.fighter.rating}
               </div>
               <div className="font-display text-5xl text-blood tabular">
@@ -295,7 +296,7 @@ export default function Fighter({
               </div>
             </div>
             <div className={f.legend ? "hidden" : undefined}>
-              <div className="text-[11px] uppercase tracking-wider text-mute">
+              <div className="text-xs text-mute">
                 {t.fighter.rank}
               </div>
               <div className="font-display text-5xl tabular">
@@ -311,7 +312,7 @@ export default function Fighter({
         </div>
         {f.image && (
           // the licence asks for author and licence; they stay one click away instead of filling a line
-          <details className="group px-6 py-1.5 text-right text-[10px] text-mute md:px-10">
+          <details className="group py-1.5 text-right text-[10px] text-mute">
             <summary className="cursor-pointer list-none hover:text-white">{t.fighter.photoSource} ⓘ</summary>
             <span className="mt-1 block">
               <a href={f.image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
@@ -331,7 +332,7 @@ export default function Fighter({
         )}
       </section>
 
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-8">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4 lg:grid-cols-8">
         <Stat
           label={t.fighter.record}
           value={`${w}-${l}-${d}${f.nc ? ` (${f.nc} NC)` : ""}`}
@@ -370,7 +371,7 @@ export default function Fighter({
               <DateBadge iso={next.e.date} locale={locale} />
               <div className="min-w-0 text-sm">
                 <div className="truncate font-semibold">{place(next.e.place, locale)}</div>
-                {next.e.tv && <div className="text-xs text-mute">📺 {next.e.tv}</div>}
+                {next.e.tv && <div className="text-xs text-mute">{next.e.tv}</div>}
               </div>
             </div>
             <FightLine b={next.b} locale={locale} big />
@@ -382,7 +383,7 @@ export default function Fighter({
         <Card title={t.fighter.history}>
           <div className="p-4">
             <RatingChart
-              series={[{ name: f.name, color: "#e5262d", points: f.history }]}
+              series={[{ name: f.name, color: "#e0313b", points: f.history }]}
             />
           </div>
         </Card>
@@ -525,7 +526,7 @@ export default function Fighter({
       <div>
         <Link
           href={href(`/compare?a=${f.slug}`)}
-          className="inline-block rounded-lg bg-blood px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-red-500"
+          className="inline-block rounded-lg bg-blood px-5 py-2.5 text-sm font-bold hover:bg-red-500"
         >
           {fmt(t.fighter.compare, { name: f.name.split(" ").at(-1)! })}
         </Link>

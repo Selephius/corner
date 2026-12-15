@@ -200,7 +200,7 @@ const de: Messages = {
     title: "Die vier Gürtel",
     intro: "CORNER. erkennt die vier großen Weltverbände an. Wer alle vier Gürtel hält, ist unumstrittener Weltmeister.",
     founded: "Gegründet {year}",
-    held: { one: "{n} Weltmeister im Datensatz →", other: "{n} Weltmeister im Datensatz →" },
+    held: { one: "{n} Weltmeister im Datensatz", other: "{n} Weltmeister im Datensatz" },
     byDivision: "Weltmeister nach Gewichtsklasse",
     division: "Gewichtsklasse",
     vacantNote: "„—“ = vakant. Weltmeister laut der Wikipedia-Liste der aktuellen Box-Weltmeister.",
@@ -225,7 +225,7 @@ const de: Messages = {
     title: "Meistgewünschte Kämpfe",
     intro:
       "Kämpfe, die es noch nicht gab — und die die Fans sehen wollen. Sortiert nach der Popularität beider Boxer, ihren Ratings, wie ausgeglichen der Kampf wäre und worum es geht. Hypothetische Duelle, keine angekündigten Kämpfe.",
-    tale: "Direktvergleich →",
+    tale: "Direktvergleich",
     none: "Keine Duelle auf dieser Sternestufe.",
     tags: {
       "Undisputed on the line": "Unumstrittener Titel",

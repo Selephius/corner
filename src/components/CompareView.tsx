@@ -82,11 +82,11 @@ export function CompareView({ options }: { options: { slug: string; name: string
             <div className="p-4 sm:p-6">
               <div className="mb-3 flex items-start justify-between gap-3 text-sm font-semibold">
                 <span className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2"><Avatar name={data.a.name} image={data.a.image?.src} size={44} /> {flag(data.a.country)} {data.a.name} <span className="text-blood">{Math.round(data.pA * 100)}%</span></span>
-                <span className="flex min-w-0 flex-col-reverse items-end gap-1 text-right sm:flex-row sm:items-center sm:gap-2"><span className="text-sky-400">{Math.round((1 - data.pA) * 100)}%</span> {data.b.name} {flag(data.b.country)} <Avatar name={data.b.name} image={data.b.image?.src} size={44} /></span>
+                <span className="flex min-w-0 flex-col-reverse items-end gap-1 text-right sm:flex-row sm:items-center sm:gap-2"><span className="text-corner-blue">{Math.round((1 - data.pA) * 100)}%</span> {data.b.name} {flag(data.b.country)} <Avatar name={data.b.name} image={data.b.image?.src} size={44} /></span>
               </div>
               <div className="flex h-3 overflow-hidden rounded-full bg-panel-2">
                 <div className="bg-blood" style={{ width: `${data.pA * 100}%` }} />
-                <div className="flex-1 bg-sky-500" />
+                <div className="flex-1 bg-corner-blue" />
               </div>
               <p className="mt-2 text-center text-xs text-mute">{t.compare.probNote}</p>
             </div>
@@ -95,7 +95,7 @@ export function CompareView({ options }: { options: { slug: string; name: string
                 {tape(data.a, data.b, tr).map((r) => (
                   <tr key={r.label} className="border-t border-line">
                     <td className={`w-2/5 px-2 py-3 tabular break-words sm:px-4 ${r.better === "a" ? "font-bold text-white" : "text-mute"}`}>{r.a}</td>
-                    <td className="w-1/5 px-1 py-3 text-[10px] font-semibold uppercase tracking-wider text-mute sm:px-4 sm:text-xs">{r.label}</td>
+                    <td className="w-1/5 px-1 py-3 text-[10px] font-semibold text-mute sm:px-4 sm:text-xs">{r.label}</td>
                     <td className={`w-2/5 px-2 py-3 tabular break-words sm:px-4 ${r.better === "b" ? "font-bold text-white" : "text-mute"}`}>{r.b}</td>
                   </tr>
                 ))}
@@ -108,8 +108,8 @@ export function CompareView({ options }: { options: { slug: string; name: string
               <RatingChart
                 height={340}
                 series={[
-                  { name: data.a.name, color: "#e5262d", points: data.a.history },
-                  { name: data.b.name, color: "#38bdf8", points: data.b.history },
+                  { name: data.a.name, color: "#e0313b", points: data.a.history },
+                  { name: data.b.name, color: "#2f7beb", points: data.b.history },
                 ]}
               />
             </div>

@@ -36,6 +36,16 @@ and do not run commands themselves.
 - **Keep it clean**: the owner does not want visitors overwhelmed. Short lists with "Zobrazit další" (`ShowMore`),
   long text behind `<details>`, no statistics jargon (no ±RD), compact on phones.
 
+## Look ("fight poster" direction, agreed with the owner)
+
+- Colours in `src/app/globals.css`: arena blue background (`ink`), ring-canvas text (`canvas`); red (`blood`) and
+  blue (`corner-blue`) mean the two corners (first-named fighter / opponent) — use them for that, not as decoration;
+  gold for titles. Organisation colours (WBA/WBC/IBF/WBO) stay their own.
+- Type: Anton for headings and big numbers, Archivo for text. No tracked ALL-CAPS labels, no arrows after links.
+- Sections sit on the page under a hairline (`Card` in `ui.tsx`, `Section` on the home page), not in boxes.
+  Boxes only for real objects with a picture (belts, legends, organisations).
+- Home opens with the next main event as a poster (`MainEvent.tsx`); keep it compact.
+
 ## Data and automation
 
 - `src/data/wiki.json`, `stories.json`, `upcoming.json`, `public/img/fighters/`, `public/thumbs/` are written by
