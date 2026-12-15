@@ -74,5 +74,8 @@ and do not run commands themselves.
 - Fight locations: `place(text, locale)` in `src/lib/places.ts` translates countries, US states and big cities.
 - Upcoming fights: `scripts/import-upcoming.mjs` (ESPN) → `src/lib/upcoming.ts`; `HidePast` hides past cards
   in the browser so the static page stays correct between rebuilds.
+- Fight predictions: `src/lib/predict.ts` (win %, how it ends, likely rounds, reasons; client-safe), shown by
+  `Prediction.tsx` on the compare page and as "Tip:" on fight cards. Model accuracy is counted in `data.ts`
+  from pre-fight ratings (`getModelAccuracy()`). Poster corners are shared in `PosterCorner.tsx`.
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
 - Cloudflare Web Analytics beacon is in `Shell.tsx`; `public/google*.html` is Search Console verification — keep both.

@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { FighterPicker } from "@/components/FighterPicker";
 import { RatingChart } from "@/components/RatingChart";
-import { Avatar, Card, FormDots, asset, flag, methodLabel, record } from "@/components/ui";
+import { Avatar, Card, FormDots, asset, methodLabel, record } from "@/components/ui";
+import { HidePast } from "@/components/HidePast";
+import { PosterCorner } from "@/components/PosterCorner";
+import { PredictionPanel } from "@/components/Prediction";
+import { predictFight } from "@/lib/predict";
 import { compareFighters } from "@/lib/compare";
 import type { Fighter } from "@/lib/data";
 import { fmt, type I18n } from "@/i18n";
@@ -18,32 +22,88 @@ const load = (slug: string) => {
 };
 
 
-type Row = { label: string; a: React.ReactNode; b: React.ReactNode; better?: "a" | "b" | null };
+type Side = { slug: string; name: string; image: string | null };
+/** A fight to open from the empty page: an upcoming bout (with its date) or a fans' dream fight. */
+export type Suggestion = { a: Side; b: Side; note: string; date?: string };
+
+/** Measurements shown as bars facing each other; the range sets how long a bar is, `higher` says which end is better. */
+type Measure = { label: string; a: number | null; b: number | null; show: (v: number) => string; lo: number; hi: number; higher?: boolean };
+
+function measures(a: F, b: F, { t }: I18n): Measure[] {
+  const r = t.compare.rows;
+  const cm = (n: number) => fmt(t.common.cm, { n });
+  return [
+    { label: r.rating, a: Math.round(a.rating), b: Math.round(b.rating), show: String, lo: 1400, hi: 2450 },
+    { label: r.ko, a: a.koPct, b: b.koPct, show: (v) => `${v} %`, lo: 0, hi: 100 },
+    { label: r.reach, a: a.reach, b: b.reach, show: cm, lo: 150, hi: 220 },
+    { label: r.height, a: a.height, b: b.height, show: cm, lo: 150, hi: 210 },
+    { label: r.age, a: a.age, b: b.age, show: String, lo: 18, hi: 45, higher: false },
+  ];
+}
 
 function edge(x: number | null | undefined, y: number | null | undefined, higher = true): "a" | "b" | null {
   if (x == null || y == null || x === y) return null;
   return (x > y) === higher ? "a" : "b";
 }
 
-function tape(a: F, b: F, { t, div, stance }: I18n): Row[] {
-  const r = t.compare.rows;
-  const cm = (n: number | null) => (n ? fmt(t.common.cm, { n }) : "—");
-  return [
-    { label: r.rating, a: Math.round(a.rating), b: Math.round(b.rating), better: edge(a.rating, b.rating) },
-    { label: r.record, a: record(a.record), b: record(b.record), better: edge(a.record[0] / (a.record[0] + a.record[1] || 1), b.record[0] / (b.record[0] + b.record[1] || 1)) },
-    { label: r.ko, a: `${a.koPct}%`, b: `${b.koPct}%`, better: edge(a.koPct, b.koPct) },
-    { label: r.age, a: a.age ?? "—", b: b.age ?? "—", better: edge(a.age, b.age, false) },
-    { label: r.height, a: cm(a.height), b: cm(b.height), better: edge(a.height, b.height) },
-    { label: r.reach, a: cm(a.reach), b: cm(b.reach), better: edge(a.reach, b.reach) },
-    { label: r.stance, a: stance(a.stance), b: stance(b.stance) },
-    { label: r.division, a: div(a.division), b: div(b.division) },
-    { label: r.last5, a: <FormDots form={a.form} />, b: <FormDots form={b.form} /> },
-  ];
+function TapeBar({ m }: { m: Measure }) {
+  const better = edge(m.a, m.b, m.higher ?? true);
+  const w = (v: number | null) => (v == null ? 0 : 12 + (88 * Math.min(1, Math.max(0, (v - m.lo) / (m.hi - m.lo)))));
+  const val = (v: number | null, me: "a" | "b") => (
+    <span className={`w-16 shrink-0 font-display text-lg tabular sm:w-20 sm:text-xl ${me === "b" ? "" : "text-right"} ${better === me ? "text-canvas" : "text-mute"}`}>
+      {v == null ? "—" : m.show(v)}
+    </span>
+  );
+  return (
+    <li className="border-t border-line py-2.5">
+      <div className="text-center text-xs text-mute">{m.label}</div>
+      <div className="mt-1 grid grid-cols-2 items-center gap-1.5">
+        <div className="flex items-center justify-end gap-2">
+          {val(m.a, "a")}
+          <div className="flex h-2 flex-1 justify-end"><div className={`rounded-l-full bg-blood ${better === "b" ? "opacity-40" : ""}`} style={{ width: `${w(m.a)}%` }} /></div>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex h-2 flex-1"><div className={`rounded-r-full bg-corner-blue ${better === "a" ? "opacity-40" : ""}`} style={{ width: `${w(m.b)}%` }} /></div>
+          {val(m.b, "b")}
+        </div>
+      </div>
+    </li>
+  );
 }
 
-export function CompareView({ options }: { options: { slug: string; name: string }[] }) {
+function SuggestionTiles({ title, list, href, vs }: { title: string; list: Suggestion[]; href: I18n["href"]; vs: string }) {
+  if (!list.length) return null;
+  return (
+    <section>
+      <h2 className="font-display text-2xl uppercase">{title}</h2>
+      <ul className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((s) => (
+          <li key={s.a.slug + s.b.slug} data-fight-date={s.date} className="border-t border-line">
+            <Link href={href(`/compare?a=${s.a.slug}&b=${s.b.slug}`)} className="group flex items-center gap-3 py-3">
+              <Avatar name={s.a.name} image={s.a.image} size={40} className="ring-2 ring-blood" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold group-hover:text-blood">
+                  {s.a.name.split(" ").at(-1)} <span className="text-mute">{vs}</span> {s.b.name.split(" ").at(-1)}
+                </span>
+                <span className="block truncate text-xs text-mute">{s.note}</span>
+              </span>
+              <Avatar name={s.b.name} image={s.b.image} size={40} className="ring-2 ring-corner-blue" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function CompareView({ options, upcoming = [], wanted = [], accuracy = null }: {
+  options: { slug: string; name: string }[];
+  upcoming?: Suggestion[];
+  wanted?: Suggestion[];
+  accuracy?: { n: number; pct: number; clearPct: number } | null;
+}) {
   const tr = useI18n();
-  const { t, href, date } = tr;
+  const { t, href, date, div, stance } = tr;
   const params = useSearchParams();
   const sp = { a: params.get("a") ?? undefined, b: params.get("b") ?? undefined };
   const [pair, setPair] = useState<[F, F] | null>(null);
@@ -56,9 +116,11 @@ export function CompareView({ options }: { options: { slug: string; name: string
     };
   }, [sp.a, sp.b]);
   const data = pair && pair[0].slug === sp.a && pair[1].slug === sp.b ? compareFighters(pair[0], pair[1]) : null;
+  const pred = data && data.a.slug !== data.b.slug ? predictFight(data.a, data.b) : null;
+  const names = data ? { a: data.a.name, b: data.b.name } : null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div>
         <h1 className="font-display text-4xl uppercase sm:text-5xl">{t.compare.title}</h1>
         <p className="mt-1 text-sm text-mute">{t.compare.intro}</p>
@@ -66,42 +128,53 @@ export function CompareView({ options }: { options: { slug: string; name: string
       <FighterPicker options={options} a={sp.a} b={sp.b} />
 
       {!data && (
-        <div className="flex flex-wrap gap-2 text-sm">
-          <span className="text-mute">{t.compare.try}</span>
-          {[["oleksandr-usyk", "tyson-fury"], ["naoya-inoue", "junto-nakatani"], ["terence-crawford", "saul-alvarez"], ["dmitry-bivol", "artur-beterbiev"]].map(([x, y]) => (
-            <Link key={x + y} href={href(`/compare?a=${x}&b=${y}`)} className="rounded-full border border-line px-3 py-1 hover:border-mute">
-              {options.find((o) => o.slug === x)?.name.split(" ").at(-1)} {t.common.vs} {options.find((o) => o.slug === y)?.name.split(" ").at(-1)}
-            </Link>
-          ))}
-        </div>
+        <>
+          <HidePast />
+          <SuggestionTiles title={t.predict.suggestUpcoming} list={upcoming} href={href} vs={t.common.vs} />
+          <SuggestionTiles title={t.predict.suggestWanted} list={wanted} href={href} vs={t.common.vs} />
+        </>
       )}
 
-      {data && data.a.slug !== data.b.slug && (
+      {data && pred && names && (
         <>
-          <Card>
-            <div className="p-4 sm:p-6">
-              <div className="mb-3 flex items-start justify-between gap-3 text-sm font-semibold">
-                <span className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2"><Avatar name={data.a.name} image={data.a.image?.src} size={44} /> {flag(data.a.country)} {data.a.name} <span className="text-blood">{Math.round(data.pA * 100)}%</span></span>
-                <span className="flex min-w-0 flex-col-reverse items-end gap-1 text-right sm:flex-row sm:items-center sm:gap-2"><span className="text-corner-blue">{Math.round((1 - data.pA) * 100)}%</span> {data.b.name} {flag(data.b.country)} <Avatar name={data.b.name} image={data.b.image?.src} size={44} /></span>
-              </div>
-              <div className="flex h-3 overflow-hidden rounded-full bg-panel-2">
-                <div className="bg-blood" style={{ width: `${data.pA * 100}%` }} />
-                <div className="flex-1 bg-corner-blue" />
-              </div>
-              <p className="mt-2 text-center text-xs text-mute">{t.compare.probNote}</p>
+          {/* the pair as a fight poster, its floor split by the win chance */}
+          <section className="-mt-4 overflow-hidden rounded-2xl bg-panel">
+            <div className="relative grid grid-cols-2">
+              <PosterCorner name={data.a.name} image={data.a.image?.src} country={data.a.country} rec={record(data.a.record)} titles={data.a.titles} undisputed={t.common.undisputed} side="red" href={href(`/fighters/${data.a.slug}`)} />
+              <PosterCorner name={data.b.name} image={data.b.image?.src} country={data.b.country} rec={record(data.b.record)} titles={data.b.titles} undisputed={t.common.undisputed} side="blue" href={href(`/fighters/${data.b.slug}`)} />
+              <span aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 font-display text-2xl text-canvas/80 sm:text-4xl">{t.common.vs}</span>
             </div>
-            <table className="w-full table-fixed text-center text-sm sm:text-base">
-              <tbody>
-                {tape(data.a, data.b, tr).map((r) => (
-                  <tr key={r.label} className="border-t border-line">
-                    <td className={`w-2/5 px-2 py-3 tabular break-words sm:px-4 ${r.better === "a" ? "font-bold text-white" : "text-mute"}`}>{r.a}</td>
-                    <td className="w-1/5 px-1 py-3 text-[10px] font-semibold text-mute sm:px-4 sm:text-xs">{r.label}</td>
-                    <td className={`w-2/5 px-2 py-3 tabular break-words sm:px-4 ${r.better === "b" ? "font-bold text-white" : "text-mute"}`}>{r.b}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Card>
+            <div className="flex items-baseline justify-between px-4 pb-1.5 pt-3 sm:px-8">
+              <span className="font-display text-2xl tabular">{Math.round(pred.pA * 100)} %</span>
+              <span className="text-xs text-mute">{t.upcoming.pick}</span>
+              <span className="font-display text-2xl tabular">{100 - Math.round(pred.pA * 100)} %</span>
+            </div>
+            <div className="flex h-2">
+              <div className="bg-blood" style={{ width: `${pred.pA * 100}%` }} />
+              <div className="flex-1 bg-corner-blue" />
+            </div>
+          </section>
+
+          <PredictionPanel p={pred} names={names} t={t} accuracy={accuracy} />
+
+          <section>
+            <h2 className="font-display text-2xl uppercase sm:text-3xl">{t.predict.tape}</h2>
+            <ul className="mt-2">
+              {measures(data.a, data.b, tr).map((m) => <TapeBar key={m.label} m={m} />)}
+              {[
+                { label: t.compare.rows.record, a: record(data.a.record), b: record(data.b.record) },
+                { label: t.compare.rows.stance, a: stance(data.a.stance), b: stance(data.b.stance) },
+                { label: t.compare.rows.division, a: div(data.a.division), b: div(data.b.division) },
+                { label: t.compare.rows.last5, a: <FormDots form={data.a.form} />, b: <FormDots form={data.b.form} /> },
+              ].map((r) => (
+                <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-t border-line py-2.5 sm:gap-3">
+                  <span className="text-right">{r.a}</span>
+                  <span className="w-14 text-center text-xs text-mute sm:w-28">{r.label}</span>
+                  <span>{r.b}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <Card title={t.compare.trajectories}>
             <div className="p-4">

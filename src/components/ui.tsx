@@ -85,7 +85,7 @@ export function Silhouette({ name, initials, size, className = "", tall = false 
 export function FormDots({ form }: { form: ("W" | "L" | "D" | "NC")[] }) {
   if (!form.length) return <span className="text-xs text-mute">—</span>;
   return (
-    <span className="inline-flex gap-1" aria-label={form.join(" ")}>
+    <span className="inline-flex gap-0.5 sm:gap-1" aria-label={form.join(" ")}>
       {form.map((r, i) => (
         <span
           key={i}
