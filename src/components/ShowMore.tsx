@@ -13,7 +13,7 @@ export function ShowMore({ children, limit, more, less, className = "" }: { chil
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="rounded-lg border border-line px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-mute hover:border-mute hover:text-white"
+            className="rounded-lg border border-line px-5 py-2.5 text-sm font-bold text-mute hover:border-mute hover:text-white"
           >
             {open ? `${less} ▴` : `${more.replace("{n}", String(items.length - limit))} ▾`}
           </button>

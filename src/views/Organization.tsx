@@ -36,7 +36,7 @@ export default function Organization({
   return (
     <div className="space-y-8">
       <section
-        className="flex flex-col gap-8 rounded-2xl border border-line bg-panel p-6 sm:p-8 lg:flex-row lg:items-center"
+        className="flex flex-col gap-8 pt-6 lg:flex-row lg:items-center"
         style={{ borderTopColor: o.color, borderTopWidth: 4 }}
       >
         <div className="min-w-0 flex-1">

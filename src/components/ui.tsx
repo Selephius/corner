@@ -111,14 +111,15 @@ export function Movement({ m, isNew = "NEW" }: { m: number | null; isNew?: strin
   );
 }
 
-export function Card({ title, href, more = "View all →", children, className = "" }: { title?: string; href?: string; more?: string; children: ReactNode; className?: string }) {
+export function Card({ title, href, more = "View all", children, className = "" }: { title?: string; href?: string; more?: string; children: ReactNode; className?: string }) {
+  // no box: the section sits on the page under a hairline, so a few blocks don't look like a pile of identical cards
   return (
-    <section className={`rounded-xl border border-line bg-panel ${className}`}>
+    <section className={`border-t border-line ${className}`}>
       {title && (
-        <header className="flex items-center justify-between border-b border-line px-5 py-3">
-          <h2 className="font-display text-xl uppercase tracking-wide">{title}</h2>
+        <header className="flex items-baseline justify-between gap-4 px-4 pb-2 pt-4 sm:px-5">
+          <h2 className="font-display text-2xl uppercase">{title}</h2>
           {href && (
-            <Link href={href} className="text-xs font-semibold uppercase tracking-wider text-mute hover:text-white">
+            <Link href={href} className="shrink-0 text-sm text-mute underline decoration-line underline-offset-4 hover:text-canvas">
               {more}
             </Link>
           )}

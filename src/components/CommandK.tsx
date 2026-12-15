@@ -123,7 +123,7 @@ export function CommandK() {
                     className={`flex w-full items-center justify-between px-5 py-2.5 text-left ${i === sel ? "bg-panel-2" : ""}`}
                   >
                     <span className="font-medium">{r.label}</span>
-                    <span className="text-xs uppercase tracking-wider text-mute">{r.sub}</span>
+                    <span className="text-xs text-mute">{r.sub}</span>
                   </button>
                 </li>
               ))}

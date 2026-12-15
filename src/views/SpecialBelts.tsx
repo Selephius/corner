@@ -151,7 +151,7 @@ export default function SpecialBelts({ locale }: { locale: Locale }) {
                 )}
                 {st && (
                   <details className="group mt-auto">
-                    <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-wider text-gold hover:underline">
+                    <summary className="cursor-pointer list-none text-sm font-semibold text-gold hover:underline">
                       {t.special.readStory} <span className="group-open:hidden">▾</span><span className="hidden group-open:inline">▴</span>
                     </summary>
                     <p className="mt-2 text-sm leading-relaxed text-white/85" lang={locale}>

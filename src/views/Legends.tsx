@@ -52,7 +52,7 @@ export default function Legends({ locale }: { locale: Locale }) {
                   <span className="text-mute">{ko} KO</span>
                   <span className="ml-auto text-right">
                     <span className="font-display text-2xl text-gold tabular">{Math.round(f.peak.rating)}</span>
-                    <span className="block text-[10px] uppercase tracking-wider text-mute">{t.common.peak}</span>
+                    <span className="block text-[11px] text-mute">{t.common.peak}</span>
                   </span>
                 </div>
                 {worldTitles > 0 && <div className="mt-1 text-xs text-mute">{plural(t.legends.titles, worldTitles)}</div>}

@@ -15,18 +15,18 @@ function Event({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
   const { t, plural } = i18n(locale);
   const [main, ...rest] = e.bouts;
   return (
-    <section data-fight-date={e.date} className="overflow-hidden rounded-xl border border-line bg-panel">
-      <header className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
+    <section data-fight-date={e.date} className="border-t border-line">
+      <header className="flex items-center gap-3 px-4 pt-4 sm:px-5">
         <DateBadge iso={e.date} locale={locale} />
         <div className="min-w-0">
           <div className="truncate font-semibold">{place(e.place, locale)}</div>
-          {e.tv && <div className="text-xs text-mute">📺 {e.tv}</div>}
+          {e.tv && <div className="text-xs text-mute">{e.tv}</div>}
         </div>
       </header>
       <FightLine b={main} locale={locale} big />
       {rest.length > 0 && (
         <details className="group border-t border-line" open={rest.length <= 2}>
-          <summary className="cursor-pointer list-none px-4 py-2 text-xs font-semibold uppercase tracking-wider text-mute hover:text-white sm:px-5">
+          <summary className="cursor-pointer list-none px-4 py-2 text-xs font-semibold text-mute hover:text-white sm:px-5">
             <span className="group-open:hidden">▸ </span><span className="hidden group-open:inline">▾ </span>
             {plural(t.upcoming.undercard, rest.length)}
           </summary>
@@ -62,7 +62,7 @@ export default function Upcoming({ locale }: { locale: Locale }) {
       ))}
       <p className="text-xs text-mute">
         {t.upcoming.sourceNote}{" "}
-        <a href={UPCOMING_SOURCE} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">ESPN ↗</a>
+        <a href={UPCOMING_SOURCE} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">ESPN</a>
       </p>
     </div>
   );

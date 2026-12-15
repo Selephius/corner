@@ -33,7 +33,7 @@ export default function Organizations({ locale }: { locale: Locale }) {
                 {info?.note ? ` (${info.note})` : ""}
               </div>
               <p className="mt-3 text-sm text-zinc-300">{info?.notes}</p>
-              <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-mute group-hover:text-white">{plural(t.orgs.held, held)}</div>
+              <div className="mt-4 text-xs font-semibold text-mute group-hover:text-white">{plural(t.orgs.held, held)}</div>
             </Link>
           );
         })}
@@ -57,7 +57,7 @@ export default function Organizations({ locale }: { locale: Locale }) {
       <Card title={t.orgs.byDivision}>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wider text-mute">
+            <thead className="text-xs text-mute">
               <tr>
                 <th className="px-5 py-3 font-semibold">{t.orgs.division}</th>
                 {ORGANIZATIONS.map((o) => (

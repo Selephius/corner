@@ -13,6 +13,10 @@ and do not run commands themselves.
   when work is ready. Don't open pull requests unless asked.
 - Before starting, `git fetch` and merge `origin/main`: the weekly data bot and the owner (via the GitHub web UI)
   both commit to `main`.
+- Every push to a non-`main` branch is built by Cloudflare Workers Builds as a preview (not live):
+  `https://<branch-with-dashes>-corner.selephius12.workers.dev`, e.g. `claude/more-photos` →
+  https://claude-more-photos-corner.selephius12.workers.dev (ready a few minutes after the push). Send the owner this
+  link to look before merging.
 - Pushing `main` deploys automatically: GitHub Pages (https://selephius.github.io/corner/, base path `/corner`)
   and Cloudflare Workers (https://corner.selephius12.workers.dev/, a few minutes later).
 - Commit everything you change; leave no untracked files. Never put model names in commits or code.
@@ -35,6 +39,16 @@ and do not run commands themselves.
   key must exist in all four files (TypeScript enforces it). New UI text = all four languages.
 - **Keep it clean**: the owner does not want visitors overwhelmed. Short lists with "Zobrazit další" (`ShowMore`),
   long text behind `<details>`, no statistics jargon (no ±RD), compact on phones.
+
+## Look ("fight poster" direction, agreed with the owner)
+
+- Colours in `src/app/globals.css`: arena blue background (`ink`), ring-canvas text (`canvas`); red (`blood`) and
+  blue (`corner-blue`) mean the two corners (first-named fighter / opponent) — use them for that, not as decoration;
+  gold for titles. Organisation colours (WBA/WBC/IBF/WBO) stay their own.
+- Type: Anton for headings and big numbers, Archivo for text. No tracked ALL-CAPS labels, no arrows after links.
+- Sections sit on the page under a hairline (`Card` in `ui.tsx`, `Section` on the home page), not in boxes.
+  Boxes only for real objects with a picture (belts, legends, organisations).
+- Home opens with the next main event as a poster (`MainEvent.tsx`); keep it compact.
 
 ## Data and automation
 

@@ -26,7 +26,7 @@ const cs: Messages = {
     showLess: "Zobrazit méně",
     allDivisions: "Všechny váhy",
     division: "Váha",
-    viewAll: "Zobrazit vše →",
+    viewAll: "Zobrazit vše",
     vs: "vs",
     peak: "vrchol",
     isNew: "NOVÝ",
@@ -77,6 +77,8 @@ const cs: Messages = {
     moversNote: "Změna ratingu za posledních 12 měsíců.",
     wanted: "Nejžádanější zápasy",
     champions: "Top šampioni",
+    mainEvent: "Hlavní zápas",
+    compareThem: "Porovnat boxery",
     legends: "Legendy",
   },
   rankings: {
@@ -198,7 +200,7 @@ const cs: Messages = {
     title: "Čtyři pásy",
     intro: "CORNER. uznává čtyři hlavní boxerské organizace. Kdo drží všechny čtyři pásy, je absolutní šampion.",
     founded: "Založeno {year}",
-    held: { one: "{n} šampion v datech →", few: "{n} šampioni v datech →", many: "{n} šampionu v datech →", other: "{n} šampionů v datech →" },
+    held: { one: "{n} šampion v datech", few: "{n} šampioni v datech", many: "{n} šampionu v datech", other: "{n} šampionů v datech" },
     byDivision: "Šampioni podle kategorií",
     division: "Kategorie",
     vacantNote: "„—“ = neobsazeno. Šampioni podle seznamu současných mistrů světa na Wikipedii.",
@@ -223,7 +225,7 @@ const cs: Messages = {
     title: "Nejžádanější zápasy",
     intro:
       "Zápasy, které se ještě nekonaly — a které fanoušci chtějí vidět. Seřazeno podle popularity obou boxerů, jejich ratingu, vyrovnanosti a toho, co je v sázce. Hypotetické dvojice, ne ohlášené zápasy.",
-    tale: "Porovnání →",
+    tale: "Porovnání",
     none: "Na této úrovni hvězd nejsou žádné zápasy.",
     tags: {
       "Undisputed on the line": "O absolutního šampiona",
