@@ -2,6 +2,8 @@ import Link from "@/components/Link";
 import { Avatar, Belts, flag, record } from "@/components/ui";
 import type { UpcomingBout, UpcomingSide } from "@/lib/upcoming";
 import { fmt, i18n, type Locale } from "@/i18n";
+import { outcomeLabel } from "@/components/Prediction";
+import { predictFight } from "@/lib/predict";
 
 function Side({ s, locale, right = false, big }: { s: UpcomingSide; locale: Locale; right?: boolean; big: boolean }) {
   const { t, href } = i18n(locale);
@@ -45,8 +47,20 @@ export function stakes(b: UpcomingBout, locale: Locale) {
 
 /** One bout: both fighters, belts on the line and the rating model's pick. */
 export function FightLine({ b, locale, big = false, flush = false }: { b: UpcomingBout; locale: Locale; big?: boolean; flush?: boolean }) {
-  const { t } = i18n(locale);
+  const { t, href } = i18n(locale);
   const pct = b.pA === null ? null : Math.round(b.pA * 100);
+  const fa = b.a.fighter, fb = b.b.fighter;
+  // the model's call in a few words, with a link to the full preview on the compare page
+  const pred = fa && fb ? predictFight(fa, fb, b.rounds) : null;
+  const pick = pred && fa && fb ? outcomeLabel(pred.likely, { a: fa.name, b: fb.name }, t) : null;
+  const pickLine = pick && fa && fb && (
+    <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${big ? "mt-2 text-sm" : "mt-1 text-xs"}`}>
+      <span className="font-semibold">{fmt(t.predict.pick, { text: pick })}{!big && pred && <span className="font-normal text-mute"> ({Math.round(pred.outcomes[pred.likely] * 100)} %)</span>}</span>
+      <Link href={href(`/compare?a=${fa.slug}&b=${fb.slug}`)} className="text-mute underline decoration-line underline-offset-4 hover:text-canvas">
+        {t.predict.preview}
+      </Link>
+    </div>
+  );
   return (
     <div className={flush ? "py-4" : big ? "px-4 py-4 sm:px-5" : "px-4 py-2.5 sm:px-5"}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mute">
@@ -71,11 +85,7 @@ export function FightLine({ b, locale, big = false, flush = false }: { b: Upcomi
           </div>
         </div>
       )}
-      {pct !== null && !big && (
-        <div className="mt-1 text-[11px] text-mute tabular">
-          {t.upcoming.pick}: {pct >= 50 ? `${b.a.fighter!.name.split(" ").at(-1)} ${pct} %` : `${b.b.fighter!.name.split(" ").at(-1)} ${100 - pct} %`}
-        </div>
-      )}
+      {pickLine}
     </div>
   );
 }

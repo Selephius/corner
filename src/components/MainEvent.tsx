@@ -1,5 +1,6 @@
 import Link from "@/components/Link";
-import { Belts, asset, flag, record } from "@/components/ui";
+import { Belts, record } from "@/components/ui";
+import { PosterCorner } from "@/components/PosterCorner";
 import { stakes } from "@/components/FightCard";
 import type { UpcomingEvent, UpcomingSide } from "@/lib/upcoming";
 import { place } from "@/lib/places";
@@ -13,42 +14,18 @@ import { i18n, type Locale } from "@/i18n";
 function Corner({ s, side, locale }: { s: UpcomingSide; side: "red" | "blue"; locale: Locale }) {
   const { t, href } = i18n(locale);
   const f = s.fighter;
-  const name = f?.name ?? s.name;
-  const parts = name.split(" ");
-  const last = parts.length > 1 ? parts.slice(-1)[0] : name;
-  const first = parts.length > 1 ? parts.slice(0, -1).join(" ") : "";
-  const red = side === "red";
-  const body = (
-    <>
-      {f?.image?.src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={asset(f.image.src)}
-          alt=""
-          className={`absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)] lg:w-[46%] ${red ? "lg:[mask-image:linear-gradient(to_right,black_55%,transparent)]" : "lg:left-auto lg:right-0 lg:[mask-image:linear-gradient(to_left,black_55%,transparent)]"}`}
-        />
-      ) : (
-        // no free photo of this fighter: their initial stands in, like a poster printed without a picture
-        <span aria-hidden className={`absolute top-2 font-display text-[8rem] leading-none text-canvas/[0.06] sm:text-[12rem] ${red ? "left-4" : "right-4"}`}>
-          {last[0]}
-        </span>
-      )}
-      {/* the corner's colour rises from the floor of the poster */}
-      <div className={`absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t ${red ? "from-blood/35" : "from-corner-blue/35"} to-transparent`} />
-      <div className={`relative flex h-full flex-col justify-end p-4 sm:p-5 md:px-8 md:py-6 ${red ? "items-start text-left lg:items-end lg:pr-16 lg:text-right" : "items-end text-right lg:items-start lg:pl-16 lg:text-left"}`}>
-        {first && <span className="text-sm font-semibold sm:text-lg">{first}</span>}
-        <span className="font-display text-3xl uppercase leading-[0.9] [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">{last}</span>
-        {f && (
-          <span className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm tabular ${red ? "lg:justify-end" : "justify-end lg:justify-start"}`}>
-            {flag(f.country)} {record(f.record)}
-            {f.titles.length > 0 && <span className="hidden sm:inline-block"><Belts titles={f.titles} undisputed={t.common.undisputed} /></span>}
-          </span>
-        )}
-      </div>
-    </>
+  return (
+    <PosterCorner
+      name={f?.name ?? s.name}
+      image={f?.image?.src}
+      country={f?.country}
+      rec={f ? record(f.record) : null}
+      titles={f?.titles}
+      undisputed={t.common.undisputed}
+      side={side}
+      href={f ? href(`/fighters/${f.slug}`) : undefined}
+    />
   );
-  const cls = "group relative block min-h-[13rem] overflow-hidden sm:min-h-[16rem] lg:min-h-[18rem]";
-  return f ? <Link href={href(`/fighters/${f.slug}`)} className={cls} aria-label={name}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {

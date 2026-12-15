@@ -186,6 +186,8 @@ interface Ev {
   stub: { name: string; wikiUrl: string | null };
 }
 
+const accuracy = { n: 0, hits: 0, clearN: 0, clearHits: 0 };
+
 function build() {
   const seedBySlug = new Map<string, SeedFighter>(FIGHTERS.map((f) => [f.slug, f]));
   const slugs = [...new Set([...FIGHTERS.map((f) => f.slug), ...Object.keys(WIKI.fighters)])];
@@ -268,6 +270,17 @@ function build() {
 
     const A0 = state.get(ev.a)!;
     const priorA = count.get(ev.a) ?? 0;
+    // honest test of the model: before each decided bout between two tracked fighters with some history,
+    // did the rating favourite (from ratings BEFORE the bout) win?
+    if (ev.b && priorA >= 3 && (count.get(ev.b) ?? 0) >= 3 && (bw.result === "W" || bw.result === "L")) {
+      const p = winProbability(A0, state.get(ev.b)!);
+      if (p !== 0.5) {
+        const hit = (p > 0.5) === (bw.result === "W");
+        accuracy.n++;
+        accuracy.hits += hit ? 1 : 0;
+        if (Math.max(p, 1 - p) >= 0.65) (accuracy.clearN++, (accuracy.clearHits += hit ? 1 : 0));
+      }
+    }
     const B0: RatingState = ev.b ? state.get(ev.b)! : { rating: stubRating(priorA, bw.notes, bw.rounds), rd: STUB_RD, vol: 0.06 };
     const outcome = bw.result === "W" ? "A" : bw.result === "L" ? "B" : bw.result === "D" ? "Draw" : "NC";
     const out = rateBout({
@@ -396,6 +409,12 @@ function build() {
 }
 
 const DB = build();
+
+/** How often the rating favourite won past fights (see the test in build()); "clear" = favourite at 65 % or more. */
+export function getModelAccuracy() {
+  const pct = (h: number, n: number) => (n ? Math.round((100 * h) / n) : 0);
+  return { n: accuracy.n, pct: pct(accuracy.hits, accuracy.n), clearN: accuracy.clearN, clearPct: pct(accuracy.clearHits, accuracy.clearN) };
+}
 
 // ───────────────────────────────────────── queries
 export const getFighters = () => DB.fighters;
