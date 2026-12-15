@@ -26,7 +26,7 @@ const en = {
     showLess: "Show less",
     allDivisions: "All divisions",
     division: "Division",
-    viewAll: "View all →",
+    viewAll: "View all",
     vs: "vs",
     peak: "peak",
     isNew: "NEW",
@@ -77,6 +77,8 @@ const en = {
     moversNote: "Rating change over the last 12 months.",
     wanted: "Most wanted fights",
     champions: "Top champions",
+    mainEvent: "Main event",
+    compareThem: "Compare the fighters",
     legends: "Legends",
   },
   rankings: {

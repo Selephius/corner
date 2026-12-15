@@ -44,12 +44,12 @@ export function stakes(b: UpcomingBout, locale: Locale) {
 }
 
 /** One bout: both fighters, belts on the line and the rating model's pick. */
-export function FightLine({ b, locale, big = false }: { b: UpcomingBout; locale: Locale; big?: boolean }) {
+export function FightLine({ b, locale, big = false, flush = false }: { b: UpcomingBout; locale: Locale; big?: boolean; flush?: boolean }) {
   const { t } = i18n(locale);
   const pct = b.pA === null ? null : Math.round(b.pA * 100);
   return (
-    <div className={big ? "px-4 py-4 sm:px-5" : "px-4 py-2.5 sm:px-5"}>
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-wider text-mute">
+    <div className={flush ? "py-4" : big ? "px-4 py-4 sm:px-5" : "px-4 py-2.5 sm:px-5"}>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mute">
         {b.title && <Belts titles={b.belts} undisputed={t.common.undisputed} />}
         <span>{stakes(b, locale)}</span>
       </div>
@@ -62,12 +62,12 @@ export function FightLine({ b, locale, big = false }: { b: UpcomingBout; locale:
         <div className="mt-3" title={t.upcoming.pickNote}>
           <div className="flex justify-between text-xs font-semibold tabular">
             <span className={pct >= 50 ? "text-white" : "text-mute"}>{pct} %</span>
-            <span className="text-[10px] font-normal uppercase tracking-wider text-mute">{t.upcoming.pick}</span>
+            <span className="text-[11px] font-normal text-mute">{t.upcoming.pick}</span>
             <span className={pct < 50 ? "text-white" : "text-mute"}>{100 - pct} %</span>
           </div>
           <div className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-line">
             <div className="bg-blood" style={{ width: `${pct}%` }} />
-            <div className="ml-auto bg-sky-500" style={{ width: `${100 - pct}%` }} />
+            <div className="ml-auto bg-corner-blue" style={{ width: `${100 - pct}%` }} />
           </div>
         </div>
       )}

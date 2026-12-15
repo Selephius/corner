@@ -26,7 +26,7 @@ const pl: Messages = {
     showLess: "Pokaż mniej",
     allDivisions: "Wszystkie kategorie",
     division: "Kategoria",
-    viewAll: "Zobacz wszystko →",
+    viewAll: "Zobacz wszystko",
     vs: "vs",
     peak: "szczyt",
     isNew: "NOWY",
@@ -77,6 +77,8 @@ const pl: Messages = {
     moversNote: "Zmiana ratingu w ostatnich 12 miesiącach.",
     wanted: "Najbardziej wyczekiwane walki",
     champions: "Najlepsi mistrzowie",
+    mainEvent: "Walka wieczoru",
+    compareThem: "Porównaj zawodników",
     legends: "Legendy",
   },
   rankings: {

@@ -1,6 +1,6 @@
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Anton, Archivo } from "next/font/google";
 import Link from "@/components/Link";
 import { Logo } from "@/components/Logo";
 import { NavLink } from "@/components/NavLink";
@@ -13,13 +13,14 @@ import { i18n, LOCALE_META, type Locale } from "@/i18n";
 
 // Anton covers Latin incl. Czech, Polish and German letters.
 const anton = Anton({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-anton" });
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
+// Archivo: a grotesque with narrow widths, close to fight-night print; the width axis is used for small labels
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // use the full screen on phones with a notch; content is padded with safe-area insets
-  themeColor: "#0b0b0d",
+  themeColor: "#0f1422",
   colorScheme: "dark",
 };
 
@@ -46,7 +47,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     { href: "/compare", label: t.nav.compare },
   ];
   return (
-    <html lang={locale} className={`${anton.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${anton.variable} ${archivo.variable}`}>
       <body className="min-h-screen">
         <LocaleProvider locale={locale}>
           <a href="#main" className="skip-link">

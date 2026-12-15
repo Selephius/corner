@@ -26,7 +26,7 @@ const de: Messages = {
     showLess: "Weniger anzeigen",
     allDivisions: "Alle Gewichtsklassen",
     division: "Gewichtsklasse",
-    viewAll: "Alle ansehen →",
+    viewAll: "Alle ansehen",
     vs: "vs",
     peak: "Spitze",
     isNew: "NEU",
@@ -77,6 +77,8 @@ const de: Messages = {
     moversNote: "Rating-Veränderung in den letzten 12 Monaten.",
     wanted: "Meistgewünschte Kämpfe",
     champions: "Top-Weltmeister",
+    mainEvent: "Hauptkampf",
+    compareThem: "Boxer vergleichen",
     legends: "Legenden",
   },
   rankings: {

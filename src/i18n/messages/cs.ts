@@ -26,7 +26,7 @@ const cs: Messages = {
     showLess: "Zobrazit méně",
     allDivisions: "Všechny váhy",
     division: "Váha",
-    viewAll: "Zobrazit vše →",
+    viewAll: "Zobrazit vše",
     vs: "vs",
     peak: "vrchol",
     isNew: "NOVÝ",
@@ -77,6 +77,8 @@ const cs: Messages = {
     moversNote: "Změna ratingu za posledních 12 měsíců.",
     wanted: "Nejžádanější zápasy",
     champions: "Top šampioni",
+    mainEvent: "Hlavní zápas",
+    compareThem: "Porovnat boxery",
     legends: "Legendy",
   },
   rankings: {

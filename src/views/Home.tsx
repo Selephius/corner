@@ -1,8 +1,9 @@
 import Link from "@/components/Link";
-import { Avatar, Belts, Card, FormDots, Movement, Stars, flag, record } from "@/components/ui";
+import { Avatar, Belts, FormDots, Movement, Stars, flag, record } from "@/components/ui";
 import { getChampions, getDreamFights, getRankings } from "@/lib/data";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { HidePast } from "@/components/HidePast";
+import { MainEvent } from "@/components/MainEvent";
 import { getUpcoming } from "@/lib/upcoming";
 import { place } from "@/lib/places";
 import { i18n, type Locale } from "@/i18n";
@@ -20,96 +21,98 @@ export default function Home({ locale }: { locale: Locale }) {
     .sort((a, b) => b.titles.length - a.titles.length || b.rating - a.rating)
     .slice(0, 8);
 
-  return (
-    <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-ink px-6 py-12 md:px-12">
-        <div className="absolute -right-10 -top-10 h-72 w-72 rounded-full bg-blood/20 blur-3xl" />
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blood">{t.home.kicker}</p>
-        <h1 className="mt-3 max-w-3xl font-display text-5xl uppercase leading-[0.95] md:text-7xl">
-          {t.home.h1a} <span className="rgb-split">{t.home.h1b}</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-mute">{t.home.intro}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={href("/rankings/p4p")} className="rounded-lg bg-blood px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm uppercase tracking-wider hover:bg-red-500">
-            {t.home.ctaP4p}
-          </Link>
-          <Link href={href("/upcoming")} className="rounded-lg border border-line px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm uppercase tracking-wider hover:border-mute">
-            {t.home.ctaUpcoming}
-          </Link>
-          <Link href={href("/compare")} className="rounded-lg border border-line px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm uppercase tracking-wider hover:border-mute">
-            {t.home.ctaH2H}
-          </Link>
-        </div>
-      </section>
+  // the poster: the next main event with both fighters rated, photos preferred; spares follow in case it passes before the next build
+  const posterPool = upcoming.filter((e) => e.bouts[0].a.fighter && e.bouts[0].b.fighter);
+  const withPhotos = posterPool.filter((e) => e.bouts[0].a.fighter?.image && e.bouts[0].b.fighter?.image);
+  const posters = (withPhotos.length ? withPhotos : posterPool).slice(0, 3);
+  // the fight on the poster is not repeated in the list below it
+  const list = upcoming.filter((e) => e !== posters[0]);
 
-      {upcoming.length > 0 && (
-        <Card title={t.home.upcoming} href={href("/upcoming")} more={t.common.viewAll}>
-          <HidePast />
-          <div data-fight-max={4} className="grid gap-px bg-line md:grid-cols-2">
-            {upcoming.map((e, i) => (
-              <div key={e.date + e.place} data-fight-date={e.date} hidden={i >= 4} className="bg-panel">
-                <div className="flex items-center gap-3 px-4 pt-4 sm:px-5">
+  return (
+    <div className="space-y-14">
+      <HidePast />
+      <header className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-10">
+        <h1 className="font-display text-4xl uppercase leading-[0.95] sm:text-5xl">
+          {t.home.h1a} {t.home.h1b}
+        </h1>
+        <p className="max-w-md text-mute md:text-right">{t.home.intro}</p>
+      </header>
+
+      {posters.length > 0 && (
+        <div data-fight-max={1} className="-mt-6">
+          {posters.map((e, i) => (
+            <div key={e.date + e.place} hidden={i > 0} data-fight-date={e.date}>
+              <MainEvent e={e} locale={locale} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {list.length > 0 && (
+        <Section title={t.home.upcoming} href={href("/upcoming")} more={t.common.viewAll}>
+          <div data-fight-max={4} className="grid gap-x-10 md:grid-cols-2">
+            {list.map((e, i) => (
+              <div key={e.date + e.place} data-fight-date={e.date} hidden={i >= 4} className="border-t border-line py-2">
+                <div className="flex items-center gap-3 pt-3">
                   <DateBadge iso={e.date} locale={locale} />
                   <div className="min-w-0 text-sm">
                     <div className="truncate font-semibold">{place(e.place, locale)}</div>
-                    {e.tv && <div className="text-xs text-mute">📺 {e.tv}</div>}
+                    {e.tv && <div className="text-xs text-mute">{e.tv}</div>}
                   </div>
                 </div>
-                <FightLine b={e.bouts[0]} locale={locale} big />
+                <FightLine b={e.bouts[0]} locale={locale} big flush />
               </div>
             ))}
           </div>
-        </Card>
+        </Section>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-3">
-        <Card title={t.home.p4p} href={href("/rankings/p4p")} more={t.common.viewAll} className="lg:col-span-2">
+      <div className="grid gap-14 lg:grid-cols-3 lg:gap-10">
+        <Section title={t.home.p4p} href={href("/rankings/p4p")} more={t.common.viewAll} className="lg:col-span-2">
           <ol>
             {p4p.map(({ rank, movement, fighter: f }) => (
-              <li key={f.slug} className="flex items-center gap-3 border-t border-line px-4 py-3 first:border-t-0 hover:bg-panel-2 sm:gap-4 sm:px-5">
-                <span className="w-5 font-display text-xl tabular sm:w-7 sm:text-2xl">{rank}</span>
+              <li key={f.slug} className="flex items-center gap-3 border-t border-line py-3 sm:gap-4">
+                <span className="w-6 font-display text-2xl tabular sm:w-8 sm:text-3xl">{rank}</span>
                 <span className="hidden w-10 sm:block"><Movement m={movement} isNew={t.common.isNew} /></span>
                 <Avatar name={f.name} image={f.image?.src} size={40} />
                 <Link href={href(`/fighters/${f.slug}`)} className="min-w-0 flex-1 hover:text-blood">
                   <span className="block truncate font-semibold">{flag(f.country)} {f.name}</span>
-                  <span className="block truncate text-xs text-mute">{div(f.division)} · {record(f.record)}</span>
+                  <span className="block truncate text-xs text-mute">{div(f.division)}, {record(f.record)}</span>
                 </Link>
                 <span className="hidden sm:block"><FormDots form={f.form} /></span>
-                <span className="w-11 text-right font-display text-lg tabular sm:w-14 sm:text-xl">{Math.round(f.rating)}</span>
+                <span className="w-12 text-right font-display text-xl tabular sm:w-16 sm:text-2xl">{Math.round(f.rating)}</span>
               </li>
             ))}
           </ol>
-        </Card>
+        </Section>
 
-        <div className="space-y-10">
-          <Card title={t.home.wanted} href={href("/matchups")} more={t.common.viewAll}>
-            <ul>
-              {dream.map((u) => (
-                <li key={u.id} className="border-t border-line first:border-t-0">
-                  <Link href={href(`/compare?a=${u.a.slug}&b=${u.b.slug}`)} className="block px-5 py-3 hover:bg-panel-2">
-                    <div className="flex items-center justify-between gap-2 text-xs text-mute">
-                      <span className="truncate">{u.divisions.map(div).join(" / ")}</span>
-                      <Stars n={u.stars} label={t.common.stars.replace("{n}", String(u.stars))} />
-                    </div>
-                    <div className="mt-1.5 flex items-center gap-2 font-semibold">
-                      <Avatar name={u.a.name} image={u.a.image?.src} size={28} />
-                      {u.a.name.split(" ").at(-1)} <span className="text-mute">{t.common.vs}</span> {u.b.name.split(" ").at(-1)}
-                      <Avatar name={u.b.name} image={u.b.image?.src} size={28} />
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </div>
+        <Section title={t.home.wanted} href={href("/matchups")} more={t.common.viewAll}>
+          <ul>
+            {dream.map((u) => (
+              <li key={u.id} className="border-t border-line">
+                <Link href={href(`/compare?a=${u.a.slug}&b=${u.b.slug}`)} className="block py-3 hover:text-blood">
+                  <div className="flex items-center justify-between gap-2 text-xs text-mute">
+                    <span className="truncate">{u.divisions.map(div).join(" / ")}</span>
+                    <Stars n={u.stars} label={t.common.stars.replace("{n}", String(u.stars))} />
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2 font-semibold">
+                    <Avatar name={u.a.name} image={u.a.image?.src} size={28} />
+                    {u.a.name.split(" ").at(-1)} <span className="text-mute">{t.common.vs}</span> {u.b.name.split(" ").at(-1)}
+                    <Avatar name={u.b.name} image={u.b.image?.src} size={28} />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
       </div>
 
-      <Card title={t.home.champions} href={href("/organizations")} more={t.common.viewAll}>
-        <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
+      <Section title={t.home.champions} href={href("/organizations")} more={t.common.viewAll}>
+        <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-4">
           {champs.map((f) => (
-            <Link key={f.slug} href={href(`/fighters/${f.slug}`)} className="min-w-0 bg-panel p-3 hover:bg-panel-2 sm:p-4">
-              <div className="truncate text-[10px] uppercase tracking-wider text-mute sm:text-xs">{div(f.division)}</div>
-              <div className="mt-2 flex min-w-0 items-center gap-2 text-sm font-semibold sm:text-base">
+            <Link key={f.slug} href={href(`/fighters/${f.slug}`)} className="group min-w-0 border-t border-line py-4">
+              <div className="truncate text-xs text-mute">{div(f.division)}</div>
+              <div className="mt-2 flex min-w-0 items-center gap-2 text-sm font-semibold group-hover:text-blood sm:text-base">
                 <Avatar name={f.name} image={f.image?.src} size={32} className="shrink-0" />
                 <span className="min-w-0 leading-tight">{flag(f.country)} {f.name}</span>
               </div>
@@ -117,8 +120,22 @@ export default function Home({ locale }: { locale: Locale }) {
             </Link>
           ))}
         </div>
-      </Card>
-
+      </Section>
     </div>
+  );
+}
+
+/** A home-page block without a box: the title and its link sit on the page, rows are divided by hairlines. */
+function Section({ title, href, more, className = "", children }: { title: string; href: string; more: string; className?: string; children: React.ReactNode }) {
+  return (
+    <section className={className}>
+      <header className="mb-1 flex items-baseline justify-between gap-4">
+        <h2 className="font-display text-2xl uppercase sm:text-3xl">{title}</h2>
+        <Link href={href} className="shrink-0 text-sm text-mute underline decoration-line underline-offset-4 hover:text-canvas">
+          {more}
+        </Link>
+      </header>
+      {children}
+    </section>
   );
 }

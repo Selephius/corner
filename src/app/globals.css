@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0b0d;
-  --color-panel: #141417;
-  --color-panel-2: #1b1b20;
-  --color-line: #26262c;
-  --color-mute: #8b8b96;
-  --color-blood: #e5262d;
-  --color-gold: #d4a72c;
+  /* the arena before the lights go up: deep blue, not black */
+  --color-ink: #0f1422;
+  --color-panel: #161c2d;
+  --color-panel-2: #1d2438;
+  --color-line: #2a3247;
+  --color-mute: #8e97ad;
+  --color-canvas: #eceef2; /* ring canvas: the text colour */
+  /* the two corners carry meaning everywhere: red = first-named fighter, blue = the opponent */
+  --color-blood: #e0313b;
+  --color-corner-blue: #2f7beb;
+  --color-gold: #e3b341;
   --color-win: #22c55e;
   --color-loss: #ef4444;
   --color-draw: #9ca3af;
   --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-html { background: var(--color-ink); color: #f4f4f5; }
+html { background: var(--color-ink); color: var(--color-canvas); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* RGB-split look from the CORNER. logo */

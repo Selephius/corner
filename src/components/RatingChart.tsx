@@ -68,7 +68,7 @@ export function RatingChart({ series, height = 300 }: { series: Series[]; height
                 const p = props.payload;
                 if (!p?.opponent) return <g key={props.index} />;
                 const c = p.result === "W" ? "#22c55e" : p.result === "L" ? "#ef4444" : "#9ca3af";
-                return <circle key={props.index} cx={props.cx} cy={props.cy} r={4.5} fill={c} stroke="#0b0b0d" strokeWidth={2} />;
+                return <circle key={props.index} cx={props.cx} cy={props.cy} r={4.5} fill={c} stroke="#161c2d" strokeWidth={2} />;
               }}
               activeDot={{ r: 6 }}
               isAnimationActive={false}
