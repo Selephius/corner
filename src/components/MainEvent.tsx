@@ -25,21 +25,21 @@ function Corner({ s, side, locale }: { s: UpcomingSide; side: "red" | "blue"; lo
         <img
           src={asset(f.image.src)}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)]"
+          className={`absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)] lg:w-[46%] ${red ? "lg:[mask-image:linear-gradient(to_right,black_55%,transparent)]" : "lg:left-auto lg:right-0 lg:[mask-image:linear-gradient(to_left,black_55%,transparent)]"}`}
         />
       ) : (
         // no free photo of this fighter: their initial stands in, like a poster printed without a picture
-        <span aria-hidden className={`absolute top-2 font-display text-[11rem] leading-none text-canvas/[0.06] sm:text-[18rem] ${red ? "left-4" : "right-4"}`}>
+        <span aria-hidden className={`absolute top-2 font-display text-[8rem] leading-none text-canvas/[0.06] sm:text-[12rem] ${red ? "left-4" : "right-4"}`}>
           {last[0]}
         </span>
       )}
       {/* the corner's colour rises from the floor of the poster */}
       <div className={`absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t ${red ? "from-blood/35" : "from-corner-blue/35"} to-transparent`} />
-      <div className={`relative flex h-full flex-col justify-end p-4 sm:p-6 md:p-8 ${red ? "items-start text-left" : "items-end text-right"}`}>
+      <div className={`relative flex h-full flex-col justify-end p-4 sm:p-5 md:px-8 md:py-6 ${red ? "items-start text-left lg:items-end lg:pr-16 lg:text-right" : "items-end text-right lg:items-start lg:pl-16 lg:text-left"}`}>
         {first && <span className="text-sm font-semibold sm:text-lg">{first}</span>}
-        <span className="font-display text-4xl uppercase leading-[0.9] [overflow-wrap:anywhere] sm:text-6xl lg:text-7xl">{last}</span>
+        <span className="font-display text-3xl uppercase leading-[0.9] [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">{last}</span>
         {f && (
-          <span className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm tabular ${red ? "" : "justify-end"}`}>
+          <span className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm tabular ${red ? "lg:justify-end" : "justify-end lg:justify-start"}`}>
             {flag(f.country)} {record(f.record)}
             {f.titles.length > 0 && <span className="hidden sm:inline-block"><Belts titles={f.titles} undisputed={t.common.undisputed} /></span>}
           </span>
@@ -47,7 +47,7 @@ function Corner({ s, side, locale }: { s: UpcomingSide; side: "red" | "blue"; lo
       </div>
     </>
   );
-  const cls = "group relative block min-h-[20rem] overflow-hidden sm:min-h-[24rem] lg:min-h-[28rem]";
+  const cls = "group relative block min-h-[13rem] overflow-hidden sm:min-h-[16rem] lg:min-h-[18rem]";
   return f ? <Link href={href(`/fighters/${f.slug}`)} className={cls} aria-label={name}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
@@ -61,13 +61,13 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
       <div className="relative grid grid-cols-2">
         <Corner s={b.a} side="red" locale={locale} />
         <Corner s={b.b} side="blue" locale={locale} />
-        <span aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 font-display text-3xl text-canvas/80 sm:text-5xl">
+        <span aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 font-display text-2xl text-canvas/80 sm:text-4xl">
           {t.common.vs}
         </span>
       </div>
 
-      <div className="flex flex-col items-center gap-2 px-4 py-5 text-center sm:px-8">
-        <p className="font-display text-2xl uppercase leading-none sm:text-3xl">{when}</p>
+      <div className="flex flex-col items-center gap-1.5 px-4 py-3 text-center sm:px-8 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-5">
+        <p className="font-display text-xl uppercase leading-none sm:text-2xl">{when}</p>
         <p className="text-sm text-mute">
           {place(e.place, locale)}
           {e.tv && <> · {e.tv}</>}
@@ -77,7 +77,7 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
           <span>{stakes(b, locale)}</span>
         </p>
         {b.a.fighter && b.b.fighter && (
-          <Link href={href(`/compare?a=${b.a.fighter.slug}&b=${b.b.fighter.slug}`)} className="mt-1 text-sm font-semibold underline decoration-line underline-offset-4 hover:decoration-canvas">
+          <Link href={href(`/compare?a=${b.a.fighter.slug}&b=${b.b.fighter.slug}`)} className="text-sm font-semibold underline decoration-line underline-offset-4 hover:decoration-canvas">
             {t.home.compareThem}
           </Link>
         )}
@@ -87,11 +87,11 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
       {pct !== null && (
         <div title={t.upcoming.pickNote}>
           <div className="flex items-baseline justify-between px-4 pb-1.5 text-sm tabular sm:px-8">
-            <span className="font-display text-2xl">{pct} %</span>
+            <span className="font-display text-xl">{pct} %</span>
             <span className="text-xs text-mute">{t.upcoming.pick}</span>
-            <span className="font-display text-2xl">{100 - pct} %</span>
+            <span className="font-display text-xl">{100 - pct} %</span>
           </div>
-          <div className="flex h-2.5">
+          <div className="flex h-2">
             <div className="bg-blood" style={{ width: `${pct}%` }} />
             <div className="flex-1 bg-corner-blue" />
           </div>
