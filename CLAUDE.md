@@ -13,6 +13,10 @@ and do not run commands themselves.
   when work is ready. Don't open pull requests unless asked.
 - Before starting, `git fetch` and merge `origin/main`: the weekly data bot and the owner (via the GitHub web UI)
   both commit to `main`.
+- Every push to a non-`main` branch is built by Cloudflare Workers Builds as a preview (not live):
+  `https://<branch-with-dashes>-corner.selephius12.workers.dev`, e.g. `claude/more-photos` →
+  https://claude-more-photos-corner.selephius12.workers.dev (ready a few minutes after the push). Send the owner this
+  link to look before merging.
 - Pushing `main` deploys automatically: GitHub Pages (https://selephius.github.io/corner/, base path `/corner`)
   and Cloudflare Workers (https://corner.selephius12.workers.dev/, a few minutes later).
 - Commit everything you change; leave no untracked files. Never put model names in commits or code.
