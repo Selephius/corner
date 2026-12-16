@@ -1,6 +1,6 @@
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo } from "next/font/google";
+import { Big_Shoulders, Libre_Franklin } from "next/font/google";
 import Link from "@/components/Link";
 import { Logo } from "@/components/Logo";
 import { NavLink } from "@/components/NavLink";
@@ -11,10 +11,10 @@ import { AS_OF } from "@/lib/data";
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "@/lib/site";
 import { i18n, LOCALE_META, type Locale } from "@/i18n";
 
-// Anton covers Latin incl. Czech, Polish and German letters.
-const anton = Anton({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-anton" });
-// Archivo: a grotesque with narrow widths, close to fight-night print; the width axis is used for small labels
-const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" });
+// Big Shoulders: condensed display face drawn after Chicago's old fight and street posters (headings, big numbers)
+const display = Big_Shoulders({ weight: ["800"], subsets: ["latin", "latin-ext"], variable: "--font-display-face" });
+// Libre Franklin: a Franklin Gothic revival, the typeface of classic sports pages (body text)
+const text = Libre_Franklin({ subsets: ["latin", "latin-ext"], variable: "--font-text-face" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -48,7 +48,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     { href: "/compare", label: t.nav.compare },
   ];
   return (
-    <html lang={locale} className={`${anton.variable} ${archivo.variable}`}>
+    <html lang={locale} className={`${display.variable} ${text.variable}`}>
       <body className="min-h-screen">
         <LocaleProvider locale={locale}>
           <a href="#main" className="skip-link">
