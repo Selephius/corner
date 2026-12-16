@@ -33,6 +33,9 @@ jobs:
       - name: Find photos
         run: node scripts/fill-photos.mjs
       - name: Larger versions of small photos
+        env:
+          UPGRADE_MINUTES: "70" # Wikimedia throttles hard; whatever is done gets committed, the next run continues
+          WIKI_GAP_MS: "3000"
         run: node scripts/upgrade-photos.mjs
       - uses: actions/cache/save@v4
         if: always()

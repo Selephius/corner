@@ -34,9 +34,13 @@ for (const batch of chunks([...new Set(list.map((f) => `File:${f.image.file}`))]
   }
 }
 
+// CI: stop after UPGRADE_MINUTES so the run can still build and commit what is done; the next run continues
+const deadline = process.env.UPGRADE_MINUTES ? Date.now() + Number(process.env.UPGRADE_MINUTES) * 60e3 : Infinity;
 let up = 0;
+let stopped = false;
 const cropped = [], same = [];
 for (const f of list) {
+  if (Date.now() > deadline) { stopped = true; break; }
   const file = path.join(ROOT, "public", f.image.src);
   const ii = meta.get(`File:${f.image.file}`);
   if (!ii) continue;
@@ -52,4 +56,5 @@ for (const f of list) {
   up++;
   process.stdout.write(`  ↑ ${f.slug}  ${cur.width}px → ${Math.min(PHOTO_WIDTH, ii.width)}px\n`);
 }
+if (stopped) console.log("time budget reached: the next run continues with the rest");
 console.log(`${up} photos upgraded; ${same.length} already as large as the source; hand-cropped, left alone: ${cropped.join(", ") || "none"}`);
