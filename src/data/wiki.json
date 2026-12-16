@@ -9922,7 +9922,14 @@
    ],
    "articleBytes": 179118,
    "views": 11059,
-   "image": null,
+   "image": {
+    "src": "/img/fighters/vergil-ortiz-jr.jpg",
+    "file": "Vergil Ortiz Jr and Cris Cyborg 031621(cropped).jpg",
+    "author": "PistonsFan2223",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vergil_Ortiz_Jr_and_Cris_Cyborg_031621(cropped).jpg"
+   },
    "bouts": [
     {
      "no": 25,
@@ -112353,7 +112360,14 @@
    ],
    "articleBytes": 294744,
    "views": 21153,
-   "image": null,
+   "image": {
+    "src": "/img/fighters/hamzah-sheeraz.jpg",
+    "file": "Sheeraz in 2022.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sheeraz_in_2022.jpg"
+   },
    "bouts": [
     {
      "no": 25,
