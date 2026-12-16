@@ -5,6 +5,7 @@ import { RatingChart } from "@/components/RatingChart";
 import { RecordTable, type RecordRow } from "@/components/RecordTable";
 import {
   Belts,
+  RegionalBadges,
   Card,
   FormDots,
   Silhouette,
@@ -273,6 +274,11 @@ export default function Fighter({
                 long={t.common.championOf}
                 undisputed={t.common.undisputed}
               />
+              {f.regional.length > 0 && (
+                <span className={f.titles.length ? "ml-1.5" : undefined}>
+                  <RegionalBadges codes={f.regional} labels={t.orgs.regional.long} size="md" />
+                </span>
+              )}
             </div>
           </div>
           <div className="flex gap-6 md:text-right">

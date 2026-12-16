@@ -1,7 +1,8 @@
 name: Fill missing photos
 
-# Quick manual run: looks up free photos (Wikidata / Commons) only for fighters that have none,
-# in a handful of batched requests, and publishes them. The weekly refresh does the same at its end.
+# Quick manual run: looks up free photos (Wikidata / Commons / other-language Wikipedias) for fighters
+# that have none, swaps small photos for larger versions of the same file, and publishes them.
+# The weekly refresh does the same.
 on:
   workflow_dispatch:
 
@@ -31,6 +32,8 @@ jobs:
           restore-keys: wiki-cache-
       - name: Find photos
         run: node scripts/fill-photos.mjs
+      - name: Larger versions of small photos
+        run: node scripts/upgrade-photos.mjs
       - uses: actions/cache/save@v4
         if: always()
         with:
@@ -49,7 +52,7 @@ jobs:
           fi
           git config user.name "corner-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add missing fighter photos from Wikidata / Commons"
+          git commit -m "Fighter photos: fill missing, larger versions (Wikidata / Commons)"
           # main may have moved while this ran (e.g. a merged pull request): replay the data commit on top
           git pull --rebase origin main
           git push origin HEAD:main

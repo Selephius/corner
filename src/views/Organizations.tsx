@@ -1,7 +1,8 @@
 import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { Avatar, Belts, Card, asset, flag } from "@/components/ui";
-import { ORGANIZATIONS, WEIGHT_CLASSES, getOrgChampions, getWomenChampions } from "@/lib/data";
+import { REGIONAL } from "@/data/regional";
+import { ORGANIZATIONS, WEIGHT_CLASSES, getOrgChampions, getRegionalHolders, getWomenChampions } from "@/lib/data";
 import { alternates, fmt, i18n, type Locale } from "@/i18n";
 
 export const organizationsMeta = (locale: Locale): Metadata => ({ title: i18n(locale).t.orgs.metaTitle, alternates: alternates(locale, "/organizations/") });
@@ -10,6 +11,12 @@ export default function Organizations({ locale }: { locale: Locale }) {
   const { t, href, div, plural } = i18n(locale);
   const byOrg = Object.fromEntries(ORGANIZATIONS.map((o) => [o.code, getOrgChampions(o.code)]));
   const divisions = WEIGHT_CLASSES.filter((w) => w.sex === "M").reverse();
+  const R = t.orgs.regional;
+  const regional = Object.fromEntries(REGIONAL.map((r) => [r.code, getRegionalHolders(r.code)]));
+  // heaviest first, men then women; only divisions where at least one of the three titles is held
+  const regionalRows = [...WEIGHT_CLASSES.filter((w) => w.sex === "M").reverse(), ...WEIGHT_CLASSES.filter((w) => w.sex === "F").reverse()].filter((w) =>
+    REGIONAL.some((r) => regional[r.code].some((h) => h.division === w.slug)),
+  );
 
   return (
     <div className="space-y-8">
@@ -120,6 +127,60 @@ export default function Organizations({ locale }: { locale: Locale }) {
         </div>
         <p className="border-t border-line px-5 py-2 text-[11px] text-mute">{t.orgs.womenNote}</p>
       </Card>
+      <section className="space-y-6 border-t border-line pt-8">
+        <div>
+          <h2 className="font-display text-4xl uppercase">{R.title}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-mute">{R.intro}</p>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-3">
+          {REGIONAL.map((r) => (
+            <div key={r.code} className="border-t-2 pt-3" style={{ borderColor: r.color }}>
+              <div className="font-display text-2xl uppercase">{R.badge[r.code]}</div>
+              <div className="text-xs text-mute">{r.name} · {fmt(t.orgs.founded, { year: r.founded })}</div>
+              <p className="mt-2 text-sm text-zinc-300">{R.info[r.code]}</p>
+            </div>
+          ))}
+        </div>
+        <Card title={R.byDivision}>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-mute">
+                <tr>
+                  <th className="px-5 py-3 font-semibold">{t.orgs.division}</th>
+                  {REGIONAL.map((r) => (
+                    <th key={r.code} className="px-5 py-3 font-semibold">
+                      <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: r.color }} aria-hidden />
+                      {R.badge[r.code]}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {regionalRows.map((w) => (
+                  <tr key={w.slug} className="border-t border-line">
+                    <td className="whitespace-nowrap px-5 py-3 font-medium">{div(w.slug)}</td>
+                    {REGIONAL.map((r) => {
+                      const h = regional[r.code].find((x) => x.division === w.slug);
+                      return (
+                        <td key={r.code} className="whitespace-nowrap px-5 py-3">
+                          {!h ? (
+                            <span className="text-mute">—</span>
+                          ) : h.fighter ? (
+                            <Link href={href(`/fighters/${h.fighter.slug}`)} className="hover:text-blood">{flag(h.fighter.country)} {h.fighter.name}</Link>
+                          ) : (
+                            <span className="text-zinc-300" title={R.noProfile}>{h.name}</span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-line px-5 py-2 text-[11px] text-mute">{R.note}</p>
+        </Card>
+      </section>
     </div>
   );
 }

@@ -42,6 +42,8 @@ export const MOV: Record<Method, number> = {
 
 /** Share of rating carried into a new weight class when moving UP. */
 export const WEIGHT_MOVE_CARRY = 0.88;
+/** Rating change multiplier for European (EBU), British and Commonwealth title fights. */
+export const REGIONAL_TITLE_STAKES = 1.1;
 
 const g = (phi: number) => 1 / Math.sqrt(1 + (3 * phi * phi) / (Math.PI * Math.PI));
 const E = (mu: number, muJ: number, phiJ: number) => 1 / (1 + Math.exp(-g(phiJ) * (mu - muJ)));
@@ -119,6 +121,8 @@ export interface BoutInput {
   method: Method;
   daysSinceLastA: number;
   daysSinceLastB: number;
+  /** Extra weight for prestige bouts (e.g. European, British, Commonwealth title fights); 1 = normal. */
+  stakes?: number;
 }
 
 /** Rate one bout. Returns both fighters' new states. */
@@ -131,7 +135,7 @@ export function rateBout(input: BoutInput): { a: RatingState; b: RatingState } {
 
   const a1 = glickoUpdate(a0, b0, sA);
   const b1 = glickoUpdate(b0, a0, 1 - sA);
-  const m = MOV[input.method] ?? 1;
+  const m = (MOV[input.method] ?? 1) * (input.stakes ?? 1);
 
   return {
     a: { ...a1, rating: a0.rating + (a1.rating - a0.rating) * m },

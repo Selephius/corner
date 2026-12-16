@@ -34,11 +34,15 @@ jobs:
           path: .wiki-cache
           key: wiki-cache-${{ github.run_id }}
           restore-keys: wiki-cache-
+      - name: European, British and Commonwealth champions
+        run: node scripts/import-regional.mjs
       - name: Import from Wikipedia
         timeout-minutes: 150
         run: npm run import:wiki
       - name: Photos missing from English Wikipedia (Wikidata / Commons)
         run: node scripts/fill-photos.mjs
+      - name: Larger versions of small photos
+        run: node scripts/upgrade-photos.mjs
       - name: Upcoming fights schedule
         run: node scripts/import-upcoming.mjs
       - name: Stories (English, Czech, Polish, German)
@@ -54,7 +58,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/wiki.json src/data/stories.json src/data/upcoming.json public/img/fighters public/thumbs
+          git add src/data/wiki.json src/data/regional.json src/data/stories.json src/data/upcoming.json public/img/fighters public/thumbs
           if git diff --cached --quiet; then
             echo "No changes this week."
             exit 0

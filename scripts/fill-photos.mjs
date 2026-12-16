@@ -48,14 +48,42 @@ for (const batch of chunks(missing)) {
   }
 }
 
-// 2. Wikidata image (P18)
+// 2. Wikidata image (P18), Commons category (P373) and the articles in other languages
 const p18 = new Map(); // qid -> file
+const p373 = new Map(); // qid -> Commons category
+const sitelinks = new Map(); // qid -> { lang: title }
 const qids = [...new Set([...info.values()].map((v) => v.qid).filter(Boolean))];
 for (const batch of chunks(qids)) {
-  const t = await wikiGet(api("www.wikidata.org", { action: "wbgetentities", props: "claims", ids: batch.join("|") }), { maxAgeH: MONTH });
+  const t = await wikiGet(api("www.wikidata.org", { action: "wbgetentities", props: "claims|sitelinks", ids: batch.join("|") }), { maxAgeH: MONTH });
   for (const [id, e] of Object.entries(t ? JSON.parse(t).entities ?? {} : {})) {
     const file = e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
     if (file) p18.set(id, file);
+    const cat = e.claims?.P373?.[0]?.mainsnak?.datavalue?.value;
+    if (cat) p373.set(id, cat);
+    const links = {};
+    for (const [site, l] of Object.entries(e.sitelinks ?? {})) {
+      const m = site.match(/^([a-z]{2,3})wiki$/);
+      if (m && m[1] !== "en") links[m[1]] = l.title;
+    }
+    sitelinks.set(id, links);
+  }
+}
+
+// 2b. Free lead photos of the articles in other languages (many fighters have a free photo only there)
+const LANGS = ["es", "de", "fr", "it", "pl", "pt", "ru", "uk", "ja", "ko", "th", "tl", "kk", "uz", "hu", "cs", "nl", "sv", "tr", "ro", "hy", "ka", "az"];
+const foreign = new Map(); // qid -> [files]
+for (const lang of LANGS) {
+  const pairs = [...sitelinks].filter(([q, l]) => l[lang] && !p18.has(q)).map(([q, l]) => [q, l[lang]]);
+  for (const batch of chunks(pairs)) {
+    const t = await wikiGet(api(`${lang}.wikipedia.org`, { action: "query", prop: "pageprops", ppprop: "page_image_free", titles: batch.map(([, x]) => x).join("|") }), { maxAgeH: MONTH }).catch(() => null);
+    const q = t ? JSON.parse(t).query ?? {} : {};
+    const norm = new Map((q.normalized ?? []).map((r) => [r.to, r.from]));
+    for (const pg of q.pages ?? []) {
+      const file = pg.pageprops?.page_image_free;
+      if (!file) continue;
+      const title = norm.get(pg.title) ?? pg.title;
+      for (const [qid, x] of batch) if (x === title || x === pg.title) foreign.set(qid, [...(foreign.get(qid) ?? []), file]);
+    }
   }
 }
 
@@ -63,7 +91,7 @@ for (const batch of chunks(qids)) {
 const want = new Map(); // slug -> [files]
 for (const f of missing) {
   const v = info.get(f.wiki);
-  const files = [v?.qid && p18.get(v.qid), v?.free].filter(Boolean).map((x) => x.replace(/_/g, " "));
+  const files = [v?.qid && p18.get(v.qid), v?.free, ...((v?.qid && foreign.get(v.qid)) || [])].filter(Boolean).map((x) => x.replace(/_/g, " "));
   if (files.length) want.set(f.slug, [...new Set(files)]);
 }
 
@@ -108,6 +136,34 @@ for (const f of missing) {
     };
     found++;
     console.log(`  ✓ ${f.slug} ← ${file} (${lic})`);
+    break;
+  }
+}
+
+// 4b. Still nothing: the fighter's own category on Commons (Wikidata P373); take a photo whose name has the surname
+for (const f of missing) {
+  if (data.fighters[f.slug].image) continue;
+  const cat = p373.get(info.get(f.wiki)?.qid);
+  if (!cat) continue;
+  const last = f.name.replace(/\s*\(.*?\)/g, "").replace(/\b(Jr|Sr|II|III)\.?$/i, "").trim().split(/\s+/).at(-1).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const t = await wikiGet(api("commons.wikimedia.org", { action: "query", generator: "categorymembers", gcmtitle: `Category:${cat}`, gcmtype: "file", gcmlimit: "30", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "480" }), { maxAgeH: MONTH }).catch(() => null);
+  const pages = (t ? JSON.parse(t).query?.pages ?? [] : [])
+    .filter((p) => /\.(jpe?g|png|webp)$/i.test(p.title) && p.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(last))
+    .filter((p) => !/(poster|logo|signature|autograph|stamp|card)/i.test(p.title))
+    .sort((a, b) => Number(/,| vs\.? | and | & /i.test(a.title)) - Number(/,| vs\.? | and | & /i.test(b.title)));
+  for (const p of pages) {
+    const ii = p.imageinfo?.[0];
+    const em = ii?.extmetadata ?? {};
+    const lic = em.LicenseShortName?.value || "";
+    if (!ii || !FREE(lic)) continue;
+    const url = (ii.thumburl || ii.url).replace("://thumb.wikimedia.org/", "://upload.wikimedia.org/").split("?")[0];
+    const bin = await wikiGet(url, { binary: true, maxAgeH: MONTH }).catch(() => null);
+    if (!bin) continue;
+    fs.writeFileSync(path.join(IMG_DIR, `${f.slug}.jpg`), bin);
+    const file = p.title.replace(/^File:/, "");
+    data.fighters[f.slug].image = { src: `/img/fighters/${f.slug}.jpg`, file, author: strip(em.Artist?.value).slice(0, 120) || "Unknown", license: lic, licenseUrl: em.LicenseUrl?.value || null, sourceUrl: ii.descriptionurl };
+    found++;
+    console.log(`  ✓ ${f.slug} ← ${file} (${lic}, Commons category)`);
     break;
   }
 }

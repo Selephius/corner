@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/upcoming/",
     "/compare/",
     "/methodology/",
+    "/privacy/",
+    "/terms/",
+    "/contact/",
     ...getFighters().map((f) => `/fighters/${f.slug}/`),
   ];
   // one entry per page, with every language version listed as an alternate (hreflang)

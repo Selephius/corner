@@ -181,3 +181,21 @@ export function Belts({
     </span>
   );
 }
+
+const REGIONAL_COLORS: Record<string, string> = { EBU: "#4c7bd9", BRITISH: "#c9a227", COMMONWEALTH: "#2fa57a" };
+
+/** European (EBU), British and Commonwealth titles: quiet outline badges, a step below the world-title belts. */
+export function RegionalBadges({ codes, labels, size = "sm" }: { codes?: string[]; labels: Record<string, string>; size?: "sm" | "md" }) {
+  if (!codes?.length) return null;
+  const cls = size === "md" ? "px-2 py-0.5 text-xs" : "px-1.5 py-0.5 text-[10px]";
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      {codes.map((c) => (
+        <span key={c} className={`inline-flex items-center gap-1.5 rounded border border-line font-semibold text-canvas/85 ${cls}`}>
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: REGIONAL_COLORS[c] }} aria-hidden />
+          {labels[c] ?? c}
+        </span>
+      ))}
+    </span>
+  );
+}
