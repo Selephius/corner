@@ -163,7 +163,7 @@ export function Belts({
   const cls = size === "md" ? "px-2 py-0.5 text-xs" : "px-1.5 py-0.5 text-[10px]";
   if (titles.length === 4)
     return (
-      <span className={`inline-flex rounded font-bold uppercase tracking-wide text-ink ${cls}`} style={{ background: "linear-gradient(90deg,#d4a72c,#22a55a,#e5262d,#3b82f6)" }}>
+      <span className={`inline-flex rounded bg-gold font-bold text-ink ${cls}`}>
         {undisputed}
       </span>
     );

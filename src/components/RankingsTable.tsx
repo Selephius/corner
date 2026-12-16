@@ -9,7 +9,7 @@ import {
   useReactTable,
   type SortingState,
 } from "@tanstack/react-table";
-import { Avatar, Belts, FormDots, Movement, flag } from "./ui";
+import { Avatar, Belts, FormDots, Movement, RegionalBadges, flag } from "./ui";
 import { useI18n } from "@/i18n/client";
 
 export interface TableRow {
@@ -27,6 +27,7 @@ export interface TableRow {
   rd: number;
   form: ("W" | "L" | "D" | "NC")[];
   titles: string[];
+  regional: string[];
   image: string | null;
 }
 
@@ -88,6 +89,9 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
                 {r.titles.length > 0 && (
                   <span className="ml-2 align-middle"><Belts titles={r.titles} undisputed={t.common.undisputed} /></span>
                 )}
+                {r.regional.length > 0 && (
+                  <span className="ml-2 align-middle"><RegionalBadges codes={r.regional} labels={t.orgs.regional.badge} /></span>
+                )}
                 {r.nick && <span className="hidden text-xs text-mute sm:block">“{r.nick}”</span>}
                 <span className="block text-xs text-mute tabular sm:hidden">{r.record}</span>
               </span>
@@ -121,7 +125,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
   });
 
   const chip = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-xs font-semibold ${on ? "border-blood bg-blood/15 text-white" : "border-line text-mute hover:text-white"}`;
+    `rounded-full border px-3 py-1 text-xs font-semibold ${on ? "border-canvas bg-canvas text-ink" : "border-line text-mute hover:text-white"}`;
 
   return (
     <div>

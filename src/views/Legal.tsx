@@ -27,7 +27,7 @@ export default function Legal({ locale, page }: { locale: Locale; page: LegalPag
               <H>{L.contact.howH}</H>
               <p>{L.contact.how}</p>
               <p>
-                <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-blood px-5 py-2.5 font-semibold text-white hover:bg-blood/85">
+                <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-canvas px-5 py-2.5 font-semibold text-ink hover:bg-white">
                   {L.contact.button}
                 </a>
               </p>
