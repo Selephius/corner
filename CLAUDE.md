@@ -63,6 +63,15 @@ and do not run commands themselves.
   Use a generic User-Agent; never send the owner's e-mail or name to outside services.
 - Group photos from Commons: crop the stored JPG to the fighter (`public/img/fighters/<slug>.jpg`), then
   `node scripts/thumbs.mjs`. The refresh only downloads photos that are missing, so the crop stays.
+- Wikimedia rate-limits this environment's shared IP hard: big thumbnails and uncached originals on
+  upload.wikimedia.org answer 429 for minutes. For photo work, run the "Fill missing photos" workflow on the work
+  branch instead (`gh workflow run fill-photos.yml -R Selephius/corner --ref claude/more-photos`); it commits back
+  to that branch. Don't commit `src/data/wiki.json` while it runs (its rebase would conflict).
+- When the API is throttled, plain article HTML (`https://en.wikipedia.org/wiki/<Title>`) usually still loads. That
+  HTML wraps sections in `<section>`: walk `$("h2, h3, table")` in document order; table cells often link a flag before the name.
+- Partial import: `node scripts/import-wikipedia.mjs <slug> …` refreshes only those fighters and keeps the rest.
+- Photos: `upgrade-photos.mjs` swaps small photos for 1200 px versions of the same Commons file (skips hand-cropped
+  ones); `fill-photos.mjs` also tries other-language Wikipedias and the fighter's Commons category.
 
 ## Code map (the parts that bite)
 
@@ -78,4 +87,12 @@ and do not run commands themselves.
   `Prediction.tsx` on the compare page and as "Tip:" on fight cards. Model accuracy is counted in `data.ts`
   from pre-fight ratings (`getModelAccuracy()`). Poster corners are shared in `PosterCorner.tsx`.
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
-- Cloudflare Web Analytics beacon is in `Shell.tsx`; `public/google*.html` is Search Console verification — keep both.
+- European elite titles (EBU, British, Commonwealth only): `scripts/import-regional.mjs` → `src/data/regional.json`,
+  types in `src/data/regional.ts`; `regionalTitles(notes)` in `data.ts` spots them in bout notes (ignores "WBO European"
+  etc.), title fights move ratings ×`REGIONAL_TITLE_STAKES`. Badges: `RegionalBadges` in `ui.tsx`.
+- Privacy / terms / contact: one view `src/views/Legal.tsx`; `site.ts` holds `CONTACT_URL`, `LEGAL_UPDATED`
+  (bump when the texts change) and `GOOGLE_SITE_VERIFICATION` (empty until the owner sends the meta-tag code).
+- Cloudflare Web Analytics beacon is in `Shell.tsx`; `public/google*.html` is Search Console verification — remove it
+  only after the owner has verified the site with the meta tag.
+- `supabase/migrations/` holds a schema, but nothing uses it yet: the site is fully static. Wiring it in needs the
+  owner's project URL and key.
