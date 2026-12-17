@@ -1,18 +1,34 @@
-<!-- Supabase → Authentication → Emails → "Magic Link". Subject: "Přihlášení do CORNER. / Sign in to CORNER." -->
+<!-- Supabase -> Authentication -> Emails -> "Magic Link". The language comes from the account (lang = the language the site was shown in).
+Subject (copy as one line):
+{{ $l := "en" }}{{ with .Data.lang }}{{ $l = . }}{{ end }}{{ if eq $l "cs" }}Přihlášení do CORNER.{{ else if eq $l "pl" }}Logowanie do CORNER.{{ else if eq $l "de" }}Anmeldung bei CORNER.{{ else }}Sign in to CORNER.{{ end }}
+-->
+{{ $l := "en" }}{{ with .Data.lang }}{{ $l = . }}{{ end }}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0f1422;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;">
   <tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
       <tr><td style="font-size:32px;font-weight:900;letter-spacing:-1px;color:#eceef2;padding-bottom:24px;">CORNER<span style="color:#e0313b;">.</span></td></tr>
       <tr><td style="border-top:1px solid #2a3247;padding-top:24px;color:#eceef2;font-size:16px;line-height:1.5;">
+{{ if eq $l "cs" }}
         <p style="margin:0 0 8px;font-size:22px;font-weight:bold;">Přihlášení do CORNER.</p>
-        <p style="margin:0 0 24px;">Kliknutím na tlačítko se přihlásíte na web s žebříčky boxerů. Odkaz platí hodinu a jde použít jen jednou.</p>
+        <p style="margin:0 0 24px;">Kliknutím na tlačítko se přihlásíte na CORNER., web se světovými žebříčky boxerů.</p>
         <p style="margin:0 0 32px;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e0313b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:6px;">Přihlásit se</a></p>
-        <p style="margin:0 0 8px;font-size:18px;font-weight:bold;">Sign in to CORNER.</p>
-        <p style="margin:0 0 24px;color:#8e97ad;">Click the button above to sign in to the boxing ratings site. The link works for one hour and only once.</p>
-      </td></tr>
-      <tr><td style="border-top:1px solid #2a3247;padding-top:16px;color:#8e97ad;font-size:12px;line-height:1.5;">
-        Pokud jste o přihlášení nežádali, e-mail klidně smažte, nic se nestane.<br>
-        If you did not ask to sign in, just delete this e-mail.
+        <p style="margin:0;color:#8e97ad;font-size:13px;">Odkaz platí hodinu a jen jednou. Pokud jste o něj nežádali, e-mail smažte.</p>
+{{ else if eq $l "pl" }}
+        <p style="margin:0 0 8px;font-size:22px;font-weight:bold;">Logowanie do CORNER.</p>
+        <p style="margin:0 0 24px;">Kliknij przycisk, aby zalogować się do CORNER., serwisu ze światowymi rankingami bokserów.</p>
+        <p style="margin:0 0 32px;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e0313b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:6px;">Zaloguj się</a></p>
+        <p style="margin:0;color:#8e97ad;font-size:13px;">Link działa przez godzinę i tylko raz. Jeśli o niego nie prosiłeś, usuń tę wiadomość.</p>
+{{ else if eq $l "de" }}
+        <p style="margin:0 0 8px;font-size:22px;font-weight:bold;">Anmeldung bei CORNER.</p>
+        <p style="margin:0 0 24px;">Klicke auf den Button, um dich bei CORNER. anzumelden, der Seite mit den Weltranglisten im Boxen.</p>
+        <p style="margin:0 0 32px;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e0313b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:6px;">Anmelden</a></p>
+        <p style="margin:0;color:#8e97ad;font-size:13px;">Der Link gilt eine Stunde und nur einmal. Wenn du ihn nicht angefordert hast, lösche diese E-Mail einfach.</p>
+{{ else }}
+        <p style="margin:0 0 8px;font-size:22px;font-weight:bold;">Sign in to CORNER.</p>
+        <p style="margin:0 0 24px;">Click the button to sign in to CORNER., the world boxing ratings site.</p>
+        <p style="margin:0 0 32px;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e0313b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:6px;">Sign in</a></p>
+        <p style="margin:0;color:#8e97ad;font-size:13px;">The link works for one hour and only once. If you did not ask for it, just delete this e-mail.</p>
+{{ end }}
       </td></tr>
     </table>
   </td></tr>
