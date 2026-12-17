@@ -70,7 +70,7 @@ jobs:
           node scripts/set-photo.mjs $PREVIEW "${P[@]}"
       - name: Print previews into the log (base64; artifacts can't be fetched from every network)
         if: inputs.photos != '' && inputs.preview
-        run: for f in photo-preview/*.jpg; do echo "B64 $(basename "$f") $(base64 -w0 "$f")"; done
+        run: for f in photo-preview/*.jpg; do base64 -w 3000 "$f" | sed "s/^/B64 $(basename "$f") /"; done
       - name: Find photos
         if: env.AUTO == 'true'
         run: node scripts/fill-photos.mjs
