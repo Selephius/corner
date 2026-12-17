@@ -232,10 +232,20 @@ export function WatchButton({ slug }: { slug: string }) {
   return (
     <button
       type="button" onClick={() => acc.toggleWatch(slug)} aria-pressed={on}
-      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-semibold ${on ? "border-gold bg-gold/10 text-gold" : "border-line text-zinc-300 hover:border-mute hover:text-white"}`}
+      aria-label={on ? `${t.account.unfollow}` : undefined}
+      className={`group inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-semibold ${on ? "border-gold bg-gold/10 text-gold hover:border-blood hover:bg-blood/10 hover:text-blood focus-visible:border-blood focus-visible:text-blood" : "border-line text-zinc-300 hover:border-mute hover:text-white"}`}
     >
-      <svg aria-hidden viewBox="0 0 24 24" className={`h-4 w-4 stroke-current ${on ? "fill-current" : "fill-none"}`} strokeWidth="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" strokeLinejoin="round" /></svg>
-      {on ? t.account.following : t.account.follow}
+      {/* followed: a star that turns into a cross when the pointer is over it, with "Unfollow" instead of "Following" */}
+      <svg aria-hidden viewBox="0 0 24 24" className={`h-4 w-4 stroke-current ${on ? "fill-current group-hover:hidden group-focus-visible:hidden" : "fill-none"}`} strokeWidth="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" strokeLinejoin="round" /></svg>
+      {on && <svg aria-hidden viewBox="0 0 24 24" className="hidden h-4 w-4 fill-none stroke-current group-hover:block group-focus-visible:block" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>}
+      {on ? (
+        <>
+          <span className="group-hover:hidden group-focus-visible:hidden">{t.account.following}</span>
+          <span className="hidden group-hover:inline group-focus-visible:inline">{t.account.unfollow}</span>
+        </>
+      ) : (
+        t.account.follow
+      )}
     </button>
   );
 }
