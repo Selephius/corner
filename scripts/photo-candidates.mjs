@@ -1,6 +1,7 @@
 // Lists free photo candidates on Wikimedia Commons for fighters, for a person to review by hand
 // (the automatic fill-photos.mjs only accepts files whose name holds the full name).
-// Prints each file with licence, author, size and categories; changes nothing.
+// Prints each file with licence, author, size and categories, then free results from Openverse
+// (Flickr and other CC sources; check who is in the picture before using one). Changes nothing.
 //
 //   node scripts/photo-candidates.mjs "Liam Paro" "Jai Opetaia"
 import * as cheerio from "cheerio";
@@ -9,8 +10,23 @@ import { wikiGet } from "./wiki-fetch.mjs";
 const strip = (h) => (h ? cheerio.load(h).text().replace(/\s+/g, " ").trim() : "");
 const api = (params) => `https://commons.wikimedia.org/w/api.php?format=json&formatversion=2&${new URLSearchParams(params)}`;
 
+async function openverse(name) {
+  try {
+    const q = new URLSearchParams({ q: `"${name}"`, license: "by,by-sa,cc0,pdm", page_size: "20" });
+    const res = await fetch(`https://api.openverse.org/v1/images/?${q}`, { headers: { "User-Agent": "corner-photo-check/1.0" } });
+    const d = await res.json();
+    if (!d.results) return console.log(`  openverse: ${JSON.stringify(d).slice(0, 120)}`);
+    for (const r of d.results)
+      console.log(`  ov: ${r.license} ${r.license_version} | ${r.title?.slice(0, 70)} | ${r.creator} | ${r.width}x${r.height} | ${r.foreign_landing_url} | ${r.url}`);
+  } catch (e) {
+    console.log(`  openverse error: ${e.message}`);
+  }
+  await new Promise((r) => setTimeout(r, 2000));
+}
+
 for (const name of process.argv.slice(2)) {
   console.log(`\n===== ${name}`);
+  await openverse(name);
   const titles = new Set();
   for (const q of [`"${name}"`, `${name} boxing`, `${name} boxer`]) {
     const t = await wikiGet(api({ action: "query", list: "search", srnamespace: "6", srlimit: "25", srsearch: q }), { maxAgeH: 24 });
