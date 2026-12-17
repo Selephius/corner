@@ -46,20 +46,22 @@ export default function Organizations({ locale }: { locale: Locale }) {
         })}
       </div>
 
-      <p className="-mt-4 text-[11px] text-mute">
-        {t.orgs.beltPhotos}:{" "}
-        {ORGANIZATIONS.map((o, i) => (
-          <span key={o.code}>
-            {i > 0 && " · "}
-            {o.code}{" "}
-            <a href={o.belt.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              {o.belt.author}
-            </a>
-            , {o.belt.license}
-          </span>
-        ))}{" "}
-        (Wikimedia Commons)
-      </p>
+      <details className="-mt-4 text-[11px] text-mute">
+        <summary className="cursor-pointer list-none hover:text-white">{t.orgs.beltPhotos} ⓘ</summary>
+        <p className="mt-1">
+          {ORGANIZATIONS.map((o, i) => (
+            <span key={o.code}>
+              {i > 0 && " · "}
+              {o.code}{" "}
+              <a href={o.belt.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+                {o.belt.author}
+              </a>
+              , {o.belt.license}
+            </span>
+          ))}{" "}
+          (Wikimedia Commons)
+        </p>
+      </details>
 
       <Card title={t.orgs.byDivision}>
         <div className="overflow-x-auto">
