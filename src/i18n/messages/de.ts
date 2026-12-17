@@ -174,6 +174,7 @@ const de: Messages = {
     bestWin: "Bester Sieg:",
   },
   upcoming: {
+    overview: "Alle Kampfabende",
     title: "Kommende Kämpfe",
     metaDesc: "Box-Kalender: kommende WM-Kämpfe und große Kampfabende, die Gürtel, um die es geht, und der CORNER.-Rating-Tipp für jeden Kampf.",
     intro: "Die großen Kampfabende der nächsten Wochen. Tippe auf einen Boxer für Bilanz und Geschichte; der Balken zeigt, wen unsere Ratings vorne sehen.",

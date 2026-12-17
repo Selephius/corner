@@ -174,6 +174,7 @@ const en = {
     bestWin: "Best win:",
   },
   upcoming: {
+    overview: "All fight nights",
     title: "Upcoming fights",
     metaDesc: "Boxing schedule: upcoming world title fights and big cards, with belts on the line and the CORNER. rating pick for every fight.",
     intro: "The big cards of the coming weeks. Tap a fighter for his or her record and story; the bar shows who our ratings favour.",

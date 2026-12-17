@@ -174,6 +174,7 @@ const cs: Messages = {
     bestWin: "Nejcennější výhra:",
   },
   upcoming: {
+    overview: "Všechny galavečery",
     title: "Nadcházející zápasy",
     metaDesc: "Boxerský program: nadcházející zápasy o titul mistra světa a velké galavečery, pásy ve hře a tip podle ratingu CORNER. u každého zápasu.",
     intro: "Velké galavečery následujících týdnů. Klikni na boxera a uvidíš jeho bilanci a příběh; lišta ukazuje, komu dávají šanci naše ratingy.",
