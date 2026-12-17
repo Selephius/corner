@@ -42,6 +42,6 @@ npm run dev        # http://localhost:3000
 | `supabase/migrations/0001_init.sql` | Full schema: fighters, aliases, events, bouts, judges' scores, titles/reigns, rating history, snapshots, user predictions/rankings, `pg_trgm` search, W-L-D trigger, inactivity job, RLS |
 
 ## Next steps
-1. Supabase project → run the migration → import data → implement `data.ts` against it.
-2. Admin panel (enter results → recompute ratings → write `rating_history`).
-3. Auth + predictions / fan rankings, i18n (`next-intl`, `/[locale]` segment).
+1. Supabase project (needs the owner's project URL and anon key) → run the migration → import data → implement `data.ts` against it.
+2. Watchlist, community predictions and a simple admin form for entering results (after Supabase).
+3. More free photos for well-known fighters (Commons via the "Fill missing photos" workflow).
