@@ -70,8 +70,10 @@ export function PredictionPanel({ p, names, t, locale, accuracy }: {
           {ORDER.map((k) => (
             <li key={k} className="flex items-baseline gap-2">
               <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 shrink-0 rounded-sm ${SHADE[k]}`} />
-              <span className="min-w-0">{outcomeLabel(k, names, t)}</span>
-              <span className="whitespace-nowrap font-display tabular">{pc(k)}</span>
+              <span className="min-w-0">
+                {outcomeLabel(k, names, t)}{" "}
+                <span className="whitespace-nowrap font-display tabular">{pc(k)}</span>
+              </span>
             </li>
           ))}
         </ul>
@@ -82,29 +84,35 @@ export function PredictionPanel({ p, names, t, locale, accuracy }: {
         )}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {([
-          ["reasons", p.reasons, t.predict.whyFav],
-          ["chances", p.chances, t.predict.whyDog],
-        ] as const).map(([key, list, head]) =>
-          list.length > 0 ? (
-            <div key={key}>
-              <h3 className="text-sm text-mute">{fmt(head, { name: surname(list[0].side === "a" ? names.a : names.b) })}</h3>
-              <ul className="mt-1 space-y-1.5">
-                {list.map((r) => {
-                  const me = surname(r.side === "a" ? names.a : names.b);
-                  const other = surname(r.side === "a" ? names.b : names.a);
-                  return (
-                    <li key={`${r.kind}-${r.side}`} className="flex items-start gap-2.5">
-                      <span className={`mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full ${r.side === "a" ? "bg-blood" : "bg-corner-blue"}`} />
-                      <span>{fmt(t.predict.reasons[r.kind], { name: me, other, n: r.n, m: r.m ?? "", s: r.s ?? "" })}</span>
-                    </li>
-                  );
-                })}
-              </ul>
+      {/* the two corners face each other: red (first-named) on the left, blue mirrored on the right */}
+      <div className="grid max-w-4xl gap-6 border-t border-mute/30 pt-5 sm:grid-cols-2 sm:gap-10">
+        {(["a", "b"] as const).map((corner) => {
+          const fav = (p.pA >= 0.5 ? "a" : "b") === corner;
+          const list = fav ? p.reasons : p.chances;
+          const name = surname(corner === "a" ? names.a : names.b);
+          const other = surname(corner === "a" ? names.b : names.a);
+          const win = wholePercents([p.pA, 1 - p.pA])[corner === "a" ? 0 : 1];
+          const red = corner === "a";
+          return (
+            <div
+              key={corner}
+              className={`border-l-2 pl-4 ${red ? "border-blood" : "border-corner-blue sm:border-l-0 sm:border-r-2 sm:pl-0 sm:pr-4 sm:text-right"}`}
+            >
+              <p className="leading-none">
+                <span className={`font-display text-5xl tabular ${red ? "text-blood" : "text-corner-blue"}`}>{percent(win, locale)}</span>{" "}
+                <span className="text-sm text-mute">{t.predict.winChance}</span>
+              </p>
+              <h3 className="mt-1 text-sm text-mute">{fmt(fav ? t.predict.whyFav : t.predict.whyDog, { name })}</h3>
+              {list.length > 0 && (
+                <ul className="mt-2 space-y-1.5">
+                  {list.map((r) => (
+                    <li key={`${r.kind}-${r.side}`}>{fmt(t.predict.reasons[r.kind], { name, other, n: r.n, m: r.m ?? "", s: r.s ?? "" })}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-          ) : null,
-        )}
+          );
+        })}
       </div>
 
       <p className="max-w-2xl text-xs text-mute">

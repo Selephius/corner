@@ -359,6 +359,7 @@ const cs: Messages = {
     points: "{name} na body",
     rounds: "Pokud zápas skončí předčasně, nejspíš v {from}.–{to}. kole",
     round: "Pokud zápas skončí předčasně, nejspíš v {from}. kole",
+    winChance: "šance na výhru",
     whyFav: "Proč spíš {name}",
     whyDog: "Kde má šanci {name}",
     reasons: {

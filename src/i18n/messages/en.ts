@@ -359,6 +359,7 @@ const en = {
     points: "{name} on points",
     rounds: "If it ends early, most likely in rounds {from}–{to}",
     round: "If it ends early, most likely in round {from}",
+    winChance: "chance to win",
     whyFav: "Why {name}",
     whyDog: "Where {name} has a chance",
     reasons: {
