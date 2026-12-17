@@ -18,6 +18,7 @@ import { restHtml, restSummary, wikiGet } from "./wiki-fetch.mjs";
 import { commonsPhoto } from "./commons-photo.mjs";
 import { FIGHTERS } from "../src/data/seed.ts";
 import { LEGENDS } from "../src/data/legends.ts";
+import REGIONAL_JSON from "../src/data/regional.json" with { type: "json" };
 
 const ROOT = process.cwd();
 const OUT_JSON = path.join(ROOT, "src/data/wiki.json");
@@ -441,6 +442,17 @@ async function main() {
     }
   }
 
+  // European (EBU), British and Commonwealth champions (scripts/import-regional.mjs) who have an English article
+  for (const hs of Object.values(REGIONAL_JSON.titles)) {
+    for (const h of hs) {
+      if (!h.wiki) continue;
+      const slug = slugify(h.name);
+      if (roster.some((r) => r.slug === slug || r.candidates.includes(h.wiki))) continue;
+      const sex = h.division.startsWith("women-") ? "F" : "M";
+      roster.push({ slug, candidates: [h.wiki], division: h.division, sex, seed: false, regional: true });
+    }
+  }
+
   const prev = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, "utf8")) : { fighters: {} };
   const fighters = {};
   const failed = [];
@@ -498,6 +510,7 @@ async function main() {
         division: champDivision || r.division,
         seed: r.seed,
         ...(r.legend ? { legend: true } : {}),
+        ...(r.regional ? { regional: true } : {}),
         titles: [...new Set([...titles, ...fTitles])],
         ...(() => {
           const ib = parseInfobox($);
@@ -592,7 +605,7 @@ function validate(next, prevFighters) {
   const fatal = [];
   const warnings = [];
   const today = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
-  const core = (fs) => Object.values(fs).filter((f) => f.seed || f.legend || (f.titles ?? []).length);
+  const core = (fs) => Object.values(fs).filter((f) => f.seed || f.legend || f.regional || (f.titles ?? []).length);
   const prevCore = core(prevFighters).length;
   if (!ONLY.length && prevCore && core(next).length < prevCore * 0.9)
     fatal.push(`only ${core(next).length} core fighters imported (was ${prevCore})`);

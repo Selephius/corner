@@ -15,15 +15,8 @@ export interface MatchupCard {
   b: { slug: string; name: string; country: string; record: string; rating: number; image: string | null };
 }
 
-const TAG_STYLE: Record<string, string> = {
-  "Undisputed on the line": "bg-amber-400/20 text-amber-300",
-  Unification: "bg-amber-400/15 text-amber-300",
-  "Title fight": "bg-amber-400/10 text-amber-200/80",
-  "Undefeated clash": "bg-emerald-500/15 text-emerald-300",
-  Superfight: "bg-fuchsia-500/15 text-fuchsia-300",
-  "P4P clash": "bg-blood/20 text-red-300",
-  "Fan favourite": "bg-corner-blue/15 text-blue-300",
-};
+// one quiet line instead of a row of coloured pills: titles in gold (gold = titles), the rest in text colour
+const TITLE_TAGS = new Set(["Undisputed on the line", "Unification", "Title fight"]);
 
 export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
   const { t, href, div, locale } = useI18n();
@@ -60,7 +53,7 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
           </select>
           <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
-            <Link key={n} href={url(n, dv)} className={`rounded-md px-3 py-1.5 ${n === min ? "bg-blood font-semibold" : "border border-line text-mute hover:text-white"}`}>
+            <Link key={n} href={url(n, dv)} className={`rounded-md px-3 py-1.5 ${n === min ? "bg-canvas font-semibold text-ink" : "border border-line text-mute hover:text-white"}`}>
               {n}★+
             </Link>
           ))}
@@ -90,13 +83,13 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
               )}
             </div>
             {u.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 px-5 pb-3">
-                {u.tags.map((tag) => (
-                  <span key={tag} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${TAG_STYLE[tag] ?? "bg-panel-2 text-mute"}`}>
+              <p className="flex flex-wrap gap-x-3 gap-y-0.5 px-5 pb-3 text-xs font-semibold">
+                {u.tags.slice(0, 3).map((tag) => (
+                  <span key={tag} className={TITLE_TAGS.has(tag) ? "text-gold" : "text-canvas/70"}>
                     {t.wanted.tags[tag] ?? tag}
                   </span>
                 ))}
-              </div>
+              </p>
             )}
             <div className="px-5 pb-5">
               <div className="flex h-2 overflow-hidden rounded-full bg-panel-2">
@@ -105,7 +98,7 @@ export function MatchupsView({ fights }: { fights: MatchupCard[] }) {
               </div>
               <div className="mt-1 flex justify-between text-xs text-mute tabular">
                 <span>{pct(u.pA)}</span>
-                <Link href={href(`/compare?a=${u.a.slug}&b=${u.b.slug}`)} className="hover:text-white">{t.wanted.tale}</Link>
+                <Link href={href(`/compare?a=${u.a.slug}&b=${u.b.slug}`)} className="underline decoration-line underline-offset-4 hover:text-white">{t.predict.preview}</Link>
                 <span>{pct(1 - u.pA)}</span>
               </div>
             </div>

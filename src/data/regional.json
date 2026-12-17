@@ -1,0 +1,271 @@
+{
+ "fetchedAt": "2026-12-16",
+ "titles": {
+  "EBU": [
+   {
+    "division": "heavyweight",
+    "name": "Labinot Xhoxhaj",
+    "wiki": "Labinot Xhoxhaj"
+   },
+   {
+    "division": "cruiserweight",
+    "name": "Viddal Riley",
+    "wiki": "Viddal Riley"
+   },
+   {
+    "division": "light-heavyweight",
+    "name": "Luca D'Ortenzi",
+    "wiki": null
+   },
+   {
+    "division": "super-middleweight",
+    "name": "Jose Luis Navarro Jr.",
+    "wiki": null
+   },
+   {
+    "division": "middleweight",
+    "name": "George Liddard",
+    "wiki": "George Liddard"
+   },
+   {
+    "division": "super-welterweight",
+    "name": "Milan Prat",
+    "wiki": null
+   },
+   {
+    "division": "welterweight",
+    "name": "Aaron Alhambra",
+    "wiki": null
+   },
+   {
+    "division": "super-lightweight",
+    "name": "Jon Fernandez",
+    "wiki": null
+   },
+   {
+    "division": "lightweight",
+    "name": "Jokin Garcia",
+    "wiki": null
+   },
+   {
+    "division": "super-featherweight",
+    "name": "Josh Padley",
+    "wiki": "Josh Padley"
+   },
+   {
+    "division": "featherweight",
+    "name": "Liam Davies",
+    "wiki": "Liam Davies (boxer)"
+   },
+   {
+    "division": "super-bantamweight",
+    "name": "Francesco De Rosa",
+    "wiki": null
+   },
+   {
+    "division": "bantamweight",
+    "name": "Cristian Zara",
+    "wiki": null
+   },
+   {
+    "division": "flyweight",
+    "name": "Conner Kelsall",
+    "wiki": "Conner Kelsall"
+   },
+   {
+    "division": "women-super-featherweight",
+    "name": "Martina Righi",
+    "wiki": null
+   },
+   {
+    "division": "women-super-bantamweight",
+    "name": "Narymane Benloucif",
+    "wiki": null
+   },
+   {
+    "division": "women-bantamweight",
+    "name": "Gloria Peritore",
+    "wiki": "Gloria Peritore"
+   },
+   {
+    "division": "women-super-flyweight",
+    "name": "Fara El Bousairi",
+    "wiki": null
+   },
+   {
+    "division": "women-light-flyweight",
+    "name": "Tatiana Perez",
+    "wiki": null
+   },
+   {
+    "division": "women-minimumweight",
+    "name": "Maria Luz Peral",
+    "wiki": null
+   }
+  ],
+  "BRITISH": [
+   {
+    "division": "heavyweight",
+    "name": "Richard Riakporhe",
+    "wiki": "Richard Riakporhe"
+   },
+   {
+    "division": "cruiserweight",
+    "name": "Pat Brown",
+    "wiki": "Patrick Brown (boxer)"
+   },
+   {
+    "division": "super-middleweight",
+    "name": "Callum Simpson",
+    "wiki": null
+   },
+   {
+    "division": "middleweight",
+    "name": "George Liddard",
+    "wiki": "George Liddard"
+   },
+   {
+    "division": "super-welterweight",
+    "name": "Bilal Fawaz",
+    "wiki": "Bilal Fawaz"
+   },
+   {
+    "division": "welterweight",
+    "name": "Constantin Ursu",
+    "wiki": "Constantin Ursu"
+   },
+   {
+    "division": "super-lightweight",
+    "name": "Luke McCormack",
+    "wiki": "Luke McCormack (boxer)"
+   },
+   {
+    "division": "lightweight",
+    "name": "Louie O'Doherty",
+    "wiki": "Louie O'Doherty"
+   },
+   {
+    "division": "super-featherweight",
+    "name": "Royston Barney-Smith",
+    "wiki": "Royston Barney-Smith"
+   },
+   {
+    "division": "super-bantamweight",
+    "name": "Dylan Arbuckle",
+    "wiki": null
+   },
+   {
+    "division": "bantamweight",
+    "name": "Harvey Smith",
+    "wiki": null
+   },
+   {
+    "division": "flyweight",
+    "name": "Hamza Uddin",
+    "wiki": "Hamza Uddin"
+   }
+  ],
+  "COMMONWEALTH": [
+   {
+    "division": "heavyweight",
+    "name": "Moses Itauma",
+    "wiki": "Moses Itauma"
+   },
+   {
+    "division": "light-heavyweight",
+    "name": "Lewis Edmondson",
+    "wiki": "Lewis Edmondson"
+   },
+   {
+    "division": "super-middleweight",
+    "name": "Troy Williamson",
+    "wiki": "Troy Williamson (boxer)"
+   },
+   {
+    "division": "middleweight",
+    "name": "George Liddard",
+    "wiki": "George Liddard"
+   },
+   {
+    "division": "super-welterweight",
+    "name": "Bilal Fawaz",
+    "wiki": "Bilal Fawaz"
+   },
+   {
+    "division": "welterweight",
+    "name": "Constantin Ursu",
+    "wiki": "Constantin Ursu"
+   },
+   {
+    "division": "super-lightweight",
+    "name": "Ben Marksby",
+    "wiki": null
+   },
+   {
+    "division": "lightweight",
+    "name": "Louie O'Doherty",
+    "wiki": "Louie O'Doherty"
+   },
+   {
+    "division": "super-featherweight",
+    "name": "Royston Barney-Smith",
+    "wiki": "Royston Barney-Smith"
+   },
+   {
+    "division": "featherweight",
+    "name": "Colm Murphy",
+    "wiki": null
+   },
+   {
+    "division": "super-bantamweight",
+    "name": "Tyrone Buttigieg",
+    "wiki": null
+   },
+   {
+    "division": "bantamweight",
+    "name": "Harvey Smith",
+    "wiki": null
+   },
+   {
+    "division": "super-flyweight",
+    "name": "Matthew McHale",
+    "wiki": "Matthew McHale"
+   },
+   {
+    "division": "flyweight",
+    "name": "Hamza Uddin",
+    "wiki": "Hamza Uddin"
+   },
+   {
+    "division": "light-flyweight",
+    "name": "Craig Derbyshire",
+    "wiki": "Craig Derbyshire"
+   },
+   {
+    "division": "women-super-lightweight",
+    "name": "Sarah Achieng",
+    "wiki": null
+   },
+   {
+    "division": "women-super-featherweight",
+    "name": "Jade Pearce",
+    "wiki": null
+   },
+   {
+    "division": "women-super-bantamweight",
+    "name": "Tysie Gallagher",
+    "wiki": "Tysie Gallagher"
+   },
+   {
+    "division": "women-bantamweight",
+    "name": "Megan Redstall",
+    "wiki": null
+   },
+   {
+    "division": "women-super-flyweight",
+    "name": "Shannon Ryan",
+    "wiki": "Shannon Ryan"
+   }
+  ]
+ }
+}

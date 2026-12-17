@@ -7,7 +7,8 @@ import { FIGHTERS, ORGANIZATIONS, WEIGHT_CLASSES, type OrgCode, type SeedFighter
 import { WIKI, type WikiBout, type WikiImage } from "@/data/wiki";
 import { compareFighters } from "@/lib/compare";
 import { divisionName } from "@/lib/divisions";
-import { moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
+import { REGIONAL_HOLDERS, type RegionalCode } from "@/data/regional";
+import { REGIONAL_TITLE_STAKES, moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
 
 export const AS_OF = WIKI.fetchedAt;
 export const DATA_SOURCE = WIKI.source;
@@ -74,6 +75,8 @@ export interface Fighter {
   reach: number | null;
   division: string;
   titles: OrgCode[];
+  /** European (EBU), British and Commonwealth titles currently held */
+  regional: RegionalCode[];
   record: [w: number, l: number, d: number, ko: number];
   nc: number;
   status: "Active" | "Inactive" | "Retired";
@@ -124,6 +127,20 @@ const SECONDARY = /inter-?continental|international|silver|youth|interim|regular
 const isWorldTitle = (notes: string | null) => !!notes && notes.split(";").some((n) => WORLD_TITLE.test(n) && !SECONDARY.test(n));
 
 /**
+ * European (EBU), British (Lonsdale) and Commonwealth titles mentioned in bout notes.
+ * Lesser belts that borrow the name ("WBO European", "IBF European", "European Union", "WBC Silver") don't count.
+ */
+export function regionalTitles(notes: string | null): RegionalCode[] {
+  if (!notes || !/title/i.test(notes)) return [];
+  const s = notes.replace(/\b(WBO|WBC|IBF|WBA|IBO|WBF|WBU|IBA|GBU)\s+(European|British|Commonwealth)\b/gi, "").replace(/European Union/gi, "");
+  const out: RegionalCode[] = [];
+  if (/\bEuropean\b|\bEBU\b/i.test(s)) out.push("EBU");
+  if (/\bBritish\b|\bLonsdale\b/i.test(s) && !/\bBritish (Masters|Central Area|Southern Area)\b/i.test(s)) out.push("BRITISH");
+  if (/\bCommonwealth\b/i.test(s)) out.push("COMMONWEALTH");
+  return out;
+}
+
+/**
  * Estimated rating of an opponent who has no CORNER. profile. Fixed (not updated),
  * based on how deep into the tracked fighter's career the bout came and what was at stake.
  */
@@ -131,6 +148,7 @@ export function stubRating(priorBouts: number, notes: string | null, rounds: num
   let r = 1300 + 15 * Math.min(priorBouts, 20); // debut ≈ 1300 … 20+ fights in ≈ 1600
   if (rounds !== null && rounds <= 6) r = Math.min(r, 1400);
   if (notes && /title|eliminator/i.test(notes)) r = Math.max(r, 1550);
+  if (regionalTitles(notes).length) r = Math.max(r, 1600);
   if (isWorldTitle(notes)) r = Math.max(r, 1700);
   return r;
 }
@@ -290,6 +308,7 @@ function build() {
       method,
       daysSinceLastA: lastDate.has(ev.a) ? days(lastDate.get(ev.a)!, ev.date) : 0,
       daysSinceLastB: ev.b && lastDate.has(ev.b) ? days(lastDate.get(ev.b)!, ev.date) : 0,
+      stakes: !isWorldTitle(bw.notes) && regionalTitles(bw.notes).length ? REGIONAL_TITLE_STAKES : 1,
     });
 
     const titleFight = isWorldTitle(bw.notes);
@@ -343,6 +362,9 @@ function build() {
       : sf?.record ?? [0, 0, 0, 0];
     const lastFight = fb[0]?.date ?? null;
     const titles = (w ? w.titles : (sf?.titles ?? [])).filter((t): t is OrgCode => ORGANIZATIONS.some((o) => o.code === t));
+    const regional = (Object.entries(REGIONAL_HOLDERS.titles) as [RegionalCode, typeof REGIONAL_HOLDERS.titles.EBU][])
+      .filter(([, hs]) => hs.some((h) => (h.wiki && w?.wiki && h.wiki === w.wiki) || fold(h.name) === fold(w?.name ?? (sf ? `${sf.first} ${sf.last}` : ""))))
+      .map(([c]) => c);
     const legend = !!w?.legend;
     // peak: best rating once the fighter has 10+ bouts (early-career ratings are too uncertain)
     const settled = hist.filter((p, i) => i >= Math.min(10, hist.length - 1));
@@ -367,6 +389,7 @@ function build() {
       reach: w?.reachCm ?? sf?.reach ?? null,
       division: womenDivision(w?.division ?? sf!.division, fb),
       titles,
+      regional,
       record,
       nc: fb.filter((b) => b.result === "NC").length,
       status: legend ? "Retired" : !sf?.comeback && lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
@@ -602,4 +625,12 @@ export function findFighterByName(name: string): Fighter | null {
     }
   }
   return NAME_INDEX.get(nameKey(name)) ?? null;
+}
+
+/** Current EBU / British / Commonwealth holders, linked to CORNER. profiles where we have one. */
+export function getRegionalHolders(code: RegionalCode) {
+  return REGIONAL_HOLDERS.titles[code].map((h) => ({
+    ...h,
+    fighter: DB.fighters.find((f) => f.regional.includes(code) && (f.name === h.name || fold(f.name) === fold(h.name) || (h.wiki && WIKI.fighters[f.slug]?.wiki === h.wiki))) ?? null,
+  }));
 }

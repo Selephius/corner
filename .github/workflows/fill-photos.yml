@@ -1,7 +1,8 @@
 name: Fill missing photos
 
-# Quick manual run: looks up free photos (Wikidata / Commons) only for fighters that have none,
-# in a handful of batched requests, and publishes them. The weekly refresh does the same at its end.
+# Quick manual run: looks up free photos (Wikidata / Commons / other-language Wikipedias) for fighters
+# that have none, swaps small photos for larger versions of the same file, and publishes them.
+# The weekly refresh does the same.
 on:
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +32,11 @@ jobs:
           restore-keys: wiki-cache-
       - name: Find photos
         run: node scripts/fill-photos.mjs
+      - name: Larger versions of small photos
+        env:
+          UPGRADE_MINUTES: "70" # Wikimedia throttles hard; whatever is done gets committed, the next run continues
+          WIKI_GAP_MS: "3000"
+        run: node scripts/upgrade-photos.mjs
       - uses: actions/cache/save@v4
         if: always()
         with:
@@ -49,8 +55,9 @@ jobs:
           fi
           git config user.name "corner-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add missing fighter photos from Wikidata / Commons"
-          # main may have moved while this ran (e.g. a merged pull request): replay the data commit on top
-          git pull --rebase origin main
-          git push origin HEAD:main
-          gh workflow run pages.yml --ref main
+          git commit -m "Fighter photos: fill missing, larger versions (Wikidata / Commons)"
+          # commit back to the branch this ran on (main, or a work branch for a preview);
+          # the branch may have moved while this ran: replay the photo commit on top
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          if [ "$GITHUB_REF_NAME" = main ]; then gh workflow run pages.yml --ref main; fi

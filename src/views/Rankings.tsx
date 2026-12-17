@@ -38,7 +38,7 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
           href={href(`/rankings/${x.key}`)}
           role="tab"
           aria-selected={x.on}
-          className={`rounded-md px-3 py-2 text-center ${x.on ? "bg-blood text-white" : "text-mute hover:bg-panel-2 hover:text-white"}`}
+          className={`rounded-md px-3 py-2 text-center ${x.on ? "bg-canvas font-semibold text-ink" : "text-mute hover:bg-panel-2 hover:text-white"}`}
         >
           {x.label}
         </Link>
@@ -61,7 +61,7 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
             <li key={k}>
               <Link
                 href={href(`/rankings/${k}`)}
-                className={`block rounded-md px-3 py-1.5 text-sm ${k === division ? "bg-blood font-semibold text-white" : "text-mute hover:bg-panel hover:text-white"}`}
+                className={`block rounded-md px-3 py-1.5 text-sm ${k === division ? "bg-canvas font-semibold text-ink" : "text-mute hover:bg-panel hover:text-white"}`}
               >
                 {short(k)}
               </Link>

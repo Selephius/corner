@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui";
-import { MOV, WEIGHT_MOVE_CARRY } from "@/lib/rating/glicko2";
+import { MOV, REGIONAL_TITLE_STAKES, WEIGHT_MOVE_CARRY } from "@/lib/rating/glicko2";
 import { alternates, fmt, i18n, rich, type Locale } from "@/i18n";
 
 export const methodologyMeta = (locale: Locale): Metadata => ({ title: i18n(locale).t.method.metaTitle, alternates: alternates(locale, "/methodology/") });
@@ -21,6 +21,7 @@ export default function Methodology({ locale }: { locale: Locale }) {
           <H>{m.modsH}</H>
           <ul className="list-disc space-y-1 pl-5">
             <li>{rich(fmt(m.mov, { list }))}</li>
+            <li>{rich(fmt(m.regional, { pct: Math.round((REGIONAL_TITLE_STAKES - 1) * 100) }))}</li>
             <li>{rich(m.inactivity)}</li>
             <li>{rich(fmt(m.moveUp, { pct: Math.round(WEIGHT_MOVE_CARRY * 100) }))}</li>
           </ul>

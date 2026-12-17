@@ -1,6 +1,6 @@
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo } from "next/font/google";
+import { Big_Shoulders, Libre_Franklin } from "next/font/google";
 import Link from "@/components/Link";
 import { Logo } from "@/components/Logo";
 import { NavLink } from "@/components/NavLink";
@@ -8,13 +8,13 @@ import { CommandK } from "@/components/CommandK";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleProvider } from "@/i18n/client";
 import { AS_OF } from "@/lib/data";
-import { SITE_URL } from "@/lib/site";
+import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "@/lib/site";
 import { i18n, LOCALE_META, type Locale } from "@/i18n";
 
-// Anton covers Latin incl. Czech, Polish and German letters.
-const anton = Anton({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-anton" });
-// Archivo: a grotesque with narrow widths, close to fight-night print; the width axis is used for small labels
-const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" });
+// Big Shoulders: condensed display face drawn after Chicago's old fight and street posters (headings, big numbers)
+const display = Big_Shoulders({ weight: ["800"], subsets: ["latin", "latin-ext"], variable: "--font-display-face" });
+// Libre Franklin: a Franklin Gothic revival, the typeface of classic sports pages (body text)
+const text = Libre_Franklin({ subsets: ["latin", "latin-ext"], variable: "--font-text-face" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -32,6 +32,7 @@ export function shellMetadata(locale: Locale): Metadata {
     twitter: { card: "summary_large_image" },
     title: { default: t.meta.siteTitle, template: "%s · CORNER." },
     description: t.meta.siteDesc,
+    ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
   };
 }
 
@@ -47,7 +48,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     { href: "/compare", label: t.nav.compare },
   ];
   return (
-    <html lang={locale} className={`${anton.variable} ${archivo.variable}`}>
+    <html lang={locale} className={`${display.variable} ${text.variable}`}>
       <body className="min-h-screen">
         <LocaleProvider locale={locale}>
           <a href="#main" className="skip-link">
@@ -79,9 +80,16 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
           <main id="main" className="safe-px mx-auto max-w-7xl py-6 sm:py-8">{children}</main>
           <footer className="safe-x safe-b mt-16 border-t border-line">
             <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-xs text-mute md:flex-row md:justify-between md:gap-8">
-              <span>
+              <span className="flex flex-col">
+                <span>
                 <span className="font-display text-base text-white">CORNER<span className="text-blood">.</span></span> · {t.meta.about}{" "}
                 <Link href={href("/methodology")} className="underline hover:text-white">{t.nav.methodology}</Link>
+                </span>
+                <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  <Link href={href("/privacy")} className="hover:text-white">{t.legal.footer.privacy}</Link>
+                  <Link href={href("/terms")} className="hover:text-white">{t.legal.footer.terms}</Link>
+                  <Link href={href("/contact")} className="hover:text-white">{t.legal.footer.contact}</Link>
+                </span>
               </span>
               <span>
                 {t.meta.dataFrom}{" "}

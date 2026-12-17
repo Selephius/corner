@@ -15,8 +15,8 @@
   --color-win: #22c55e;
   --color-loss: #ef4444;
   --color-draw: #9ca3af;
-  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-text-face), ui-sans-serif, system-ui, sans-serif;
 }
 
 html { background: var(--color-ink); color: var(--color-canvas); }
