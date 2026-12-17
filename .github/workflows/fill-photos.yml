@@ -63,6 +63,7 @@ jobs:
         env:
           PHOTOS: ${{ inputs.photos }}
           PREVIEW: ${{ inputs.preview && '--preview' || '' }}
+          PHOTO_WIDTH: ${{ inputs.preview && '2400' || '1200' }}
           WIKI_GAP_MS: "3000"
         run: |
           IFS=';' read -ra P <<< "$PHOTOS"
