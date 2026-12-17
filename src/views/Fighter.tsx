@@ -1,3 +1,4 @@
+import { surname } from "@/components/Prediction";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -537,7 +538,7 @@ export default function Fighter({
           href={href(`/compare?a=${f.slug}`)}
           className="inline-block rounded-lg bg-canvas px-5 py-2.5 text-sm font-bold text-ink hover:bg-white"
         >
-          {fmt(t.fighter.compare, { name: f.name.split(" ").at(-1)! })}
+          {fmt(t.fighter.compare, { name: surname(f.name) })}
         </Link>
       </div>
     </div>

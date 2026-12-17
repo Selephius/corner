@@ -528,7 +528,7 @@ export type RankingKey = string; // weight-class slug | "p4p"
 
 export interface RankingRow {
   rank: number;
-  movement: number | null; // + = moved up vs 6 months ago, null = new entry
+  movement: number | null; // + = moved up vs 30 days ago, null = new entry
   fighter: Fighter;
 }
 
@@ -547,7 +547,7 @@ export function rankingKeys(): string[] {
 export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
   const list = pool(key);
   const now = [...list].sort((a, b) => b.rating - a.rating);
-  const past = monthsAgo(AS_OF, 6);
+  const past = monthsAgo(AS_OF, 1);
   const before = list
     .filter((f) => f.history[0].date <= past)
     .sort((a, b) => ratingAt(b, past) - ratingAt(a, past))
