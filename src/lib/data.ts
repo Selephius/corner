@@ -295,14 +295,20 @@ function build() {
 
   // opponents without a profile who met 2+ tracked fighters get their own rating (RATING.sharedOpponents)
   const oppKey = (bw: WikiBout) => (bw.opponentWiki ? `w:${bw.opponentWiki}` : `n:${fold(bw.opponent)}`);
-  const metBy = new Map<string, Set<string>>();
-  for (const ev of events) if (!ev.b) metBy.set(oppKey(ev.bw), (metBy.get(oppKey(ev.bw)) ?? new Set()).add(ev.a));
+  // two tracked fighters must have met him within SHARED_YEARS of each other, and a gap longer than that
+  // starts a new person: a name alone can belong to different boxers in different eras
+  const SHARED_YEARS = 4;
+  const metBy = new Map<string, { a: string; date: string }[]>();
+  for (const ev of events) if (!ev.b) metBy.set(oppKey(ev.bw), [...(metBy.get(oppKey(ev.bw)) ?? []), { a: ev.a, date: ev.date }]);
+  const isShared = (key: string, a: string, date: string) =>
+    (metBy.get(key) ?? []).some((m) => m.a !== a && Math.abs(days(m.date, date)) <= SHARED_YEARS * 365);
   const shared = new Map<string, { st: RatingState; last: string }>();
 
   // home and age: rating points added to a side's strength for the expected result (not stored)
+  // the same order as Fighter.country below, so home ground is tested on the country the site uses
   const countryOf = (s: string) => {
-    const c = factFixes(s).country ?? WIKI.fighters[s]?.country ?? seedBySlug.get(s)?.country ?? null;
-    return c ? (LEGACY_CODES[c] ?? c) : null;
+    const raw = seedBySlug.get(s)?.country ?? WIKI.fighters[s]?.country ?? null;
+    return factFixes(s).country ?? (raw ? (LEGACY_CODES[raw] ?? raw) : null);
   };
   const dobOf = (s: string) => factFixes(s).dob ?? WIKI.fighters[s]?.dob ?? seedBySlug.get(s)?.dob ?? null;
   const edgeOf = (s: string, bw: WikiBout) => edge({ country: countryOf(s), dob: dobOf(s) }, bw.date, bw.country);
@@ -334,17 +340,20 @@ function build() {
     const A0 = state.get(ev.a)!;
     const priorA = count.get(ev.a) ?? 0;
     const titleFight = isWorldTitle(bw.notes);
-    const sk = !ev.b && RATING.sharedOpponents && (metBy.get(oppKey(bw))?.size ?? 0) >= 2 ? oppKey(bw) : null;
-    const sh = sk ? shared.get(sk) : undefined;
+    const sk = !ev.b && RATING.sharedOpponents && isShared(oppKey(bw), ev.a, ev.date) ? oppKey(bw) : null;
+    const seen = sk ? shared.get(sk) : undefined;
+    const sh = seen && days(seen.last, ev.date) <= SHARED_YEARS * 365 ? seen : undefined;
     const stub = { rating: stubRating(priorA, bw.notes, bw.rounds), rd: RATING.stubRd, vol: 0.06 };
     const B0: RatingState = ev.b ? state.get(ev.b)! : (sh?.st ?? stub);
     const daysB = ev.b ? (lastDate.has(ev.b) ? days(lastDate.get(ev.b)!, ev.date) : 0) : sh ? days(sh.last, ev.date) : 0;
     const edgeA = edgeOf(ev.a, bw);
     const edgeB = ev.b ? edgeOf(ev.b, bw) : 0;
+    const daysA = lastDate.has(ev.a) ? days(lastDate.get(ev.a)!, ev.date) : 0;
 
-    // honest test of the model: the prediction made from ratings BEFORE the bout
+    // honest test of the model: the prediction made from ratings BEFORE the bout, with the uncertainty
+    // grown for the layoff exactly as the site does for a fighter's next bout
     if (bw.result === "W" || bw.result === "L") {
-      const p = winProbability(A0, B0, edgeA - edgeB);
+      const p = winProbability(inflateRd(A0, daysA), inflateRd(B0, daysB), edgeA - edgeB);
       const priorB = ev.b ? (count.get(ev.b) ?? 0) : 0;
       predictions.push({ date: ev.date, p, y: bw.result === "W" ? 1 : 0, tracked: !!ev.b, priorA, priorB, world: titleFight });
       // the number shown on the site: decided bouts between two tracked fighters with some history
@@ -363,7 +372,7 @@ function build() {
       outcome,
       method,
       round: bw.round,
-      daysSinceLastA: lastDate.has(ev.a) ? days(lastDate.get(ev.a)!, ev.date) : 0,
+      daysSinceLastA: daysA,
       daysSinceLastB: daysB,
       stakes: (titleFight ? RATING.worldStakes : regional ? RATING.regionalStakes : 1) * (bw.rounds !== null && bw.rounds <= 6 ? RATING.shortBoutStakes : 1),
       edgeA,

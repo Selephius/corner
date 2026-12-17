@@ -3,8 +3,8 @@
  * `scripts/eval-rating.mjs` replays all past bouts with different values and scores the predictions,
  * so a change is kept only when it predicts past fights better. Change values here, not in the code.
  *
- * Tuned 2026-12 on 566 bouts between tracked fighters: log loss 0.643 → 0.595, right calls 63 % → 69 %,
- * better both before and after 2019. Tried and dropped (made predictions worse): a smaller loss for being
+ * Tuned 2026-12 on 566 bouts between tracked fighters: log loss 0.643 → 0.597, right calls 63 % → 69 %,
+ * better both before and after 2019, and removing any one change makes it worse. Tried and dropped (made predictions worse): a smaller loss for being
  * stopped (koLoserFull false), less weight for 4–6 round bouts (shortBoutStakes < 1). tau changes nothing.
  */
 export const RATING = {
