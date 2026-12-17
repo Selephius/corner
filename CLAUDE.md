@@ -71,7 +71,10 @@ and do not run commands themselves.
 - Wikimedia rate-limits this environment's shared IP hard: big thumbnails and uncached originals on
   upload.wikimedia.org answer 429 for minutes. For photo work, run the "Fill missing photos" workflow on the work
   branch instead (`gh workflow run fill-photos.yml -R Selephius/corner --ref claude/more-photos`); it commits back
-  to that branch. Don't commit `src/data/wiki.json` while it runs (its rebase would conflict).
+  to that branch. Don't commit `src/data/wiki.json` / `notable.json` while it runs (its rebase would conflict): cancel it first.
+- Name not found? Full-text search still works when the API is throttled: `https://en.wikipedia.org/w/index.php?search=<name>&fulltext=1`
+  (Wikipedia may spell it differently, e.g. "Děkýš"). The fighter's own spelling goes in `NAME_OVERRIDE` in `import-wikipedia.mjs`.
+- Locally Wikipedia throttles imports to ~1 fighter per few minutes: run anything bigger than a handful on GitHub.
 - When the API is throttled, plain article HTML (`https://en.wikipedia.org/wiki/<Title>`) usually still loads. That
   HTML wraps sections in `<section>`: walk `$("h2, h3, table")` in document order; table cells often link a flag before the name.
 - Partial import: `node scripts/import-wikipedia.mjs <slug> …` refreshes only those fighters and keeps the rest.
@@ -109,7 +112,12 @@ and do not run commands themselves.
 - Fight locations: `place(text, locale)` in `src/lib/places.ts` translates countries, US states and big cities.
 - Upcoming fights: `scripts/import-upcoming.mjs` (ESPN) → `src/lib/upcoming.ts`; `HidePast` hides past cards
   in the browser so the static page stays correct between rebuilds.
-- Fight predictions: `src/lib/predict.ts` (win %, how it ends, likely rounds, reasons; client-safe), shown by
+- World titles = `WORLD_TITLE` minus `SECONDARY` in `data.ts`; a new regional belt name ("WBO Global", "WBA Fedelatin") goes
+  into `SECONDARY`, else it counts as a world title (rating stakes, "world title fights" reason). Bout divisions come from
+  `divisionInText()` in the importer (hyphens normalised).
+- Fight predictions: `src/lib/predict.ts` (win %, how it ends, likely rounds; `candidates()` scores every data-backed
+  reason, the favourite gets `reasons`, the underdog `chances`; a new `ReasonKind` needs `predict.reasons.<kind>` in all 4
+  languages; no outside analyses or CompuBox stats: not free to use; client-safe), shown by
   `Prediction.tsx` on the compare page and as "Tip:" on fight cards. Model accuracy is counted in `data.ts`
   from pre-fight ratings (`getModelAccuracy()`). Poster corners are shared in `PosterCorner.tsx`.
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
@@ -145,7 +153,8 @@ and do not run commands themselves.
   `data.ts` applies **facts** (height, reach, country, date of birth, stance) over the Wikipedia values. Approved fights,
   missing boxers and photos are handled by hand (photos: check the licence and who is in the picture first).
 - **Photos from the owner or other sources**: never use a photo without a written licence from its author (Instagram,
-  press and agency photos are not free). Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
+  press and agency photos are not free; neither are "royalty-free" stock sites: Shutterstock, Getty, Dreamstime, Magnific).
+  Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
 - Not built yet: Google sign-in (the owner must create a Google OAuth client and enable it in Supabase → Auth → Providers),
   custom SMTP, picking the method (KO / points) as well as the winner, an inactivity penalty in the rankings (offered, not
   decided), more languages (Spanish is the next one with the most boxing fans).

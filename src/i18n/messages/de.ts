@@ -359,6 +359,7 @@ const de: Messages = {
     points: "{name} nach Punkten",
     rounds: "Endet der Kampf vorzeitig, dann am ehesten in Runde {from}–{to}",
     round: "Endet der Kampf vorzeitig, dann am ehesten in Runde {from}",
+    winChance: "Siegchance",
     whyFav: "Warum {name}",
     whyDog: "Wo {name} Chancen hat",
     reasons: {

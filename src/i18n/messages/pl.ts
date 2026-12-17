@@ -359,6 +359,7 @@ const pl: Messages = {
     points: "{name} na punkty",
     rounds: "Jeśli walka skończy się przed czasem, najpewniej w rundach {from}–{to}",
     round: "Jeśli walka skończy się przed czasem, najpewniej w {from}. rundzie",
+    winChance: "szansa na wygraną",
     whyFav: "Dlaczego {name}",
     whyDog: "Gdzie szansa: {name}",
     reasons: {
