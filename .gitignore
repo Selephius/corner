@@ -7,3 +7,4 @@ next-env.d.ts
 .wiki-cache
 public/flags
 reports/
+/photo-preview
