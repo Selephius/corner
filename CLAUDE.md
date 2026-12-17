@@ -102,9 +102,11 @@ and do not run commands themselves.
 - **Accounts (Supabase)**: project `jsfjaccjqpzqjnguckbz` (URL and *publishable* key are in `src/lib/site.ts`; never put a
   secret / service_role key anywhere). Sign-in by e-mail link, no password. Tables `watchlist` and `picks` (RLS: own rows only;
   the Data API needs explicit grants), public totals through `pick_totals()`; `delete_my_account()` lets users delete themselves.
-  SQL to run by hand in the Supabase SQL Editor lives in `supabase/migrations/0002_*.sql`, `0003_*.sql` (`0001` is an old, larger
-  plan and is not used). Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it),
-  `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx`.
+  SQL to run by hand in the Supabase SQL Editor lives in `supabase/migrations/0002_*.sql` … `0005_*.sql` (`0001` is an old, larger
+  plan and is not used). `0005_tipsters.sql`: nicknames (`profiles`, filtered by `blocked_words`, once-a-day change), public
+  `tipster_board()` (opt-in, 5+ decided picks), `fight_results` written by a moderator on `/admin` ("Record results", matched from
+  the static bout data by `lib/pickMatch.ts`), reports and bans. Tested on a local Postgres 16 with a stub `auth` schema. Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it),
+  `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx` (picks are marked right/wrong from the static bout data, matched by date ±2 days and surnames; JSON export; delete asks twice).
   Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
   Free plan e-mail sending is limited to ~2 per hour: add custom SMTP or Google sign-in before promoting the feature.
 - **Fan suggestions** (`supabase/migrations/0004_suggestions.sql`): `SuggestButton` (`components/Suggest.tsx`) on profiles

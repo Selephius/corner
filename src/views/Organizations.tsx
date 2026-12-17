@@ -30,7 +30,7 @@ export default function Organizations({ locale }: { locale: Locale }) {
           const held = byOrg[o.code].filter((x) => x.champion).length;
           const info = t.orgs.info[o.code];
           return (
-            <Link key={o.code} href={href(`/organizations/${o.code.toLowerCase()}`)} className="group rounded-xl border border-line bg-panel p-5 hover:border-mute" style={{ borderTopColor: o.color, borderTopWidth: 3 }}>
+            <Link key={o.code} href={href(`/organizations/${o.code.toLowerCase()}`)} className="group flex flex-col rounded-xl border border-line bg-panel p-5 hover:border-mute focus-visible:outline-2 focus-visible:outline-offset-2" style={{ borderTopColor: o.color, borderTopWidth: 3, outlineColor: o.color }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset(o.belt.src)} alt={fmt(t.orgs.beltAlt, { org: o.code })} loading="lazy" className="mb-4 h-36 w-full rounded-lg bg-white object-cover" />
               <div className="font-display text-4xl" style={{ color: o.color }}>{o.code}</div>
@@ -39,8 +39,14 @@ export default function Organizations({ locale }: { locale: Locale }) {
                 {fmt(t.orgs.founded, { year: o.founded })}
                 {info?.note ? ` (${info.note})` : ""}
               </div>
-              <p className="mt-3 text-sm text-zinc-300">{info?.notes}</p>
-              <div className="mt-4 text-xs font-semibold text-mute group-hover:text-white">{plural(t.orgs.held, held)}</div>
+              <p className="mb-4 mt-3 text-sm text-zinc-300">{info?.notes}</p>
+              {/* the whole card opens the champions list; this bar says so */}
+              <div
+                className="mt-auto rounded-md px-3 py-2 text-sm font-semibold underline-offset-4 transition-colors group-hover:underline"
+                style={{ color: o.color, background: `color-mix(in srgb, ${o.color} 14%, transparent)` }}
+              >
+                {plural(t.orgs.held, held)}
+              </div>
             </Link>
           );
         })}
@@ -127,61 +133,87 @@ export default function Organizations({ locale }: { locale: Locale }) {
             );
           })}
         </div>
-        <p className="border-t border-line px-5 py-2 text-[11px] text-mute">{t.orgs.womenNote}</p>
       </Card>
       <section className="space-y-6 border-t border-line pt-8">
         <div>
           <h2 className="font-display text-4xl uppercase">{R.title}</h2>
           <p className="mt-1 max-w-3xl text-sm text-mute">{R.intro}</p>
         </div>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="flex flex-wrap gap-x-8 gap-y-3">
           {REGIONAL.map((r) => (
-            <div key={r.code} className="border-t-2 pt-3" style={{ borderColor: r.color }}>
-              <div className="font-display text-2xl uppercase">{R.badge[r.code]}</div>
-              <div className="text-xs text-mute">{r.name} · {fmt(t.orgs.founded, { year: r.founded })}</div>
-              <p className="mt-2 text-sm text-zinc-300">{R.info[r.code]}</p>
+            <div key={r.code} className="border-t-2 pt-2" style={{ borderColor: r.color }}>
+              <div className="font-display text-2xl uppercase leading-none">{R.badge[r.code]}</div>
+              <div className="mt-1 text-xs text-mute">{r.name} · {fmt(t.orgs.founded, { year: r.founded })}</div>
             </div>
           ))}
         </div>
-        <Card title={R.byDivision}>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs text-mute">
-                <tr>
-                  <th className="px-5 py-3 font-semibold">{t.orgs.division}</th>
-                  {REGIONAL.map((r) => (
-                    <th key={r.code} className="px-5 py-3 font-semibold">
-                      <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: r.color }} aria-hidden />
-                      {R.badge[r.code]}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {regionalRows.map((w) => (
-                  <tr key={w.slug} className="border-t border-line">
-                    <td className="whitespace-nowrap px-5 py-3 font-medium">{div(w.slug)}</td>
-                    {REGIONAL.map((r) => {
-                      const h = regional[r.code].find((x) => x.division === w.slug);
-                      return (
-                        <td key={r.code} className="whitespace-nowrap px-5 py-3">
-                          {!h ? (
-                            <span className="text-mute">—</span>
-                          ) : h.fighter ? (
-                            <Link href={href(`/fighters/${h.fighter.slug}`)} className="hover:text-blood">{flag(h.fighter.country)} {h.fighter.name}</Link>
-                          ) : (
-                            <span className="text-zinc-300" title={R.noProfile}>{h.name}</span>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
+        <details className="group max-w-3xl text-sm">
+          <summary className="cursor-pointer text-mute underline decoration-line underline-offset-4 hover:text-canvas">{R.about}</summary>
+          <ul className="mt-2 space-y-1.5 text-zinc-300">
+            {REGIONAL.map((r) => (
+              <li key={r.code}>
+                <span className="font-semibold" style={{ color: r.color }}>{R.badge[r.code]}.</span> {R.info[r.code]}
+              </li>
+            ))}
+          </ul>
+        </details>
+        <div className="overflow-x-auto border-t border-line">
+          <table className="w-full text-left text-sm">
+            <thead className="text-xs text-mute">
+              <tr>
+                <th className="py-3 pr-5 font-semibold">{t.orgs.division}</th>
+                {REGIONAL.map((r) => (
+                  <th key={r.code} className="px-5 py-3 font-semibold">
+                    <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: r.color }} aria-hidden />
+                    {R.badge[r.code]}
+                  </th>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="border-t border-line px-5 py-2 text-[11px] text-mute">{R.note}</p>
-        </Card>
+              </tr>
+            </thead>
+            <tbody>
+              {regionalRows.map((w) => {
+                // one cell per holder: a boxer holding neighbouring titles gets one wide cell
+                const hs = REGIONAL.map((r) => regional[r.code].find((x) => x.division === w.slug) ?? null);
+                const who = (h: (typeof hs)[number]) => (h ? (h.fighter?.slug ?? h.name) : null);
+                const cells: { h: (typeof hs)[number]; span: number; codes: string[] }[] = [];
+                hs.forEach((h, i) => {
+                  const last = cells[cells.length - 1];
+                  if (last && h && who(last.h) === who(h)) (last.span++, last.codes.push(REGIONAL[i].code));
+                  else cells.push({ h, span: 1, codes: [REGIONAL[i].code] });
+                });
+                return (
+                  <tr key={w.slug} className="border-t border-line">
+                    <td className="whitespace-nowrap py-3 pr-5 font-medium">{div(w.slug)}</td>
+                    {cells.map(({ h, span, codes }, i) => (
+                      <td key={i} colSpan={span} className={`whitespace-nowrap px-5 py-3 ${span > 1 ? "text-center" : ""}`}>
+                        {!h ? (
+                          <span className="text-mute">—</span>
+                        ) : (
+                          <>
+                            {h.fighter ? (
+                              <Link href={href(`/fighters/${h.fighter.slug}`)} className={`hover:text-blood ${span === 3 ? "font-semibold" : ""}`}>{flag(h.fighter.country)} {h.fighter.name}</Link>
+                            ) : (
+                              <span className="text-zinc-400" title={R.noProfile}>{h.name}</span>
+                            )}
+                            {span > 1 && (
+                              <span className="ml-2 inline-flex items-center gap-1 align-middle" aria-hidden={span < 3}>
+                                {codes.map((c) => (
+                                  <span key={c} className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: REGIONAL.find((r) => r.code === c)!.color }} />
+                                ))}
+                                {span === 3 && <span className="ml-1 text-xs font-semibold text-gold">{R.holdsAll}</span>}
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p className="border-t border-line py-2 text-[11px] text-mute">{R.note}</p>
+        </div>
       </section>
     </div>
   );

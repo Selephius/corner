@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Card } from "@/components/ui";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { HidePast } from "@/components/HidePast";
+import { TipsterBoard } from "@/components/TipsterBoard";
 import { UPCOMING_SOURCE, getUpcoming, type UpcomingEvent } from "@/lib/upcoming";
 import { place } from "@/lib/places";
 import { alternates, i18n, type Locale } from "@/i18n";
@@ -60,6 +61,7 @@ export default function Upcoming({ locale }: { locale: Locale }) {
           </div>
         </div>
       ))}
+      <TipsterBoard />
       <p className="text-xs text-mute">
         {t.upcoming.sourceNote}{" "}
         <a href={UPCOMING_SOURCE} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">ESPN</a>

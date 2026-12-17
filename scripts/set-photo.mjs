@@ -24,7 +24,7 @@ for (const [slug, raw] of pairs) {
     continue;
   }
   const meta = await wikiGet(
-    `https://commons.wikimedia.org/w/api.php?format=json&formatversion=2&action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200&titles=${encodeURIComponent(title)}`,
+    `https://commons.wikimedia.org/w/api.php?format=json&formatversion=2&action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=${Number(process.env.PHOTO_WIDTH) || 1200}&titles=${encodeURIComponent(title)}`,
     { maxAgeH: 1 },
   );
   const ii = meta ? JSON.parse(meta).query?.pages?.[0]?.imageinfo?.[0] : null;

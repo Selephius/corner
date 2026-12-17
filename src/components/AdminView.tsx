@@ -1,12 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useAccount } from "@/components/Account";
+import { matchResult, type PickResult } from "@/lib/pickMatch";
 import { getSupabase } from "@/lib/supabase";
 
 interface Row { id: number; kind: string; fighter_slug: string | null; payload: Record<string, string>; source_url: string; created_at: string }
 
 /** Moderator desk (English only, not linked anywhere): approve or reject what fans sent. */
-export function AdminView() {
+export function AdminView({ results }: { results: PickResult[] }) {
   const acc = useAccount();
   const [mod, setMod] = useState<boolean | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
@@ -40,6 +41,9 @@ export function AdminView() {
   if (!mod) return <p className="text-mute">This account is not a moderator.</p>;
   return (
     <div className="space-y-4">
+      <Results results={results} />
+      <Reports />
+      <h2 className="font-display text-2xl uppercase">Suggestions</h2>
       <p className="text-sm text-mute">{rows.length} waiting · {approved} approved so far. Facts are applied automatically at the next weekly refresh; fights, missing boxers and photos are handled by hand.</p>
       {err && <p className="text-sm text-blood" role="alert">{err}</p>}
       <ul className="divide-y divide-line border-y border-line">
@@ -61,5 +65,75 @@ export function AdminView() {
         {rows.length === 0 && <li className="py-3 text-sm text-mute">Nothing waiting.</li>}
       </ul>
     </div>
+  );
+}
+
+/** Fills in the winners of picked fights from the site's bout data, so the tipster leaderboard can count them. */
+function Results({ results }: { results: PickResult[] }) {
+  const [open, setOpen] = useState<string[] | null>(null);
+  const [note, setNote] = useState("");
+  const load = useCallback(async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb.rpc("open_pick_keys");
+    if (error) return setNote("Run supabase/migrations/0005_tipsters.sql first.");
+    setOpen((data as string[]) ?? []);
+  }, []);
+  useEffect(() => { load().catch(() => {}); }, [load]);
+  if (open === null) return note ? <p className="text-sm text-mute">{note}</p> : null;
+  const found = open.flatMap((key) => {
+    const r = matchResult(key, results);
+    return r ? [{ fight_key: key, winner: r.won ?? "draw" }] : [];
+  });
+  async function record() {
+    const sb = await getSupabase();
+    const { data, error } = await sb.rpc("record_results", { rows: found });
+    setNote(error ? error.message : `Recorded ${data} result(s).`);
+    load();
+  }
+  return (
+    <section className="space-y-2 border-b border-line pb-4">
+      <h2 className="font-display text-2xl uppercase">Fight results</h2>
+      <p className="text-sm text-mute">
+        {open.length} past picked fight(s) without a result; {found.length} found in this build&apos;s bout data. The rest appear after the weekly refresh.
+      </p>
+      {found.length > 0 && <button type="button" onClick={record} className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold hover:border-mute">Record {found.length} result(s)</button>}
+      {note && <p className="text-sm text-zinc-300">{note}</p>}
+    </section>
+  );
+}
+
+interface Reported { target: string; nickname: string | null; reports: number }
+
+/** Nicknames fans reported on the leaderboard. */
+function Reports() {
+  const [rows, setRows] = useState<Reported[] | null>(null);
+  const load = useCallback(async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb.rpc("reported_nicknames");
+    setRows(error ? null : ((data as Reported[]) ?? []));
+  }, []);
+  useEffect(() => { load().catch(() => {}); }, [load]);
+  if (rows === null) return null;
+  async function act(who: string, action: "dismiss" | "clear" | "ban") {
+    const sb = await getSupabase();
+    await sb.rpc("moderate_nickname", { who, action });
+    load();
+  }
+  return (
+    <section className="space-y-2 border-b border-line pb-4">
+      <h2 className="font-display text-2xl uppercase">Reported nicknames</h2>
+      {rows.length === 0 && <p className="text-sm text-mute">Nothing reported.</p>}
+      <ul className="divide-y divide-line">
+        {rows.map((r) => (
+          <li key={r.target} className="flex flex-wrap items-center gap-2 py-2 text-sm">
+            <span className="flex-1 font-semibold">{r.nickname ?? "(removed)"}</span>
+            <span className="text-xs text-mute">{r.reports}×</span>
+            <button type="button" onClick={() => act(r.target, "dismiss")} className="rounded-lg border border-line px-2.5 py-1 text-xs hover:border-mute">Keep</button>
+            <button type="button" onClick={() => act(r.target, "clear")} className="rounded-lg border border-line px-2.5 py-1 text-xs hover:border-mute">Remove nickname</button>
+            <button type="button" onClick={() => act(r.target, "ban")} className="rounded-lg border border-blood/60 px-2.5 py-1 text-xs text-blood hover:bg-blood/10">Ban</button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

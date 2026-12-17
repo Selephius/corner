@@ -9,7 +9,7 @@ export const getSupabase = () =>
 /** Where supabase-js keeps the session in the browser. */
 export const SESSION_KEY = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
 
-const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /** Stable id of a scheduled fight: "2026-12-19:devin-haney-liam-paro". */
 export const fightKey = (date: string, a: string, b: string) => `${date}:${slug(a)}-${slug(b)}`;
 

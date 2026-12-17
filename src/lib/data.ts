@@ -576,7 +576,7 @@ export function getChampions() {
 
 const haveMet = (a: Fighter, b: Fighter) => a.bouts.some((x) => x.opponent.slug === b.slug);
 
-export type FightTag = "Undisputed on the line" | "Unification" | "Undefeated clash" | "Superfight" | "P4P clash" | "Fan favourite" | "Title fight";
+export type FightTag = "Fans want it" | "Undisputed on the line" | "Unification" | "Undefeated clash" | "Superfight" | "P4P clash" | "Fan favourite" | "Title fight";
 
 export interface DreamFight {
   id: string;
@@ -595,23 +595,33 @@ export interface DreamFight {
  * plus bonuses for unifications, undefeated clashes, superfights and P4P clashes.
  * Fighters must be active, same sex, and in the same or an adjacent division.
  */
-export function getDreamFights(limit = 18): DreamFight[] {
+/**
+ * Fights fans ask for most loudly (posters, polls, social media), kept by hand.
+ * They lead the list even when the model would not pick them (a trilogy, a fighter between divisions).
+ */
+const FANS_WANT: [string, string][] = [
+  ["naoya-inoue", "jesse-rodriguez"],
+  ["bruce-carrington", "rafael-espinoza"],
+  ["devin-haney", "shakur-stevenson"],
+  ["ryan-garcia", "teofimo-lopez"],
+  ["jaron-ennis", "sebastian-fundora"],
+  ["dmitry-bivol", "artur-beterbiev"],
+  ["david-benavidez", "jai-opetaia"],
+];
+
+export function getDreamFights(limit = 20): DreamFight[] {
   const p4pTop = new Set(getRankings("p4p", 10).map((r) => r.fighter.slug));
   const divTop3 = new Set(WEIGHT_CLASSES.flatMap((w) => getRankings(w.slug, 3).map((r) => r.fighter.slug)));
   const active = DB.fighters.filter((f) => f.status === "Active" && f.bouts.length >= 5);
   const undefeated = (f: Fighter) => f.record[1] === 0 && f.record[0] >= 10;
   const pairs: DreamFight[] = [];
 
-  for (let i = 0; i < active.length; i++)
-    for (let j = i + 1; j < active.length; j++) {
-      let [a, b] = [active[i], active[j]];
-      if (a.sex !== b.sex || haveMet(a, b)) continue;
-      const gap = Math.abs(divIndex(a.division) - divIndex(b.division));
-      if (gap > 1) continue;
+  const wanted = new Set(FANS_WANT.map((p) => [...p].sort().join("|")));
+  const rate = (a: Fighter, b: Fighter, fans = false) => {
       if (b.rating > a.rating) [a, b] = [b, a];
       const same = a.division === b.division;
 
-      const tags: FightTag[] = [];
+      const tags: FightTag[] = fans ? ["Fans want it"] : [];
       const belts = new Set([...a.titles, ...b.titles]);
       const disjoint = a.titles.every((t) => !b.titles.includes(t));
       if (same && a.titles.length && b.titles.length && disjoint) tags.push(belts.size === 4 ? "Undisputed on the line" : "Unification");
@@ -622,7 +632,7 @@ export function getDreamFights(limit = 18): DreamFight[] {
 
       const pA = winProbability(a, b, matchupEdge(a, b, { date: AS_OF }));
       const pop = 1.25 * Math.sqrt(a.fame * b.fame); // both need to be well known; 0..1.25
-      if (a.fame >= 0.7 && b.fame >= 0.7) tags.push("Fan favourite");
+      if (!fans && a.fame >= 0.7 && b.fame >= 0.7) tags.push("Fan favourite");
       const quality = Math.max(0, Math.min(1.5, ((a.rating + b.rating) / 2 - 1950) / 400));
       const competitive = 1 - Math.abs(pA - 0.5) * 2;
       const bonus =
@@ -631,9 +641,20 @@ export function getDreamFights(limit = 18): DreamFight[] {
         (tags.includes("Superfight") ? 0.25 : 0) +
         (tags.includes("P4P clash") ? 0.3 : 0) -
         (same ? 0 : 0.15);
-      const score = 1.3 * pop + quality + 0.6 * competitive + bonus;
+      const score = 1.3 * pop + quality + 0.6 * competitive + bonus + (fans ? 10 : 0);
       const divisions = same ? [a.division] : [b.division, a.division];
       pairs.push({ id: `${a.slug}-${b.slug}`, divisions, a, b, pA, stars: 0, score, tags });
+  };
+  for (const [x, y] of FANS_WANT) {
+    const a = getFighter(x), b = getFighter(y);
+    if (a && b && !a.legend && !b.legend) rate(a, b, true);
+  }
+  for (let i = 0; i < active.length; i++)
+    for (let j = i + 1; j < active.length; j++) {
+      const [a, b] = [active[i], active[j]];
+      if (a.sex !== b.sex || haveMet(a, b) || wanted.has([a.slug, b.slug].sort().join("|"))) continue;
+      if (Math.abs(divIndex(a.division) - divIndex(b.division)) > 1) continue;
+      rate(a, b);
     }
 
   // greedy pick: best first, each fighter at most twice so the list stays varied
@@ -647,8 +668,9 @@ export function getDreamFights(limit = 18): DreamFight[] {
     out.push(p);
     if (out.length >= limit) break;
   }
-  const top = out[0]?.score ?? 1;
-  return out.map((p) => ({ ...p, stars: Math.max(1, Math.min(5, Math.round((p.score / top) * 5))) }));
+  // stars compare the model's picks with each other; fans' picks get full marks
+  const top = out.find((p) => !p.tags.includes("Fans want it"))?.score ?? 1;
+  return out.map((p) => ({ ...p, stars: p.tags.includes("Fans want it") ? 5 : Math.max(1, Math.min(5, Math.round((p.score / top) * 5))) }));
 }
 
 export { compareFighters };
