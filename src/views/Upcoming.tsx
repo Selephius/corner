@@ -23,7 +23,7 @@ function Event({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
           {e.tv && <div className="text-xs text-mute">{e.tv}</div>}
         </div>
       </header>
-      <FightLine b={main} locale={locale} big />
+      <FightLine b={main} locale={locale} big date={e.date} />
       {rest.length > 0 && (
         <details className="group border-t border-line" open={rest.length <= 2}>
           <summary className="cursor-pointer list-none px-4 py-2 text-xs font-semibold text-mute hover:text-white sm:px-5">

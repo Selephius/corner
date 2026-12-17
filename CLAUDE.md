@@ -94,5 +94,12 @@ and do not run commands themselves.
   (bump when the texts change) and `GOOGLE_SITE_VERIFICATION` (empty until the owner sends the meta-tag code).
 - Cloudflare Web Analytics beacon is in `Shell.tsx`; `public/google*.html` is Search Console verification — remove it
   only after the owner has verified the site with the meta tag.
-- `supabase/migrations/` holds a schema, but nothing uses it yet: the site is fully static. Wiring it in needs the
-  owner's project URL and key.
+- **Accounts (Supabase)**: project `jsfjaccjqpzqjnguckbz` (URL and *publishable* key are in `src/lib/site.ts`; never put a
+  secret / service_role key anywhere). Sign-in by e-mail link, no password. Tables `watchlist` and `picks` (RLS: own rows only;
+  the Data API needs explicit grants), public totals through `pick_totals()`; `delete_my_account()` lets users delete themselves.
+  SQL to run by hand in the Supabase SQL Editor lives in `supabase/migrations/0002_*.sql`, `0003_*.sql` (`0001` is an old, larger
+  plan and is not used). Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it),
+  `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx`.
+  Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
+  Free plan e-mail sending is limited to ~2 per hour: add custom SMTP or Google sign-in before promoting the feature.
+  Not built yet: admin entry of results (ratings are computed at build time from the static data).
