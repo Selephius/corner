@@ -71,6 +71,11 @@ and do not run commands themselves.
 - When the API is throttled, plain article HTML (`https://en.wikipedia.org/wiki/<Title>`) usually still loads. That
   HTML wraps sections in `<section>`: walk `$("h2, h3, table")` in document order; table cells often link a flag before the name.
 - Partial import: `node scripts/import-wikipedia.mjs <slug> …` refreshes only those fighters and keeps the rest.
+- More fighters: `src/data/extras.ts` (`EXTRAS`: opponents the owner asked for; `TOP25`: the owner's top-25 lists per division,
+  added only with an article of a boxer active in the last two years) and `src/data/notable.json` (notable opponents found by
+  `import-wikipedia.mjs --notable`: 10+ bouts and a free photo, a world title or 1500+ monthly views; `rejected` remembers what
+  was checked). Run it on GitHub: `gh workflow run fill-photos.yml -R Selephius/corner --ref claude/more-photos -f notable=true`
+  (~5 h, stops in time and the next run carries on). Fighters with no Wikipedia article can't be added (bouts come from it).
 - Photos: `upgrade-photos.mjs` swaps small photos for 1200 px versions of the same Commons file (skips hand-cropped
   ones); `fill-photos.mjs` also tries other-language Wikipedias and the fighter's Commons category.
 - Hand-picked photos: `scripts/photo-candidates.mjs "Name" …` lists Commons + Openverse files (prefix `~` for a loose

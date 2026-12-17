@@ -84,7 +84,6 @@ export const EXTRAS: Extra[] = [
   { wiki: "Carlos Rios", division: "super-featherweight" },
   { wiki: "Angel Manfredy", division: "lightweight" },
   { wiki: "Genaro Hernández", division: "super-featherweight" },
-  { wiki: "Tony Pep", division: "super-featherweight" },
   // Terence Crawford's opponents
   { wiki: "David Avanesyan", division: "welterweight" },
   { wiki: "Shawn Porter", division: "welterweight" },

@@ -37,6 +37,8 @@ const clean = (s) => s.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
 const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const ascii = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const slugify = (s) => fold(s).replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// "Boxing career of Muhammad Ali" is the same fighter as "Muhammad Ali"
+const careerless = (t) => (t || "").replace(/^Boxing career of /, "");
 const titleFromHref = (href) => decodeURIComponent(href.replace(/^\.\//, "").replace(/^\/wiki\//, "").split("#")[0]).replace(/_/g, " ");
 
 const DIVISIONS = [
@@ -60,7 +62,7 @@ const DIVISIONS = [
 ];
 const divisionFromHeading = (h) => DIVISIONS.find(([, re]) => re.test(h.trim()))?.[0] ?? null;
 const divisionInText = (t) => {
-  const s = t.toLowerCase();
+  const s = t.toLowerCase().replace(/-/g, " "); // notes write "light-heavyweight" as well as "light heavyweight"
   // longest names first so "light heavyweight" wins over "heavyweight"
   const names = [
     ["light heavyweight", "light-heavyweight"], ["super middleweight", "super-middleweight"], ["super welterweight", "super-welterweight"],
@@ -514,7 +516,7 @@ async function main() {
       const { $, table, title, bytes } = got;
       const myBelts = champs.filter((c) => !c.secondary && (c.title === title || r.candidates.includes(c.title)));
       const anyChamp = champs.find((c) => c.title === title || r.candidates.includes(c.title));
-      const dup = Object.values(fighters).find((f) => f.wiki === title);
+      const dup = Object.values(fighters).find((f) => careerless(f.wiki) === careerless(title));
       if (dup) {
         // same article reached through another name (e.g. "Saúl Álvarez" vs "Canelo Álvarez"): merge belts, keep one profile
         dup.titles = [...new Set([...dup.titles, ...myBelts.map((c) => c.org)])];
@@ -541,6 +543,10 @@ async function main() {
           console.log(`skipped (last bout ${last ?? "—"}: a namesake?)`);
           continue;
         }
+      }
+      if ((r.extra || r.top || r.notable) && !bouts.length) {
+        console.log("skipped (empty record table)");
+        continue;
       }
       if (r.notableCheck && bouts.length < 10) {
         NOTABLE.rejected.push(r.candidates[0]);
@@ -573,7 +579,7 @@ async function main() {
         slug: r.slug,
         wiki: title,
         url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
-        name: clean(summary?.title || title).replace(/\s*\(boxer\)$/, "").replace(/^Boxing career of /, ""),
+        name: clean(summary?.title || title).replace(/\s*\([^)]*\)$/, "").replace(/^Boxing career of /, ""),
         description: summary?.description || null,
         sex: r.sex,
         division: champDivision || r.division,
@@ -604,12 +610,12 @@ async function main() {
 
   if (DISCOVER) {
     // every opponent with an article, most-fought first (an opponent of several tracked fighters matters more)
-    const known = new Set(Object.values(fighters).map((f) => f.wiki));
+    const known = new Set(Object.values(fighters).map((f) => careerless(f.wiki)));
     const skip = new Set([...NOTABLE.rejected, ...NOTABLE.added.map((n) => n.wiki)]);
     const count = new Map();
     for (const f of Object.values(fighters))
       for (const b of f.bouts ?? []) {
-        if (!b.opponentWiki || known.has(b.opponentWiki) || skip.has(b.opponentWiki)) continue;
+        if (!b.opponentWiki || known.has(careerless(b.opponentWiki)) || skip.has(b.opponentWiki)) continue;
         const c = count.get(b.opponentWiki) ?? { n: 0, sex: f.sex, division: f.division };
         c.n++;
         count.set(b.opponentWiki, c);
