@@ -18,13 +18,19 @@ import { restHtml, restSummary, wikiGet } from "./wiki-fetch.mjs";
 import { commonsPhoto } from "./commons-photo.mjs";
 import { FIGHTERS } from "../src/data/seed.ts";
 import { LEGENDS } from "../src/data/legends.ts";
+import { EXTRAS } from "../src/data/extras.ts";
 import REGIONAL_JSON from "../src/data/regional.json" with { type: "json" };
 
 const ROOT = process.cwd();
 const OUT_JSON = path.join(ROOT, "src/data/wiki.json");
 const IMG_DIR = path.join(ROOT, "public/img/fighters");
 const ORGS = ["WBA", "WBC", "IBF", "WBO"];
-const ONLY = process.argv.slice(2); // optional: limit to given slugs while testing
+const ONLY = process.argv.slice(2).filter((a) => !a.startsWith("--")); // optional: limit to given slugs while testing
+// --notable: look through every tracked fighter's opponents and add the notable ones (see discoverNotable below).
+// Runs until NOTABLE_MINUTES are up and remembers what it checked, so the next run carries on.
+const DISCOVER = process.argv.includes("--notable");
+const NOTABLE_JSON = path.join(ROOT, "src/data/notable.json");
+const NOTABLE_VIEWS = 1500; // average monthly pageviews that count as "well known"
 
 // ───────────────────────────────────────── helpers
 const clean = (s) => s.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
@@ -429,6 +435,13 @@ async function main() {
   for (const l of LEGENDS) {
     roster.push({ slug: l.slug, candidates: [l.wiki, ascii(l.wiki)], division: l.division, sex: l.sex ?? "M", seed: false, legend: true });
   }
+  // other fighters the owner asked for (src/data/extras.ts); division from their latest bout
+  for (const x of EXTRAS) {
+    const slug = x.slug ?? slugify(x.wiki);
+    if (!roster.some((r) => r.slug === slug || r.candidates.includes(x.wiki))) {
+      roster.push({ slug, candidates: [x.wiki, ascii(x.wiki)], division: x.division, sex: "M", seed: false, extra: true });
+    }
+  }
   for (const c of champs) {
     const slug = slugify(c.title);
     if (!roster.some((r) => r.slug === slug || r.candidates.includes(c.title))) {
@@ -440,6 +453,13 @@ async function main() {
     if (!roster.some((r) => r.slug === slug || r.candidates.includes(c.title))) {
       roster.push({ slug, candidates: [c.title], division: c.division, sex: "F", seed: false });
     }
+  }
+
+  // notable opponents found by earlier --notable runs (src/data/notable.json)
+  const NOTABLE = fs.existsSync(NOTABLE_JSON) ? JSON.parse(fs.readFileSync(NOTABLE_JSON, "utf8")) : { added: [], rejected: [] };
+  for (const n of NOTABLE.added) {
+    if (!roster.some((r) => r.slug === n.slug || r.candidates.includes(n.wiki)))
+      roster.push({ slug: n.slug, candidates: [n.wiki], division: n.division, sex: n.sex, seed: false, notable: true });
   }
 
   // European (EBU), British and Commonwealth champions (scripts/import-regional.mjs) who have an English article
@@ -454,15 +474,25 @@ async function main() {
   }
 
   const prev = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, "utf8")) : { fighters: {} };
-  const fighters = {};
+  const fighters = DISCOVER ? { ...prev.fighters } : {};
   const failed = [];
-  const list = ONLY.length ? roster.filter((r) => ONLY.includes(r.slug)) : roster;
+  const list = DISCOVER ? roster.filter((r) => !prev.fighters[r.slug]) : ONLY.length ? roster.filter((r) => ONLY.includes(r.slug)) : roster;
+  const deadline = DISCOVER ? Date.now() + Number(process.env.NOTABLE_MINUTES || 120) * 60e3 : Infinity;
 
   async function importAll(list, label = "") {
   for (const [i, r] of list.entries()) {
+    if (Date.now() > deadline) {
+      console.log(`\n• Time is up after ${i} of ${list.length}; the next run carries on.`);
+      break;
+    }
     process.stdout.write(`• ${label}[${i + 1}/${list.length}] ${r.slug} … `);
     try {
       const got = await loadFighter(r.candidates);
+      if (!got && r.notableCheck) {
+        NOTABLE.rejected.push(r.candidates[0]);
+        console.log("not a boxer / no record");
+        continue;
+      }
       if (!got && r.contender) {
         console.log("skipped (no record)");
         continue;
@@ -481,6 +511,7 @@ async function main() {
         // same article reached through another name (e.g. "Saúl Álvarez" vs "Canelo Álvarez"): merge belts, keep one profile
         dup.titles = [...new Set([...dup.titles, ...myBelts.map((c) => c.org)])];
         if (myBelts[0]) dup.division = myBelts[0].division;
+        if (r.notableCheck) NOTABLE.rejected.push(r.candidates[0]);
         console.log(`duplicate of ${dup.slug}, merged`);
         continue;
       }
@@ -495,7 +526,29 @@ async function main() {
         const recentDiv = [...bouts].sort((a, b) => b.date.localeCompare(a.date)).find((b) => b.division)?.division;
         if (recentDiv) r.division = r.sex === "F" ? `women-${recentDiv}` : recentDiv;
       }
+      if (r.notableCheck && bouts.length < 10) {
+        NOTABLE.rejected.push(r.candidates[0]);
+        console.log(`skipped (${bouts.length} bouts)`);
+        continue;
+      }
+      if (r.extra || r.notable || r.notableCheck) {
+        const recentDiv = [...bouts].sort((a, b) => b.date.localeCompare(a.date)).find((b) => b.division)?.division;
+        if (recentDiv) r.division = r.sex === "F" ? `women-${recentDiv}` : recentDiv;
+      }
       const summary = await restSummary(title);
+      const views = (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null;
+      if (r.notableCheck) {
+        // notable = a free photo, a world title, or a well-read article
+        const freePhoto = /\/wikipedia\/commons\//.test(summary?.originalimage?.source || summary?.thumbnail?.source || "");
+        const why = [worldTitle(bouts) && "world title", freePhoto && "photo", (views ?? 0) >= NOTABLE_VIEWS && `${views} views`].filter(Boolean);
+        if (!why.length) {
+          NOTABLE.rejected.push(r.candidates[0]);
+          console.log(`not notable (${bouts.length} bouts, ${views ?? 0} views)`);
+          continue;
+        }
+        NOTABLE.added.push({ wiki: title, slug: r.slug, division: r.division, sex: r.sex });
+        process.stdout.write(`notable (${why.join(", ")}): `);
+      }
       const titles = myBelts.map((c) => c.org);
       const fChamp = femaleChamps.filter((c) => c.title === title || r.candidates.includes(c.title));
       const fTitles = fChamp.filter((c) => !c.secondary).map((c) => c.org);
@@ -518,8 +571,8 @@ async function main() {
         })(),
         story: parseLead($),
         articleBytes: bytes,
-        views: (await pageviews(title).catch(() => null)) ?? prev.fighters[r.slug]?.views ?? null,
-        image: await pickImage(r.slug, summary, title, prev.fighters[r.slug]?.image, r.contender),
+        views,
+        image: await pickImage(r.slug, summary, title, prev.fighters[r.slug]?.image, r.contender || r.notable || r.notableCheck),
         bouts,
       };
       console.log(`${bouts.length} bouts${fighters[r.slug].image ? ", photo" : ""}`);
@@ -533,10 +586,35 @@ async function main() {
 
   await importAll(list);
 
+  if (DISCOVER) {
+    // every opponent with an article, most-fought first (an opponent of several tracked fighters matters more)
+    const known = new Set(Object.values(fighters).map((f) => f.wiki));
+    const skip = new Set([...NOTABLE.rejected, ...NOTABLE.added.map((n) => n.wiki)]);
+    const count = new Map();
+    for (const f of Object.values(fighters))
+      for (const b of f.bouts ?? []) {
+        if (!b.opponentWiki || known.has(b.opponentWiki) || skip.has(b.opponentWiki)) continue;
+        const c = count.get(b.opponentWiki) ?? { n: 0, sex: f.sex, division: f.division };
+        c.n++;
+        count.set(b.opponentWiki, c);
+      }
+    const taken = new Set(Object.keys(fighters));
+    const todo = [...count].sort((a, b) => b[1].n - a[1].n).map(([t, c]) => {
+      let slug = slugify(t);
+      for (let k = 2; taken.has(slug); k++) slug = `${slugify(t)}-${k}`;
+      taken.add(slug);
+      return { slug, candidates: [t], division: c.division.replace(/^women-/, ""), sex: c.sex, seed: false, notableCheck: true };
+    });
+    console.log(`\n• Notable opponents: ${todo.length} opponents with an article left to check`);
+    await importAll(todo, "opponent ");
+    fs.writeFileSync(NOTABLE_JSON, JSON.stringify({ added: NOTABLE.added, rejected: [...new Set(NOTABLE.rejected)].sort() }, null, 1) + "\n");
+    console.log(`  ${NOTABLE.added.length} notable opponents in total, ${NOTABLE.rejected.length} checked and left out`);
+  }
+
   // Contenders: everyone today's tracked fighters have fought in the last 3 years who has their own
   // Wikipedia article, is still active and has 10+ pro bouts. The rating engine then sorts them, so
   // every division gets a real top 10–15 instead of only the belt holders.
-  if (!ONLY.length && !process.env.NO_CONTENDERS) {
+  if (!ONLY.length && !DISCOVER && !process.env.NO_CONTENDERS) {
     const since = new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10);
     const known = new Set(Object.values(fighters).map((f) => f.wiki));
     const seen = new Map();
@@ -590,11 +668,21 @@ async function main() {
   const out = {
     source: "English Wikipedia (CC BY-SA 4.0) and Wikimedia Commons",
     fetchedAt: new Date().toISOString().slice(0, 10),
-    fighters: ONLY.length ? { ...prev.fighters, ...fighters } : fighters,
+    fighters: ONLY.length && !DISCOVER ? { ...prev.fighters, ...fighters } : fighters,
   };
   fs.writeFileSync(OUT_JSON, JSON.stringify(out, null, 1) + "\n");
   console.log(`\nWrote ${Object.keys(out.fighters).length} fighters to ${path.relative(ROOT, OUT_JSON)}.`);
   if (failed.length) console.log(`Not found / failed (${failed.length}): ${failed.join(", ")}`);
+}
+
+/** Won or defended a full world title (the four bodies, The Ring, or an old-era "world" title), not interim / regional ones. */
+function worldTitle(bouts) {
+  const minor = /interim|silver|regular|gold|diamond|emeritus|international|inter-?continental|continental|youth|latino|fedelatin|fecarbox|nabf|nabo|usba|asia|oriental|pan |european|ebu|british|commonwealth|regional|ibo|wbf|wbu|iba|ibc|gbu|opbf|north american|americas|african|caribbean|mexican|japanese|australian|national|state|silver|youth|minor/i;
+  return bouts.some(
+    (b) =>
+      b.result === "W" &&
+      (b.notes ?? "").split(";").some((c) => /^\s*(won|retained)\b/i.test(c) && /\b(WBA|WBC|IBF|WBO|The Ring|world|undisputed)\b/i.test(c) && /title/i.test(c) && !minor.test(c)),
+  );
 }
 
 /**
