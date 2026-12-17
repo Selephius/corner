@@ -408,19 +408,18 @@ const cs: Messages = {
   method: {
     metaTitle: "Metodika ratingu",
     title: "Jak funguje rating",
-    intro:
-      "Každý boxer má tři čísla ze systému **Glicko-2**: *rating* (1500 = průměrný profesionál), *odchylku ratingu* (RD, jak moc si jsme jistí) a *volatilitu*. Každý zápas upraví oba boxery podle toho, jak překvapivý byl výsledek vzhledem k jejich ratingům.",
+    intro: "Každý boxer má *rating* (1500 = průměrný profík, ti nejlepší mají přes 2500) a míru toho, jak moc si jím jsme jistí. Po každém zápase se obojí posune: překvapení hodně, očekávaný výsledek jen málo. Základem je systém **Glicko-2** s několika boxerskými pravidly navíc.",
     modsH: "Boxerské úpravy",
-    mov: "**Způsob výhry.** Změna ratingu se násobí podle způsobu: {list}. Zápasy bez výsledku se nepočítají.",
+    mov: "**Jak zápas skončil.** Změna ratingu se násobí podle způsobu: {list}. Zápasy bez výsledku se nepočítají.",
     regional: "**Evropské, britské a Commonwealth tituly.** V zápasech o titul EBU, britský (Lonsdaleův pás) nebo Commonwealthu se rating mění o {pct} % víc, protože jde o skutečný krok nahoru. Menší pásy jako „WBO European“ nebo „WBC Silver“ se nepočítají.",
-    inactivity:
-      "**Nečinnost.** RD roste s každým měsícem mimo ring, takže po dlouhé pauze posune další výsledek rating víc. Po 18 měsících boxer vypadne z aktivních žebříčků (a vrátí se po dalším zápase).",
-    moveUp: "**Přechod do vyšší váhy.** Boxer, který přestoupí do vyšší kategorie, si ponechá {pct} % své vzdálenosti od výchozí hodnoty a jeho RD se zvýší.",
+    world: "**Mistrovské tituly.** V zápasech o titul mistra světa WBA, WBC, IBF a WBO se rating mění o {pct} % víc.",
+    earlyKo: "**Rychlé ukončení.** Výhra před limitem v 1.–3. kole se počítá o {pct} % víc než pozdní, protože ukazuje větší rozdíl mezi boxery.",
+    inactivity: "**Neaktivita.** Čím déle boxer nezápasí, tím méně si jeho ratingem jsme jistí (počítá se až do dneška), takže další výsledek s ním pohne víc. Po 18 měsících bez zápasu boxer z aktivního žebříčku vypadne a vrátí se po dalším zápase.",
+    moveUp: "**Přechod do vyšší váhy.** Boxer, který přestoupí do vyšší kategorie, si ponechá {pct} % svého náskoku před průměrným profíkem a jeho rating je méně jistý.",
     careersH: "Celé kariéry",
-    careers:
-      "Každý profesionální zápas z bilance boxera na Wikipedii se přehraje v pořadí podle data. Pokud mají oba boxeři profil na CORNER., upraví se ratingy obou. Soupeři bez profilu dostanou pevný odhadnutý rating: zhruba 1300 pro soupeře v debutu, s každým dalším zápasem sledovaného boxera roste až zhruba na 1600 po 20 zápasech; nejvýše 1400 u zápasů na šest kol a méně, nejméně 1550 u zápasů o jakýkoli titul nebo eliminátorů a nejméně 1700 u zápasů o titul mistra světa WBA, WBC, IBF nebo WBO.",
+    careers: "Každý profesionální zápas ze záznamu na Wikipedii se přehraje v pořadí podle data. Když mají profil na CORNER. oba boxeři, mění se rating oběma. Soupeř bez profilu, který boxoval se dvěma a více našimi boxery, dostane vlastní rating, který se mění podle jeho výsledků. Ostatní soupeři dostanou odhad: zhruba 1300 pro soupeře v debutu, s každým dalším zápasem sledovaného boxera roste až k 1600 po 20 zápasech, u zápasů na šest a méně kol nejvýš 1400, u zápasů o jakýkoli titul nebo eliminátor aspoň 1550 a u zápasů o titul mistra světa WBA, WBC, IBF nebo WBO aspoň 1700.",
     probH: "Pravděpodobnost výhry",
-    prob: "Šance ve vzájemném zápase se počítají vzorcem očekávaného skóre s kombinovanými RD obou boxerů, takže dva nejisté ratingy dávají předpověď blíž 50/50.",
+    prob: "Šance na výhru vychází z rozdílu ratingů. Čím méně si jsme některým boxerem jistí, tím blíž je odhad 50 na 50. Počítají se ještě dvě věci: **domácí prostředí**, které boxerovi ve vlastní zemi přidá {home} bodů (diváci a rozhodčí), a **věk**, který za každý rok po {from}. narozeninách ubere {age} bodů. Mění jen odhad a to, jak moc je výsledek překvapivý. Zobrazený rating nemění, takže legendy body za věk neztrácí.",
     whoH: "Kdo je v žebříčku",
     who: "Všichni současní šampioni WBA, WBC, IBF a WBO (muži i ženy), základní seznam předních vyzyvatelů a každý, s kým se za poslední tři roky utkali a kdo má článek na Wikipedii, aspoň deset profesionálních zápasů a zápas v posledních 18 měsících. Prozatímní (interim) a „regulérní“ tituly WBA se jako pásy nepočítají. Pořadí pak určí algoritmus; stránky kategorií ukazují top 20.",
     legendsH: "Legendy",
@@ -428,6 +427,8 @@ const cs: Messages = {
       "Velikáni, kteří už ukončili kariéru, se přepočítají stejným enginem a zobrazí se s nejvyšším ratingem dosaženým po alespoň deseti zápasech. V aktivních žebříčcích se nikdy neobjeví. Srovnávání ér je pro zábavu: starší záznamy jsou chudší a soupeři se odhadují hruběji.",
     winsH: "Největší výhry a tituly",
     wins: "Největší výhry jsou seřazené podle ratingu soupeře v době zápasu, s malým bonusem za zápasy o titul mistra světa a předčasná ukončení. Získané tituly se čtou z poznámek u jednotlivých zápasů v bilanci.",
+    testH: "Jak to ověřujeme",
+    test: "Každé pravidlo i číslo jsme otestovali na minulých zápasech. U každého zápasu dvou boxerů z CORNER. se tip spočítá jen z toho, co se vědělo před ním. Se současným nastavením vyhrál favorit {acc} % z {n} takových zápasů (před úpravou v prosinci 2026 to bylo 63 %) a když model řekne 75 %, favorit vyhraje zhruba třikrát ze čtyř. Nápady, které tipy nezlepšily, jsme vynechali.",
   },
   notFound: { title: "Počítaný knokaut", text: "Tahle stránka neexistuje.", back: "← Zpátky do rohu" },
 };

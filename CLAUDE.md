@@ -77,6 +77,11 @@ and do not run commands themselves.
 
 - `src/views/*` are the pages; `src/app/(en)/` and `src/app/[locale]/` are thin routes rendering them.
 - `src/lib/data.ts` replays all bouts through `src/lib/rating/glicko2.ts` at build time.
+- **Rating settings** all live in `src/lib/rating/params.ts`; home ground and age (`src/lib/rating/edge.ts`) shift the expected
+  result in the replay and every prediction on the site, never the stored rating. Before changing any rating rule or number,
+  run `npm run eval:rating` (replays every bout, scores predictions made from pre-fight ratings; add variants as JSON,
+  e.g. `node scripts/eval-rating.mjs '{"homeEdge":30}'`) and keep the change only if log loss drops both before and after
+  2019. Tuned Dec 2026: 63 % → 69 % right calls on 566 bouts. Update the Methodology texts (all 4 languages) with it.
 - Import links from `@/components/Link` (no prefetch), not `next/link`.
 - Images: `thumb(src, "s" | "p" | "belts")` and `asset()` in `src/components/ui.tsx` (base path aware).
 - Flags: `flag(code)` in `ui.tsx`; withdrawn codes (DD, CS, YU, SU, …) are mapped to today's countries.

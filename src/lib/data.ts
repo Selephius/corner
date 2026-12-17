@@ -9,7 +9,9 @@ import CORRECTIONS from "@/data/corrections.json";
 import { compareFighters } from "@/lib/compare";
 import { divisionName } from "@/lib/divisions";
 import { REGIONAL_HOLDERS, type RegionalCode } from "@/data/regional";
-import { REGIONAL_TITLE_STAKES, moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
+import { inflateRd, moveUpWeight, rateBout, winProbability, type Method, type RatingState } from "@/lib/rating/glicko2";
+import { RATING } from "@/lib/rating/params";
+import { edge, matchupEdge } from "@/lib/rating/edge";
 
 export const AS_OF = WIKI.fetchedAt;
 export const DATA_SOURCE = WIKI.source;
@@ -169,7 +171,6 @@ export function stubRating(priorBouts: number, notes: string | null, rounds: num
   if (isWorldTitle(notes)) r = Math.max(r, 1700);
   return r;
 }
-const STUB_RD = 120;
 // reserved / historic ISO codes that have no flag
 const LEGACY_CODES: Record<string, string> = { UK: "GB", FX: "FR", YU: "RS", SU: "RU", CS: "RS", DD: "DE" };
 
@@ -210,7 +211,7 @@ function bigWins(bouts: BoutView[], n = 5) {
     .slice(0, n)
     .map((x) => x.b);
 }
-const START: RatingState = { rating: 1400, rd: 250, vol: 0.06 };
+const START: RatingState = { rating: RATING.startRating, rd: RATING.startRd, vol: 0.06 };
 
 // ───────────────────────────────────────── build (once per build process)
 interface Ev {
@@ -222,6 +223,19 @@ interface Ev {
 }
 
 const accuracy = { n: 0, hits: 0, clearN: 0, clearHits: 0 };
+
+/** One pre-fight prediction from the replay, for scripts/eval-rating.mjs. p = chance that A wins, y = 1 if A won. */
+export interface PredictionRecord {
+  date: string;
+  p: number;
+  y: 0 | 1;
+  /** B is a tracked fighter (else an opponent without a profile). */
+  tracked: boolean;
+  priorA: number;
+  priorB: number;
+  world: boolean;
+}
+const predictions: PredictionRecord[] = [];
 
 function build() {
   const seedBySlug = new Map<string, SeedFighter>(FIGHTERS.map((f) => [f.slug, f]));
@@ -279,6 +293,20 @@ function build() {
   }
   events.sort((x, y) => x.date.localeCompare(y.date) || (x.bw.no ?? 0) - (y.bw.no ?? 0));
 
+  // opponents without a profile who met 2+ tracked fighters get their own rating (RATING.sharedOpponents)
+  const oppKey = (bw: WikiBout) => (bw.opponentWiki ? `w:${bw.opponentWiki}` : `n:${fold(bw.opponent)}`);
+  const metBy = new Map<string, Set<string>>();
+  for (const ev of events) if (!ev.b) metBy.set(oppKey(ev.bw), (metBy.get(oppKey(ev.bw)) ?? new Set()).add(ev.a));
+  const shared = new Map<string, { st: RatingState; last: string }>();
+
+  // home and age: rating points added to a side's strength for the expected result (not stored)
+  const countryOf = (s: string) => {
+    const c = factFixes(s).country ?? WIKI.fighters[s]?.country ?? seedBySlug.get(s)?.country ?? null;
+    return c ? (LEGACY_CODES[c] ?? c) : null;
+  };
+  const dobOf = (s: string) => factFixes(s).dob ?? WIKI.fighters[s]?.dob ?? seedBySlug.get(s)?.dob ?? null;
+  const edgeOf = (s: string, bw: WikiBout) => edge({ country: countryOf(s), dob: dobOf(s) }, bw.date, bw.country);
+
   const state = new Map<string, RatingState>();
   const lastDate = new Map<string, string>();
   const lastDiv = new Map<string, string>();
@@ -305,30 +333,43 @@ function build() {
 
     const A0 = state.get(ev.a)!;
     const priorA = count.get(ev.a) ?? 0;
-    // honest test of the model: before each decided bout between two tracked fighters with some history,
-    // did the rating favourite (from ratings BEFORE the bout) win?
-    if (ev.b && priorA >= 3 && (count.get(ev.b) ?? 0) >= 3 && (bw.result === "W" || bw.result === "L")) {
-      const p = winProbability(A0, state.get(ev.b)!);
-      if (p !== 0.5) {
+    const titleFight = isWorldTitle(bw.notes);
+    const sk = !ev.b && RATING.sharedOpponents && (metBy.get(oppKey(bw))?.size ?? 0) >= 2 ? oppKey(bw) : null;
+    const sh = sk ? shared.get(sk) : undefined;
+    const stub = { rating: stubRating(priorA, bw.notes, bw.rounds), rd: RATING.stubRd, vol: 0.06 };
+    const B0: RatingState = ev.b ? state.get(ev.b)! : (sh?.st ?? stub);
+    const daysB = ev.b ? (lastDate.has(ev.b) ? days(lastDate.get(ev.b)!, ev.date) : 0) : sh ? days(sh.last, ev.date) : 0;
+    const edgeA = edgeOf(ev.a, bw);
+    const edgeB = ev.b ? edgeOf(ev.b, bw) : 0;
+
+    // honest test of the model: the prediction made from ratings BEFORE the bout
+    if (bw.result === "W" || bw.result === "L") {
+      const p = winProbability(A0, B0, edgeA - edgeB);
+      const priorB = ev.b ? (count.get(ev.b) ?? 0) : 0;
+      predictions.push({ date: ev.date, p, y: bw.result === "W" ? 1 : 0, tracked: !!ev.b, priorA, priorB, world: titleFight });
+      // the number shown on the site: decided bouts between two tracked fighters with some history
+      if (ev.b && priorA >= 3 && priorB >= 3 && p !== 0.5) {
         const hit = (p > 0.5) === (bw.result === "W");
         accuracy.n++;
         accuracy.hits += hit ? 1 : 0;
         if (Math.max(p, 1 - p) >= 0.65) (accuracy.clearN++, (accuracy.clearHits += hit ? 1 : 0));
       }
     }
-    const B0: RatingState = ev.b ? state.get(ev.b)! : { rating: stubRating(priorA, bw.notes, bw.rounds), rd: STUB_RD, vol: 0.06 };
     const outcome = bw.result === "W" ? "A" : bw.result === "L" ? "B" : bw.result === "D" ? "Draw" : "NC";
+    const regional = !titleFight && regionalTitles(bw.notes).length > 0;
     const out = rateBout({
       a: A0,
       b: B0,
       outcome,
       method,
+      round: bw.round,
       daysSinceLastA: lastDate.has(ev.a) ? days(lastDate.get(ev.a)!, ev.date) : 0,
-      daysSinceLastB: ev.b && lastDate.has(ev.b) ? days(lastDate.get(ev.b)!, ev.date) : 0,
-      stakes: !isWorldTitle(bw.notes) && regionalTitles(bw.notes).length ? REGIONAL_TITLE_STAKES : 1,
+      daysSinceLastB: daysB,
+      stakes: (titleFight ? RATING.worldStakes : regional ? RATING.regionalStakes : 1) * (bw.rounds !== null && bw.rounds <= 6 ? RATING.shortBoutStakes : 1),
+      edgeA,
+      edgeB,
     });
-
-    const titleFight = isWorldTitle(bw.notes);
+    if (sk && method !== "NC") shared.set(sk, { st: out.b, last: ev.date });
     const record = (me: string, oppName: string, oppSlug: string | null, oppWiki: string | null, oppRating: number, before: RatingState, after: RatingState, res: Result) => {
       history.get(me)!.push({ date: ev.date, rating: after.rating, rd: after.rd, change: after.rating - before.rating, opponent: oppName, result: res, method });
       bouts.get(me)!.unshift({
@@ -368,7 +409,9 @@ function build() {
     const w = WIKI.fighters[s];
     const sf = seedBySlug.get(s);
     const fb = bouts.get(s)!;
-    const st = state.get(s) ?? { rating: sf?.seed ?? 1500, rd: 200, vol: 0.06 };
+    // uncertainty keeps growing until today for anyone still boxing (predictions of their next bout use it)
+    const st0 = state.get(s) ?? { rating: sf?.seed ?? 1500, rd: 200, vol: 0.06 };
+    const st = !w?.legend && lastDate.has(s) ? inflateRd(st0, days(lastDate.get(s)!, AS_OF)) : st0;
     const hist = history.get(s)!;
     if (hist.length === 0) hist.push({ date: monthsAgo(AS_OF, 12), rating: st.rating, rd: st.rd, change: 0 });
     if (!w?.legend) hist.push({ date: AS_OF, rating: st.rating, rd: st.rd, change: 0 }); // legends' charts end with their career
@@ -450,6 +493,9 @@ function build() {
 }
 
 const DB = build();
+
+/** Every pre-fight prediction of the replay (for scripts/eval-rating.mjs; not used by pages). */
+export const getPredictionLog = () => predictions;
 
 /** How often the rating favourite won past fights (see the test in build()); "clear" = favourite at 65 % or more. */
 export function getModelAccuracy() {
@@ -565,10 +611,10 @@ export function getDreamFights(limit = 18): DreamFight[] {
       if (!same && divTop3.has(a.slug) && divTop3.has(b.slug)) tags.push("Superfight");
       if (p4pTop.has(a.slug) && p4pTop.has(b.slug)) tags.push("P4P clash");
 
-      const pA = winProbability(a, b);
+      const pA = winProbability(a, b, matchupEdge(a, b, { date: AS_OF }));
       const pop = 1.25 * Math.sqrt(a.fame * b.fame); // both need to be well known; 0..1.25
       if (a.fame >= 0.7 && b.fame >= 0.7) tags.push("Fan favourite");
-      const quality = Math.max(0, Math.min(1.5, ((a.rating + b.rating) / 2 - 1800) / 300));
+      const quality = Math.max(0, Math.min(1.5, ((a.rating + b.rating) / 2 - 1950) / 400));
       const competitive = 1 - Math.abs(pA - 0.5) * 2;
       const bonus =
         (tags.includes("Undisputed on the line") ? 0.8 : tags.includes("Unification") ? 0.5 : 0) +

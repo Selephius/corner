@@ -5,7 +5,9 @@
  * RD grows with the time since the fighter's previous fight (inactivity →
  * more uncertainty). Afterwards the rating change is scaled by the
  * margin-of-victory multiplier (KO beats a split decision).
+ * All tunable numbers live in ./params.ts.
  */
+import { RATING } from "./params";
 
 export type Method = "KO" | "TKO" | "RTD" | "UD" | "SD" | "MD" | "PTS" | "DQ" | "TD" | "Draw" | "NC";
 
@@ -15,35 +17,13 @@ export interface RatingState {
   vol: number; // volatility σ
 }
 
-export const DEFAULT_STATE: RatingState = { rating: 1500, rd: 350, vol: 0.06 };
-
 const SCALE = 173.7178;
-const TAU = 0.5; // system constant: constrains volatility change
 const EPS = 0.000001;
 const MAX_RD = 350;
 const MIN_RD = 45;
-/** RD growth per 30 days idle, on the display scale. ~12 months idle takes an RD-60 fighter to ≈ RD 77. */
-const RD_GROWTH_PER_MONTH = 15;
-
 /** Margin-of-victory multipliers applied to the rating delta. */
-export const MOV: Record<Method, number> = {
-  KO: 1.15,
-  TKO: 1.15,
-  RTD: 1.15,
-  UD: 1.0,
-  PTS: 1.0,
-  TD: 0.9,
-  SD: 0.85,
-  MD: 0.85,
-  DQ: 0.75,
-  Draw: 1.0,
-  NC: 0,
-};
-
-/** Share of rating carried into a new weight class when moving UP. */
-export const WEIGHT_MOVE_CARRY = 0.88;
-/** Rating change multiplier for European (EBU), British and Commonwealth title fights. */
-export const REGIONAL_TITLE_STAKES = 1.1;
+export const MOV = RATING.mov as Record<Method, number>;
+const STOPPAGE = new Set<Method>(["KO", "TKO", "RTD"]);
 
 const g = (phi: number) => 1 / Math.sqrt(1 + (3 * phi * phi) / (Math.PI * Math.PI));
 const E = (mu: number, muJ: number, phiJ: number) => 1 / (1 + Math.exp(-g(phiJ) * (mu - muJ)));
@@ -51,7 +31,7 @@ const E = (mu: number, muJ: number, phiJ: number) => 1 / (1 + Math.exp(-g(phiJ) 
 /** Grow RD for inactivity. `days` = days since the previous bout. */
 export function inflateRd(state: RatingState, days: number): RatingState {
   const months = Math.max(0, days) / 30.44;
-  const rd = Math.min(MAX_RD, Math.sqrt(state.rd ** 2 + RD_GROWTH_PER_MONTH ** 2 * months));
+  const rd = Math.min(MAX_RD, Math.sqrt(state.rd ** 2 + RATING.rdGrowthPerMonth ** 2 * months));
   return { ...state, rd };
 }
 
@@ -75,7 +55,7 @@ export function glickoUpdate(p: RatingState, o: RatingState, score: number): Rat
     const ex = Math.exp(x);
     const num = ex * (delta * delta - phi * phi - v - ex);
     const den = 2 * (phi * phi + v + ex) ** 2;
-    return num / den - (x - a) / (TAU * TAU);
+    return num / den - (x - a) / (RATING.tau * RATING.tau);
   };
   let A = a;
   let B: number;
@@ -83,8 +63,8 @@ export function glickoUpdate(p: RatingState, o: RatingState, score: number): Rat
     B = Math.log(delta * delta - phi * phi - v);
   } else {
     let k = 1;
-    while (f(a - k * TAU) < 0) k++;
-    B = a - k * TAU;
+    while (f(a - k * RATING.tau) < 0) k++;
+    B = a - k * RATING.tau;
   }
   let fA = f(A);
   let fB = f(B);
@@ -123,6 +103,11 @@ export interface BoutInput {
   daysSinceLastB: number;
   /** Extra weight for prestige bouts (e.g. European, British, Commonwealth title fights); 1 = normal. */
   stakes?: number;
+  /** Round the bout ended in (for early stoppages). */
+  round?: number | null;
+  /** Rating points added to each side's strength for the expected result only (home, age); not stored. */
+  edgeA?: number;
+  edgeB?: number;
 }
 
 /** Rate one bout. Returns both fighters' new states. */
@@ -133,30 +118,40 @@ export function rateBout(input: BoutInput): { a: RatingState; b: RatingState } {
   const b0 = inflateRd(input.b, input.daysSinceLastB);
   const sA = input.outcome === "A" ? 1 : input.outcome === "B" ? 0 : 0.5;
 
-  const a1 = glickoUpdate(a0, b0, sA);
-  const b1 = glickoUpdate(b0, a0, 1 - sA);
-  const m = (MOV[input.method] ?? 1) * (input.stakes ?? 1);
+  // the expected result uses each side's effective strength (home, age); the stored rating moves by the same amount
+  const ea = input.edgeA ?? 0;
+  const eb = input.edgeB ?? 0;
+  const aEff = { ...a0, rating: a0.rating + ea };
+  const bEff = { ...b0, rating: b0.rating + eb };
+  const a1 = glickoUpdate(aEff, bEff, sA);
+  const b1 = glickoUpdate(bEff, aEff, 1 - sA);
+
+  const mov = MOV[input.method] ?? 1;
+  const early = STOPPAGE.has(input.method) && input.round != null && input.round <= 3 ? RATING.earlyKo : 1;
+  const stakes = input.stakes ?? 1;
+  // the winner's change is scaled by how the bout ended; the loser's only shrinks (close decision), unless koLoserFull
+  const win = mov * early * stakes;
+  const lose = (RATING.koLoserFull ? mov * early : Math.min(mov, 1)) * stakes;
+  const mA = sA === 1 ? win : sA === 0 ? lose : mov * stakes;
+  const mB = sA === 0 ? win : sA === 1 ? lose : mov * stakes;
 
   return {
-    a: { ...a1, rating: a0.rating + (a1.rating - a0.rating) * m },
-    b: { ...b1, rating: b0.rating + (b1.rating - b0.rating) * m },
+    a: { ...a1, rating: a0.rating + (a1.rating - aEff.rating) * mA },
+    b: { ...b1, rating: b0.rating + (b1.rating - bEff.rating) * mB },
   };
 }
 
 /** Expected win probability for A vs B (uses both RDs). */
-export function winProbability(a: RatingState, b: RatingState): number {
+export function winProbability(a: RatingState, b: RatingState, edge = 0): number {
   const combined = Math.sqrt(a.rd ** 2 + b.rd ** 2) / SCALE;
-  return 1 / (1 + Math.exp(-g(combined) * ((a.rating - b.rating) / SCALE)));
+  return 1 / (1 + Math.exp(-g(combined) * ((a.rating + edge - b.rating) / SCALE)));
 }
 
 /** Carry a rating into a heavier division. */
 export function moveUpWeight(state: RatingState, baseline = 1500): RatingState {
   return {
-    rating: baseline + (state.rating - baseline) * WEIGHT_MOVE_CARRY,
-    rd: Math.min(MAX_RD, state.rd + 40),
+    rating: baseline + (state.rating - baseline) * RATING.moveUpCarry,
+    rd: Math.min(MAX_RD, state.rd + RATING.moveUpRd),
     vol: state.vol,
   };
 }
-
-/** Conservative rating used for ranking order: penalises uncertain ratings. */
-export const rankScore = (s: RatingState) => s.rating - 2 * s.rd;

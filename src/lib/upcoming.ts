@@ -1,6 +1,8 @@
 import UPCOMING from "@/data/upcoming.json";
 import { findFighterByName, type Fighter } from "@/lib/data";
 import { winProbability } from "@/lib/rating/glicko2";
+import { matchupEdge } from "@/lib/rating/edge";
+import { countryOfPlace } from "@/lib/places";
 
 export interface UpcomingSide { name: string; fighter: Fighter | null }
 export interface UpcomingBout {
@@ -12,7 +14,9 @@ export interface UpcomingBout {
   interim: boolean;
   vacant: boolean;
   title: boolean;
-  pA: number | null; // chance of a winning, when both are rated
+  pA: number | null; // chance of a winning, when both are rated (home ground and age included)
+  date: string;
+  country: string | null; // ISO code of the venue's country, when the place names one
   score: number; // how big the fight is, for picking headliners
 }
 export interface UpcomingEvent { date: string; place: string; tv: string | null; bouts: UpcomingBout[]; score: number }
@@ -30,12 +34,13 @@ export function getUpcoming(from = new Date().toISOString().slice(0, 10)): Upcom
   return UPCOMING.events
     .filter((e) => e.date >= from)
     .map((e) => {
+      const country = countryOfPlace(e.place);
       const bouts = e.bouts.map((x) => {
         const a = { name: x.a, fighter: findFighterByName(x.a) };
         const b = { name: x.b, fighter: /^tba$/i.test(x.b) ? null : findFighterByName(x.b) };
         const base = {
-          a, b, rounds: x.rounds, division: x.division, belts: x.belts, interim: x.interim, vacant: x.vacant, title: x.title,
-          pA: a.fighter && b.fighter ? winProbability(a.fighter, b.fighter) : null,
+          a, b, rounds: x.rounds, division: x.division, belts: x.belts, interim: x.interim, vacant: x.vacant, title: x.title, date: e.date, country,
+          pA: a.fighter && b.fighter ? winProbability(a.fighter, b.fighter, matchupEdge(a.fighter, b.fighter, { date: e.date, country })) : null,
         };
         return { ...base, score: boutScore(base) };
       });

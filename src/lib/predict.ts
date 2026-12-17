@@ -1,9 +1,10 @@
 // Fight prediction from the data the site already has. Client-safe (no dataset import): the compare page runs it in
 // the browser on the two fighters' JSON, the upcoming-fights page runs it at build time.
 import { winProbability } from "@/lib/rating/glicko2";
+import { matchupEdge } from "@/lib/rating/edge";
 import type { BoutView, Fighter } from "@/lib/data";
 
-export type PredictFighter = Pick<Fighter, "slug" | "name" | "rating" | "rd" | "vol" | "record" | "koPct" | "form" | "age" | "reach"> & {
+export type PredictFighter = Pick<Fighter, "slug" | "name" | "rating" | "rd" | "vol" | "record" | "koPct" | "form" | "age" | "reach" | "dob" | "country"> & {
   bouts: BoutView[];
 };
 
@@ -84,9 +85,12 @@ function reasons(a: PredictFighter, b: PredictFighter, pa: ReturnType<typeof pro
   return out.sort((x, y) => y.w - x.w).slice(0, 3).map(({ w: _w, ...r }) => r);
 }
 
-/** Predict A vs B. `scheduled` is the number of rounds when the fight is booked (12 for most title fights). */
-export function predictFight(a: PredictFighter, b: PredictFighter, scheduled?: number | null): Prediction {
-  const pA = winProbability(a, b);
+/**
+ * Predict A vs B. `scheduled` is the number of rounds when the fight is booked (12 for most title fights);
+ * `where` = the bout's date and country (home ground and age count; unknown = neutral venue, today).
+ */
+export function predictFight(a: PredictFighter, b: PredictFighter, scheduled?: number | null, where: { date?: string; country?: string | null } = {}): Prediction {
+  const pA = winProbability(a, b, matchupEdge(a, b, where));
   const pa = profile(a), pb = profile(b);
   const fa = finishChance(pa.power, pb.fragile, pA);
   const fb = finishChance(pb.power, pa.fragile, 1 - pA);

@@ -408,19 +408,18 @@ const de: Messages = {
   method: {
     metaTitle: "Rating-Methodik",
     title: "So funktioniert das Rating",
-    intro:
-      "Jeder Boxer hat drei Zahlen aus dem **Glicko-2**-System: ein *Rating* (1500 = durchschnittlicher Profi), eine *Rating-Abweichung* (RD, wie unsicher wir sind) und eine *Volatilität*. Jeder Kampf aktualisiert beide Boxer danach, wie überraschend das Ergebnis angesichts ihrer Ratings war.",
+    intro: "Jeder Boxer hat ein *Rating* (1500 = durchschnittlicher Profi, die Besten liegen über 2500) und ein Maß dafür, wie sicher wir uns dabei sind. Nach jedem Kampf bewegen sich beide: eine Überraschung stark, ein erwartetes Ergebnis nur wenig. Grundlage ist das **Glicko-2**-System mit einigen Box-Regeln obendrauf.",
     modsH: "Box-spezifische Anpassungen",
-    mov: "**Art des Sieges.** Die Rating-Veränderung wird je nach Art multipliziert: {list}. No Contests werden nicht gewertet.",
+    mov: "**Wie der Kampf endete.** Die Rating-Veränderung wird je nach Art multipliziert: {list}. No Contests werden nicht gewertet.",
     regional: "**Europäische, britische und Commonwealth-Titel.** In Kämpfen um den EBU-, britischen (Lonsdale-Gürtel) oder Commonwealth-Titel ändert sich das Rating um {pct} % stärker, weil diese Kämpfe ein echter Schritt nach oben sind. Kleinere Gürtel wie „WBO European“ oder „WBC Silver“ zählen nicht.",
-    inactivity:
-      "**Inaktivität.** Die RD wächst mit jedem Monat außerhalb des Rings, sodass nach einer langen Pause das nächste Ergebnis das Rating stärker bewegt. Nach 18 Monaten fällt ein Boxer aus den aktiven Ranglisten (und kehrt mit dem nächsten Kampf zurück).",
-    moveUp: "**Aufstieg.** Wer in eine höhere Gewichtsklasse wechselt, behält {pct} % seines Abstands zum Ausgangswert, und seine RD steigt.",
+    world: "**WM-Titel.** In Kämpfen um den WM-Titel der WBA, WBC, IBF und WBO ändert sich das Rating um {pct} % stärker.",
+    earlyKo: "**Frühe Entscheidungen.** Ein Sieg vor der Zeit in den Runden 1–3 zählt {pct} % mehr als ein später, weil er einen größeren Unterschied zeigt.",
+    inactivity: "**Inaktivität.** Je länger ein Boxer nicht kämpft, desto unsicherer ist sein Rating (gerechnet bis heute), und desto stärker bewegt es das nächste Ergebnis. Nach 18 Monaten ohne Kampf fällt er aus der aktiven Rangliste und kehrt mit dem nächsten Kampf zurück.",
+    moveUp: "**Aufstieg.** Wer in eine höhere Gewichtsklasse wechselt, behält {pct} % seines Vorsprungs vor einem durchschnittlichen Profi, und sein Rating wird unsicherer.",
     careersH: "Ganze Karrieren",
-    careers:
-      "Jeder Profikampf aus der Wikipedia-Bilanz eines Boxers wird in zeitlicher Reihenfolge nachgespielt. Haben beide Boxer ein CORNER.-Profil, werden beide Ratings aktualisiert. Gegner ohne Profil erhalten ein festes geschätztes Rating: etwa 1300 für einen Gegner im Debüt, mit jedem Kampf des erfassten Boxers steigend bis etwa 1600 nach 20 Kämpfen; höchstens 1400 bei Kämpfen über sechs Runden oder weniger, mindestens 1550 bei jedem Titel- oder Ausscheidungskampf und mindestens 1700 bei einem WM-Kampf der WBA, WBC, IBF oder WBO.",
+    careers: "Jeder Profikampf aus dem Wikipedia-Kampfrekord wird nach Datum nachgespielt. Haben beide Boxer ein CORNER.-Profil, ändert sich das Rating beider. Ein Gegner ohne Profil, der gegen zwei oder mehr unserer Boxer gekämpft hat, bekommt ein eigenes Rating, das sich mit seinen Ergebnissen bewegt. Andere Gegner bekommen eine Schätzung: etwa 1300 für einen Gegner beim Debüt, mit jedem Kampf des erfassten Boxers steigend auf etwa 1600 nach 20 Kämpfen, höchstens 1400 bei Kämpfen über sechs oder weniger Runden, mindestens 1550 bei jedem Titel- oder Ausscheidungskampf und mindestens 1700 bei einem WM-Kampf der WBA, WBC, IBF oder WBO.",
     probH: "Siegwahrscheinlichkeit",
-    prob: "Die Chancen im direkten Duell nutzen die Formel des erwarteten Ergebnisses mit der kombinierten RD beider Boxer, sodass zwei unsichere Ratings eine Prognose näher an 50/50 ergeben.",
+    prob: "Die Siegchance ergibt sich aus dem Abstand der beiden Ratings; je unsicherer wir bei einem Boxer sind, desto näher liegt sie bei 50 zu 50. Zwei Dinge zählen zusätzlich: **Heimvorteil**, {home} Punkte für einen Boxer im eigenen Land (Publikum und Punktrichter), und **Alter**, das ab {from} Jahren pro Jahr {age} Punkte abzieht. Beides ändert die Prognose und wie überraschend ein Ergebnis ist, nie das angezeigte Rating, Legenden verlieren also keine Punkte fürs Älterwerden.",
     whoH: "Wer gerankt wird",
     who: "Alle aktuellen Weltmeister von WBA, WBC, IBF und WBO (Männer und Frauen), eine Kernliste führender Herausforderer und alle, gegen die sie in den letzten drei Jahren gekämpft haben und die einen Wikipedia-Artikel, mindestens zehn Profikämpfe und einen Kampf in den letzten 18 Monaten haben. Interims- und „reguläre“ WBA-Titel zählen nicht als Gürtel. Der Algorithmus ordnet sie dann; die Klassenseiten zeigen die Top 20.",
     legendsH: "Legenden",
@@ -428,6 +427,8 @@ const de: Messages = {
       "Zurückgetretene Größen werden mit derselben Engine nachgerechnet und mit ihrem höchsten Rating nach mindestens zehn Kämpfen gezeigt. In den aktiven Ranglisten erscheinen sie nie. Der Vergleich von Epochen ist zum Spaß: Ältere Bilanzen sind lückenhafter und Gegner werden gröber geschätzt.",
     winsH: "Größte Siege & Titel",
     wins: "Die größten Siege sind nach dem Rating des Gegners zum Zeitpunkt des Kampfes sortiert, mit einem kleinen Bonus für WM-Kämpfe und vorzeitige Siege. Gewonnene Titel werden aus den Anmerkungen zu jedem Kampf der Bilanz gelesen.",
+    testH: "Wie wir das prüfen",
+    test: "Jede Regel und jede Zahl wurde an vergangenen Kämpfen getestet. Für jeden Kampf zweier CORNER.-Boxer entsteht die Prognose nur aus dem, was vorher bekannt war. Mit den heutigen Einstellungen gewann der Favorit {acc} % von {n} solchen Kämpfen (vor der Änderung im Dezember 2026 waren es 63 %), und wenn das Modell 75 % sagt, gewinnt der Favorit etwa dreimal von vier. Ideen, die die Prognosen nicht verbessert haben, haben wir weggelassen.",
   },
   notFound: { title: "Ausgezählt", text: "Diese Seite existiert nicht.", back: "← Zurück in die Ecke" },
 };
