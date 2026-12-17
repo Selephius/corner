@@ -82,7 +82,7 @@ export const ORGANIZATIONS = [
     notes: "Youngest of the four major sanctioning bodies; gained full major status in the 2000s.",
     color: "#3b82f6",
     // photo of the world title belt (Wikimedia Commons; cropped)
-    belt: { src: "/img/belts/wbo.jpg", author: "Albert Calvelo (PRIB)", license: "Public domain", licenseUrl: null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Manny_Pacquiao_donates_WBO_belt_to_Senate.jpg" },
+    belt: { src: "/img/belts/wbo.jpg", author: "Arvee Eco (cropped)", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" as string | null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Nonito_Donaire_2011.jpg" },
   },
 ] as const;
 
@@ -125,6 +125,7 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "dmitry-bivol", first: "Dmitry", last: "Bivol", country: "RU", dob: "1990-12-18", stance: "Orthodox", height: 183, reach: 183, division: "light-heavyweight", record: [24, 1, 0, 12], seed: 1800, titles: ["WBA", "WBC", "IBF", "WBO"], aliases: ["Dmitrii Bivol"] },
   { slug: "artur-beterbiev", first: "Artur", last: "Beterbiev", country: "CA", dob: "1985-01-21", stance: "Orthodox", height: 182, reach: 185, division: "light-heavyweight", record: [20, 1, 0, 20], seed: 1820 },
   { slug: "david-benavidez", first: "David", last: "Benavidez", nick: "El Monstruo", country: "US", dob: "1996-12-17", stance: "Orthodox", height: 188, reach: 188, division: "light-heavyweight", record: [30, 0, 0, 24], seed: 1790 },
+  { slug: "joe-smith-jr", first: "Joe", last: "Smith Jr.", nick: "Beef", country: "US", stance: "Orthodox", division: "light-heavyweight", record: [28, 4, 0, 22], seed: 1650, aliases: ["Joe Smith Jr", "Joe Smith"], wiki: "Joe Smith Jr." },
   // Super middleweight
   { slug: "saul-alvarez", first: "Saúl", last: "Álvarez", nick: "Canelo", country: "MX", dob: "1990-07-18", stance: "Orthodox", height: 173, reach: 179, division: "super-middleweight", record: [63, 3, 2, 39], seed: 1840, aliases: ["Canelo Alvarez", "Saul Alvarez"] },
   { slug: "terence-crawford", first: "Terence", last: "Crawford", nick: "Bud", country: "US", dob: "1987-09-28", stance: "Switch", height: 173, reach: 188, division: "super-middleweight", record: [42, 0, 0, 31], seed: 1850, titles: ["WBC", "WBA", "IBF", "WBO"] },
@@ -132,6 +133,7 @@ export const FIGHTERS: SeedFighter[] = [
   // Middleweight
   { slug: "janibek-alimkhanuly", first: "Janibek", last: "Alimkhanuly", nick: "Qazaq Style", country: "KZ", dob: "1993-04-01", stance: "Southpaw", height: 183, reach: 185, division: "middleweight", record: [16, 0, 0, 11], seed: 1720, titles: ["IBF", "WBO"] },
   { slug: "carlos-adames", first: "Carlos", last: "Adames", country: "DO", dob: "1994-01-21", stance: "Orthodox", height: 178, reach: 183, division: "middleweight", record: [24, 1, 1, 18], seed: 1660, titles: ["WBC"] },
+  { slug: "jermall-charlo", first: "Jermall", last: "Charlo", nick: "Hit Man", country: "US", stance: "Orthodox", division: "middleweight", record: [33, 0, 0, 22], seed: 1720, wiki: "Jermall Charlo" },
   // Super welterweight
   { slug: "jaron-ennis", first: "Jaron", last: "Ennis", nick: "Boots", country: "US", dob: "1997-07-26", stance: "Switch", height: 178, reach: 188, division: "super-welterweight", record: [33, 0, 0, 30], seed: 1780 },
   { slug: "vergil-ortiz-jr", first: "Vergil", last: "Ortiz Jr.", country: "US", dob: "1998-03-25", stance: "Orthodox", height: 175, reach: 178, division: "super-welterweight", record: [23, 0, 0, 21], seed: 1720 },
@@ -156,6 +158,7 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "naoya-inoue", first: "Naoya", last: "Inoue", nick: "The Monster", country: "JP", dob: "1993-04-10", stance: "Orthodox", height: 165, reach: 171, division: "super-bantamweight", record: [31, 0, 0, 27], seed: 1860, titles: ["WBC", "WBA", "IBF", "WBO"] },
   { slug: "stephen-fulton", first: "Stephen", last: "Fulton Jr.", nick: "Cool Boy Steph", country: "US", dob: "1994-07-17", stance: "Orthodox", height: 168, reach: 179, division: "featherweight", record: [23, 1, 0, 8], seed: 1760 },
   { slug: "marlon-tapales", first: "Marlon", last: "Tapales", nick: "Nightmare", country: "PH", dob: "1992-03-23", stance: "Southpaw", height: 163, reach: 165, division: "super-bantamweight", record: [37, 4, 0, 19], seed: 1700 },
+  { slug: "ludumo-lamati", first: "Ludumo", last: "Lamati", country: "ZA", stance: "Orthodox", division: "super-bantamweight", record: [17, 1, 0, 11], seed: 1600, wiki: "Ludumo Lamati" },
   { slug: "luis-nery", first: "Luis", last: "Nery", nick: "Pantera", country: "MX", dob: "1994-12-12", stance: "Southpaw", height: 165, reach: 168, division: "super-bantamweight", record: [35, 2, 0, 27], seed: 1700 },
   { slug: "murodjon-akhmadaliev", first: "Murodjon", last: "Akhmadaliev", nick: "MJ", country: "UZ", dob: "1994-11-02", stance: "Southpaw", height: 166, reach: 170, division: "super-bantamweight", record: [13, 2, 0, 11], seed: 1720 },
   // Bantamweight
