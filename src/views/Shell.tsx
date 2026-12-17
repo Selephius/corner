@@ -96,7 +96,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
                 <a href="https://en.wikipedia.org" className="underline hover:text-white" target="_blank" rel="noopener noreferrer">Wikipedia</a> /
                 Wikimedia Commons (
                 <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline hover:text-white" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
-                ; {t.meta.photoLicences}) · {t.meta.updated.replace("{date}", date(AS_OF))}
+                ) · {t.meta.updated.replace("{date}", date(AS_OF))}
               </span>
             </div>
           </footer>
