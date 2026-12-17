@@ -104,7 +104,7 @@ and do not run commands themselves.
   the Data API needs explicit grants), public totals through `pick_totals()`; `delete_my_account()` lets users delete themselves.
   SQL to run by hand in the Supabase SQL Editor lives in `supabase/migrations/0002_*.sql`, `0003_*.sql` (`0001` is an old, larger
   plan and is not used). Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it),
-  `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx`.
+  `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx` (picks are marked right/wrong from the static bout data, matched by date ±2 days and surnames; JSON export; delete asks twice).
   Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
   Free plan e-mail sending is limited to ~2 per hour: add custom SMTP or Google sign-in before promoting the feature.
 - **Fan suggestions** (`supabase/migrations/0004_suggestions.sql`): `SuggestButton` (`components/Suggest.tsx`) on profiles

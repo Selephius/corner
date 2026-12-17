@@ -209,8 +209,8 @@ export function AccountButton() {
     );
   return (
     <div ref={box} className="relative">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={A.menu} className={`${btn} text-white`}>
-        {icon}
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={A.menu} className="flex h-9 w-9 items-center justify-center rounded-full border border-mute bg-panel-2 font-display text-lg text-canvas hover:border-canvas sm:h-8 sm:w-8">
+        {(acc.user.email[0] ?? "?").toUpperCase()}
       </button>
       {open && (
         <div role="menu" className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-line bg-panel py-1 text-sm shadow-2xl">
