@@ -12,7 +12,8 @@ const api = (params) => `https://commons.wikimedia.org/w/api.php?format=json&for
 
 async function openverse(name) {
   try {
-    const q = new URLSearchParams({ q: `"${name}"`, license: "by,by-sa,cc0,pdm", page_size: "20" });
+    // "~words" searches loosely (any order), otherwise the exact name
+    const q = new URLSearchParams({ q: name.startsWith("~") ? name.slice(1) : `"${name}"`, license: "by,by-sa,cc0,pdm", page_size: "20" });
     const res = await fetch(`https://api.openverse.org/v1/images/?${q}`, { headers: { "User-Agent": "corner-photo-check/1.0" } });
     const d = await res.json();
     if (!d.results) return console.log(`  openverse: ${JSON.stringify(d).slice(0, 120)}`);
@@ -27,6 +28,7 @@ async function openverse(name) {
 for (const name of process.argv.slice(2)) {
   console.log(`\n===== ${name}`);
   await openverse(name);
+  if (name.startsWith("~")) continue;
   const titles = new Set();
   for (const q of [`"${name}"`, `${name} boxing`, `${name} boxer`]) {
     const t = await wikiGet(api({ action: "query", list: "search", srnamespace: "6", srlimit: "25", srsearch: q }), { maxAgeH: 24 });
