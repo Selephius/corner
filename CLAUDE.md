@@ -104,7 +104,8 @@ and do not run commands themselves.
   `Prediction.tsx` on the compare page and as "Tip:" on fight cards. Model accuracy is counted in `data.ts`
   from pre-fight ratings (`getModelAccuracy()`). Poster corners are shared in `PosterCorner.tsx`.
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
-- European elite titles (EBU, British, Commonwealth only): `scripts/import-regional.mjs` → `src/data/regional.json`,
+- European elite titles (EBU, British, Commonwealth only): `scripts/import-regional.mjs` → `src/data/regional.json`
+  (EBU and Commonwealth from the official sites boxebu.com / commbc.com, Wikipedia as fallback and for article links; British from Wikipedia),
   types in `src/data/regional.ts`; `regionalTitles(notes)` in `data.ts` spots them in bout notes (ignores "WBO European"
   etc.), title fights move ratings ×`RATING.regionalStakes`. Badges: `RegionalBadges` in `ui.tsx`.
 - Privacy / terms / contact: one view `src/views/Legal.tsx`; `site.ts` holds `CONTACT_URL`, `LEGAL_UPDATED`

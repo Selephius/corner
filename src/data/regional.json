@@ -1,35 +1,30 @@
 {
- "fetchedAt": "2026-12-16",
+ "fetchedAt": "2026-12-17",
  "titles": {
   "EBU": [
    {
-    "division": "heavyweight",
-    "name": "Labinot Xhoxhaj",
-    "wiki": "Labinot Xhoxhaj"
+    "division": "flyweight",
+    "name": "Conner Kelsall",
+    "wiki": "Conner Kelsall"
    },
    {
-    "division": "cruiserweight",
-    "name": "Viddal Riley",
-    "wiki": "Viddal Riley"
-   },
-   {
-    "division": "light-heavyweight",
-    "name": "Luca D'Ortenzi",
+    "division": "bantamweight",
+    "name": "Cristian Zara",
     "wiki": null
    },
    {
-    "division": "super-middleweight",
-    "name": "Jose Luis Navarro Jr.",
+    "division": "super-bantamweight",
+    "name": "Francesco De Rosa",
     "wiki": null
    },
    {
-    "division": "middleweight",
-    "name": "George Liddard",
-    "wiki": "George Liddard"
+    "division": "featherweight",
+    "name": "Liam Davies",
+    "wiki": "Liam Davies (boxer)"
    },
    {
-    "division": "super-welterweight",
-    "name": "Milan Prat",
+    "division": "lightweight",
+    "name": "Jokin Garcia",
     "wiki": null
    },
    {
@@ -38,48 +33,33 @@
     "wiki": null
    },
    {
-    "division": "super-lightweight",
-    "name": "Jon Fernandez",
+    "division": "middleweight",
+    "name": "George Liddard",
+    "wiki": "George Liddard"
+   },
+   {
+    "division": "super-middleweight",
+    "name": "Jose Luis Navarro Jr.",
     "wiki": null
    },
    {
-    "division": "lightweight",
-    "name": "Jokin Garcia",
+    "division": "light-heavyweight",
+    "name": "Luca D'Ortenzi",
     "wiki": null
    },
    {
-    "division": "super-featherweight",
-    "name": "Josh Padley",
-    "wiki": "Josh Padley"
+    "division": "cruiserweight",
+    "name": "Viddal Riley",
+    "wiki": "Viddal Riley"
    },
    {
-    "division": "featherweight",
-    "name": "Liam Davies",
-    "wiki": "Liam Davies (boxer)"
+    "division": "heavyweight",
+    "name": "Labinot Xhoxhaj",
+    "wiki": "Labinot Xhoxhaj"
    },
    {
-    "division": "super-bantamweight",
-    "name": "Francesco De Rosa",
-    "wiki": null
-   },
-   {
-    "division": "bantamweight",
-    "name": "Cristian Zara",
-    "wiki": null
-   },
-   {
-    "division": "flyweight",
-    "name": "Conner Kelsall",
-    "wiki": "Conner Kelsall"
-   },
-   {
-    "division": "women-super-featherweight",
-    "name": "Martina Righi",
-    "wiki": null
-   },
-   {
-    "division": "women-super-bantamweight",
-    "name": "Narymane Benloucif",
+    "division": "women-super-flyweight",
+    "name": "Fara El Bousairi",
     "wiki": null
    },
    {
@@ -88,18 +68,13 @@
     "wiki": "Gloria Peritore"
    },
    {
-    "division": "women-super-flyweight",
-    "name": "Fara El Bousairi",
+    "division": "women-super-bantamweight",
+    "name": "Narymane Benloucif",
     "wiki": null
    },
    {
-    "division": "women-light-flyweight",
-    "name": "Tatiana Perez",
-    "wiki": null
-   },
-   {
-    "division": "women-minimumweight",
-    "name": "Maria Luz Peral",
+    "division": "women-super-lightweight",
+    "name": "Christina Desmond",
     "wiki": null
    }
   ],
@@ -168,23 +143,23 @@
   "COMMONWEALTH": [
    {
     "division": "heavyweight",
-    "name": "Moses Itauma",
-    "wiki": "Moses Itauma"
+    "name": "Justis Huni",
+    "wiki": "Justis Huni"
    },
    {
-    "division": "light-heavyweight",
-    "name": "Lewis Edmondson",
-    "wiki": "Lewis Edmondson"
+    "division": "cruiserweight",
+    "name": "Pat Brown",
+    "wiki": "Patrick Brown (boxer)"
    },
    {
     "division": "super-middleweight",
-    "name": "Troy Williamson",
-    "wiki": "Troy Williamson (boxer)"
+    "name": "Callum Simpson",
+    "wiki": "Callum Simpson (boxer)"
    },
    {
     "division": "middleweight",
-    "name": "George Liddard",
-    "wiki": "George Liddard"
+    "name": "Jimmy Sains",
+    "wiki": "Jimmy Sains"
    },
    {
     "division": "super-welterweight",
@@ -198,7 +173,7 @@
    },
    {
     "division": "super-lightweight",
-    "name": "Ben Marksby",
+    "name": "Yaser Al Ghena",
     "wiki": null
    },
    {
@@ -237,13 +212,8 @@
     "wiki": "Hamza Uddin"
    },
    {
-    "division": "light-flyweight",
-    "name": "Craig Derbyshire",
-    "wiki": "Craig Derbyshire"
-   },
-   {
-    "division": "women-super-lightweight",
-    "name": "Sarah Achieng",
+    "division": "women-welterweight",
+    "name": "Omarah Taylor",
     "wiki": null
    },
    {
@@ -252,14 +222,14 @@
     "wiki": null
    },
    {
+    "division": "women-featherweight",
+    "name": "Tiah Mai Ayton",
+    "wiki": null
+   },
+   {
     "division": "women-super-bantamweight",
     "name": "Tysie Gallagher",
     "wiki": "Tysie Gallagher"
-   },
-   {
-    "division": "women-bantamweight",
-    "name": "Megan Redstall",
-    "wiki": null
    },
    {
     "division": "women-super-flyweight",
