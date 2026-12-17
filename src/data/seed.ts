@@ -82,7 +82,7 @@ export const ORGANIZATIONS = [
     notes: "Youngest of the four major sanctioning bodies; gained full major status in the 2000s.",
     color: "#3b82f6",
     // photo of the world title belt (Wikimedia Commons; cropped)
-    belt: { src: "/img/belts/wbo.jpg", author: "Arvee Eco (cropped)", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" as string | null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Nonito_Donaire_2011.jpg" },
+    belt: { src: "/img/belts/wbo.jpg", author: "Arvee Eco (cropped, rotated)", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" as string | null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Nonito_Donaire_2011.jpg" },
   },
 ] as const;
 
@@ -143,6 +143,7 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "errol-spence-jr", first: "Errol", last: "Spence Jr.", nick: "The Truth", country: "US", dob: "1990-03-22", stance: "Southpaw", height: 177, reach: 183, division: "welterweight", record: [28, 1, 0, 22], seed: 1800 },
   { slug: "brian-norman-jr", first: "Brian", last: "Norman Jr.", country: "US", dob: "2000-10-08", stance: "Orthodox", height: 175, reach: 178, division: "welterweight", record: [27, 0, 0, 21], seed: 1690, titles: ["WBO"] },
   // Super lightweight
+  { slug: "emiliano-vargas", first: "Emiliano", last: "Vargas", nick: "El General", country: "US", dob: "2004-04-16", stance: "Orthodox", height: 175, division: "super-lightweight", record: [19, 0, 0, 15], seed: 1600, wiki: "Emiliano Vargas" },
   { slug: "teofimo-lopez", first: "Teofimo", last: "López", nick: "The Takeover", country: "US", dob: "1997-07-30", stance: "Orthodox", height: 173, reach: 175, division: "super-lightweight", record: [22, 1, 0, 13], seed: 1730, titles: ["WBO"], aliases: ["Teofimo Lopez"] },
   // Lightweight
   { slug: "shakur-stevenson", first: "Shakur", last: "Stevenson", country: "US", dob: "1997-06-28", stance: "Southpaw", height: 173, reach: 173, division: "lightweight", record: [24, 0, 0, 11], seed: 1790, titles: ["WBC"] },

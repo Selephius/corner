@@ -24,6 +24,7 @@ export const LEGENDS: Legend[] = [
   { slug: "wladimir-klitschko", wiki: "Wladimir Klitschko", division: "heavyweight" },
   { slug: "vitali-klitschko", wiki: "Vitali Klitschko", division: "heavyweight" },
   { slug: "gennady-golovkin", wiki: "Gennady Golovkin", division: "middleweight" },
+  { slug: "fernando-vargas", wiki: "Fernando Vargas", division: "super-welterweight" },
   { slug: "bernard-hopkins", wiki: "Bernard Hopkins", division: "middleweight" },
   { slug: "roy-jones-jr", wiki: "Roy Jones Jr.", division: "light-heavyweight" },
   { slug: "andre-ward", wiki: "Andre Ward", division: "super-middleweight" },
