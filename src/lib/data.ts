@@ -5,6 +5,7 @@
  */
 import { FIGHTERS, ORGANIZATIONS, WEIGHT_CLASSES, type OrgCode, type SeedFighter } from "@/data/seed";
 import { WIKI, type WikiBout, type WikiImage } from "@/data/wiki";
+import CORRECTIONS from "@/data/corrections.json";
 import { compareFighters } from "@/lib/compare";
 import { divisionName } from "@/lib/divisions";
 import { REGIONAL_HOLDERS, type RegionalCode } from "@/data/regional";
@@ -130,6 +131,22 @@ const isWorldTitle = (notes: string | null) => !!notes && notes.split(";").some(
  * European (EBU), British (Lonsdale) and Commonwealth titles mentioned in bout notes.
  * Lesser belts that borrow the name ("WBO European", "IBF European", "European Union", "WBC Silver") don't count.
  */
+/** Facts fans corrected and a moderator approved (src/data/corrections.json), checked again here: the newest one wins. */
+const FIXES = new Map<string, Partial<{ height: number; reach: number; country: string; dob: string; stance: string }>>();
+for (const c of CORRECTIONS.items as { kind: string; fighter_slug: string | null; payload: { field?: string; value?: string } }[]) {
+  if (c.kind !== "fact" || !c.fighter_slug) continue;
+  const { field, value } = c.payload;
+  if (!field || !value) continue;
+  const cur = FIXES.get(c.fighter_slug) ?? {};
+  const n = Number(value);
+  if ((field === "height" || field === "reach") && n >= 100 && n <= 260) cur[field] = Math.round(n);
+  else if (field === "country" && /^[A-Za-z]{2}$/.test(value)) cur.country = value.toUpperCase();
+  else if (field === "dob" && /^\d{4}-\d{2}-\d{2}$/.test(value)) cur.dob = value;
+  else if (field === "stance" && /^(Orthodox|Southpaw|Switch)$/.test(value)) cur.stance = value;
+  FIXES.set(c.fighter_slug, cur);
+}
+const factFixes = (slug: string) => FIXES.get(slug) ?? {};
+
 export function regionalTitles(notes: string | null): RegionalCode[] {
   if (!notes || !/title/i.test(notes)) return [];
   const s = notes.replace(/\b(WBO|WBC|IBF|WBA|IBO|WBF|WBU|IBA|GBU)\s+(European|British|Commonwealth)\b/gi, "").replace(/European Union/gi, "");
@@ -375,18 +392,19 @@ function build() {
       .map((b) => ({ date: b.date, title: titleWon(b.notes), opponent: b.opponent.name }))
       .filter((t): t is { date: string; title: string; opponent: string } => !!t.title);
 
+    const fix = factFixes(s);
     return {
       slug: s,
       name: w?.name ?? `${sf!.first} ${sf!.last}`,
       nick: sf?.nick ?? w?.nickname,
       aliases: sf?.aliases ?? [],
-      country: LEGACY_CODES[sf?.country ?? w?.country ?? ""] ?? sf?.country ?? w?.country ?? "",
+      country: fix.country ?? LEGACY_CODES[sf?.country ?? w?.country ?? ""] ?? sf?.country ?? w?.country ?? "",
       sex: w?.sex ?? sf?.sex ?? "M",
-      dob: w?.dob ?? sf?.dob ?? null,
-      age: ageOn(w?.dob ?? sf?.dob, AS_OF),
-      stance: w?.stance ?? sf?.stance ?? null,
-      height: w?.heightCm ?? sf?.height ?? null,
-      reach: w?.reachCm ?? sf?.reach ?? null,
+      dob: fix.dob ?? w?.dob ?? sf?.dob ?? null,
+      age: ageOn(fix.dob ?? w?.dob ?? sf?.dob, AS_OF),
+      stance: fix.stance ?? w?.stance ?? sf?.stance ?? null,
+      height: fix.height ?? w?.heightCm ?? sf?.height ?? null,
+      reach: fix.reach ?? w?.reachCm ?? sf?.reach ?? null,
       division: womenDivision(w?.division ?? sf!.division, fb),
       titles,
       regional,

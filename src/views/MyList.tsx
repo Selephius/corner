@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SuggestButton } from "@/components/Suggest";
 import { MyListView, type ListFight, type ListFighter } from "@/components/MyListView";
 import { record } from "@/components/ui";
 import { getFighters } from "@/lib/data";
@@ -27,6 +28,7 @@ export default function MyList({ locale }: { locale: Locale }) {
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="font-display text-5xl uppercase">{t.account.pageTitle}</h1>
       <MyListView fighters={fighters} fights={fights} />
+      <div className="border-t border-line pt-6"><SuggestButton missing /></div>
     </div>
   );
 }
