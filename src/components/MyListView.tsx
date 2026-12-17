@@ -1,35 +1,28 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "@/components/Link";
 import { Avatar } from "@/components/ui";
 import { useAccount } from "@/components/Account";
 import { surname } from "@/components/Prediction";
 import { useI18n } from "@/i18n/client";
-import { getSupabase, slug } from "@/lib/supabase";
+import { matchResult, type PickResult } from "@/lib/pickMatch";
+import { getSupabase } from "@/lib/supabase";
 
 export interface ListFighter { slug: string; name: string; img: string | null; sub: string }
 export interface ListFight { key: string; date: string; a: string; b: string }
-/** A finished bout between two tracked fighters; `won` is the side that won ("a" = first named), null for a draw. */
-export interface ListResult { pair: string; date: string; a: string; b: string; won: "a" | "b" | null }
 type Status = "wait" | "hit" | "miss" | "void";
 
-const dayDiff = (x: string, y: string) => Math.abs(Date.parse(x) - Date.parse(y)) / 864e5;
-
-/** Turns a stored pick ("2026-12-19:devin-haney-liam-paro" + side) into names and a status. */
-function judge(key: string, side: "a" | "b", fights: ListFight[], results: ListResult[]) {
+/** Turns a stored pick into names and a status. */
+function judge(key: string, side: "a" | "b", fights: ListFight[], results: PickResult[]) {
   const date = key.slice(0, 10);
-  const pair = key.slice(11);
-  // exact names first; else both surnames in the right order (the schedule may spell a name differently)
-  const near = results.filter((x) => dayDiff(x.date, date) <= 2);
-  const last = (n: string) => slug(n).split("-").pop()!;
-  const r = near.find((x) => x.pair === pair) ?? near.find((x) => pair.endsWith(`-${last(x.b)}`) && pair.includes(`${last(x.a)}-`) && pair.indexOf(`${last(x.a)}-`) < pair.length - last(x.b).length - 1);
+  const r = matchResult(key, results);
   if (r) return { key, date, a: r.a, b: r.b, side, status: (r.won === null ? "void" : r.won === side ? "hit" : "miss") as Status };
   const f = fights.find((x) => x.key === key);
   return f ? { key, date, a: f.a, b: f.b, side, status: "wait" as Status } : null;
 }
 
 /** The signed-in visitor's own list: followed fighters, fight picks, and the way to delete the account. */
-export function MyListView({ fighters, fights, results, next }: { fighters: ListFighter[]; fights: ListFight[]; results: ListResult[]; next: Record<string, { date: string; vs: string }> }) {
+export function MyListView({ fighters, fights, results, next }: { fighters: ListFighter[]; fights: ListFight[]; results: PickResult[]; next: Record<string, { date: string; vs: string }> }) {
   const { t, href, date } = useI18n();
   const A = t.account;
   const acc = useAccount();
@@ -66,13 +59,14 @@ export function MyListView({ fighters, fights, results, next }: { fighters: List
     try {
       const sb = await getSupabase();
       const uid = acc!.user!.id;
-      const [w, p, s] = await Promise.all([
+      const [w, p, s, pr] = await Promise.all([
         sb.from("watchlist").select("*"),
         sb.from("picks").select("*"),
         sb.from("suggestions").select("kind, fighter_slug, payload, source_url, status, created_at, decided_at").eq("user_id", uid),
+        sb.from("profiles").select("nickname, public_board, created_at").maybeSingle(),
       ]);
       if (w.error || p.error) throw w.error ?? p.error;
-      const data = { exported: new Date().toISOString(), email: acc!.user!.email, watchlist: w.data, picks: p.data, suggestions: s.data ?? [] };
+      const data = { exported: new Date().toISOString(), email: acc!.user!.email, watchlist: w.data, picks: p.data, suggestions: s.data ?? [], profile: pr.data ?? null };
       const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
       const link = Object.assign(document.createElement("a"), { href: url, download: "corner-my-data.json" });
       link.click();
@@ -153,6 +147,8 @@ export function MyListView({ fighters, fights, results, next }: { fighters: List
         )}
       </section>
 
+      <ProfileSettings />
+
       <section>
         <h2 className="font-display text-2xl uppercase">{A.dataH}</h2>
         <p className="mt-2 text-sm text-mute">{A.dataText}</p>
@@ -177,5 +173,79 @@ export function MyListView({ fighters, fights, results, next }: { fighters: List
         {err === "delete" && <p className="mt-2 text-sm text-blood" role="alert">{A.deleteError}</p>}
       </section>
     </div>
+  );
+}
+
+const NICK = /^[\p{L}\p{N}_.-]([\p{L}\p{N} _.-]*[\p{L}\p{N}_.-])?$/u;
+
+/** Nickname and the "show me on the leaderboard" switch. Hidden until the database has the profiles table. */
+function ProfileSettings() {
+  const { t } = useI18n();
+  const A = t.account;
+  const [state, setState] = useState<"loading" | "off" | "ready">("loading");
+  const [nick, setNick] = useState("");
+  const [board, setBoard] = useState(false);
+  const [banned, setBanned] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const sb = await getSupabase();
+      const { data, error } = await sb.from("profiles").select("nickname, public_board, banned").maybeSingle();
+      if (!live) return;
+      if (error) return setState("off");
+      setNick(data?.nickname ?? "");
+      setBoard(!!data?.public_board);
+      setBanned(!!data?.banned);
+      setState("ready");
+    })().catch(() => live && setState("off"));
+    return () => { live = false; };
+  }, []);
+  if (state !== "ready") return null;
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    const name = nick.trim().replace(/\s+/g, " ");
+    if (name && (name.length < 3 || name.length > 20 || !NICK.test(name))) return setMsg({ ok: false, text: A.nick.format });
+    setBusy(true);
+    setMsg(null);
+    const sb = await getSupabase();
+    const { error } = await sb.from("profiles").upsert({ nickname: name || null, public_board: !!name && board }, { onConflict: "user_id" });
+    setBusy(false);
+    if (!error) {
+      setNick(name);
+      if (!name) setBoard(false);
+      return setMsg({ ok: true, text: A.nick.saved });
+    }
+    const m = `${error.code} ${error.message}`;
+    setMsg({
+      ok: false,
+      text: /23505/.test(m) ? A.nick.taken : /not_allowed/.test(m) ? A.nick.notAllowed : /too_soon/.test(m) ? A.nick.tooSoon : /banned/.test(m) ? A.nick.banned : /23514/.test(m) ? A.nick.format : A.nick.error,
+    });
+  }
+
+  return (
+    <section>
+      <h2 className="font-display text-2xl uppercase">{A.nick.h}</h2>
+      <p className="mt-2 text-sm text-mute">{A.nick.text}</p>
+      {banned ? (
+        <p className="mt-3 text-sm text-zinc-300">{A.nick.banned}</p>
+      ) : (
+        <form onSubmit={save} className="mt-3 space-y-3">
+          <label className="block text-sm">
+            <span className="text-zinc-300">{A.nick.label}</span>
+            <input value={nick} onChange={(e) => setNick(e.target.value)} maxLength={20} autoComplete="nickname" className="mt-1 block w-full max-w-xs rounded-lg border border-line bg-panel px-3 py-2 text-white outline-none focus:border-canvas" />
+          </label>
+          <label className="flex items-center gap-2 text-sm text-zinc-300">
+            <input type="checkbox" checked={board} disabled={!nick.trim()} onChange={(e) => setBoard(e.target.checked)} className="h-4 w-4 accent-canvas" />
+            {A.nick.board}
+          </label>
+          <button type="submit" disabled={busy} className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-zinc-200 hover:border-canvas hover:text-canvas disabled:opacity-60">{A.nick.save}</button>
+          {msg && <p className={`text-sm ${msg.ok ? "text-zinc-300" : "text-blood"}`} role={msg.ok ? "status" : "alert"}>{msg.text}</p>}
+        </form>
+      )}
+    </section>
   );
 }
