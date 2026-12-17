@@ -29,6 +29,7 @@ export default function Methodology({ locale }: { locale: Locale }) {
             <li>{rich(fmt(m.world, { pct: pct(RATING.worldStakes) }))}</li>
             <li>{rich(fmt(m.regional, { pct: pct(RATING.regionalStakes) }))}</li>
             <li>{rich(m.inactivity)}</li>
+            <li>{rich(m.order)}</li>
             <li>{rich(fmt(m.moveUp, { pct: Math.round(RATING.moveUpCarry * 100) }))}</li>
           </ul>
           <H>{m.careersH}</H>
