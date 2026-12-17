@@ -24,6 +24,8 @@ import { LOCALE_META, alternates, fmt, i18n, localePath, type I18n, type Locale 
 import { storyFor } from "@/lib/stories";
 import { getUpcoming } from "@/lib/upcoming";
 import { DateBadge, FightLine } from "@/components/FightCard";
+import { WatchButton } from "@/components/Account";
+import { SuggestButton } from "@/components/Suggest";
 import { place } from "@/lib/places";
 import { HidePast } from "@/components/HidePast";
 
@@ -264,6 +266,7 @@ export default function Fighter({
               {f.name}
             </h1>
             {f.nick && <div className="mt-1 text-lg text-mute">“{f.nick}”</div>}
+            <div className="mt-3 flex flex-wrap gap-2"><WatchButton slug={f.slug} /><SuggestButton slug={f.slug} name={f.name} hasPhoto={!!f.image} /></div>
             {f.description && locale === "en" && (
               <div className="mt-1 text-sm text-mute">{f.description}</div>
             )}
@@ -380,7 +383,7 @@ export default function Fighter({
                 {next.e.tv && <div className="text-xs text-mute">{next.e.tv}</div>}
               </div>
             </div>
-            <FightLine b={next.b} locale={locale} big />
+            <FightLine b={next.b} locale={locale} big date={next.e.date} />
           </Card>
         </div>
       )}

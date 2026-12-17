@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { NavLink } from "@/components/NavLink";
 import { CommandK } from "@/components/CommandK";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { AccountButton, AccountProvider } from "@/components/Account";
 import { LocaleProvider } from "@/i18n/client";
 import { AS_OF } from "@/lib/data";
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "@/lib/site";
@@ -51,6 +52,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     <html lang={locale} className={`${display.variable} ${text.variable}`}>
       <body className="min-h-screen">
         <LocaleProvider locale={locale}>
+          <AccountProvider>
           <a href="#main" className="skip-link">
             {t.meta.skip}
           </a>
@@ -66,6 +68,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
               </nav>
               <div className="ml-auto flex items-center gap-2">
                 <CommandK />
+                <AccountButton />
                 <LanguageSwitcher />
               </div>
             </div>
@@ -100,6 +103,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
               </span>
             </div>
           </footer>
+          </AccountProvider>
         </LocaleProvider>
   <script
   defer

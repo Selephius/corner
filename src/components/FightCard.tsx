@@ -4,6 +4,8 @@ import type { UpcomingBout, UpcomingSide } from "@/lib/upcoming";
 import { fmt, i18n, type Locale } from "@/i18n";
 import { outcomeLabel, percent } from "@/components/Prediction";
 import { predictFight } from "@/lib/predict";
+import { PickBar } from "@/components/Account";
+import { fightKey } from "@/lib/supabase";
 
 function Side({ s, locale, right = false, big }: { s: UpcomingSide; locale: Locale; right?: boolean; big: boolean }) {
   const { t, href } = i18n(locale);
@@ -46,7 +48,8 @@ export function stakes(b: UpcomingBout, locale: Locale) {
 }
 
 /** One bout: both fighters, belts on the line and the rating model's pick. */
-export function FightLine({ b, locale, big = false, flush = false }: { b: UpcomingBout; locale: Locale; big?: boolean; flush?: boolean }) {
+/** `date` (the card's date) turns on the fan vote under the model's pick. */
+export function FightLine({ b, locale, big = false, flush = false, date }: { b: UpcomingBout; locale: Locale; big?: boolean; flush?: boolean; date?: string }) {
   const { t, href } = i18n(locale);
   const pct = b.pA === null ? null : Math.round(b.pA * 100);
   const fa = b.a.fighter, fb = b.b.fighter;
@@ -86,6 +89,7 @@ export function FightLine({ b, locale, big = false, flush = false }: { b: Upcomi
         </div>
       )}
       {pickLine}
+      {date && big && fa && fb && <PickBar fightKey={fightKey(date, b.a.name, b.b.name)} a={fa.name} b={fb.name} />}
     </div>
   );
 }

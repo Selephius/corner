@@ -48,6 +48,8 @@ jobs:
         run: node scripts/upgrade-photos.mjs
       - name: Upcoming fights schedule
         run: node scripts/import-upcoming.mjs
+      - name: Approved fan corrections (Supabase)
+        run: node scripts/import-corrections.mjs
       - name: Stories (English, Czech, Polish, German)
         run: node scripts/import-stories.mjs
       - uses: actions/cache/save@v4
@@ -61,7 +63,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/wiki.json src/data/regional.json src/data/stories.json src/data/upcoming.json public/img/fighters public/thumbs
+          git add src/data/wiki.json src/data/regional.json src/data/stories.json src/data/upcoming.json src/data/corrections.json public/img/fighters public/thumbs
           if git diff --cached --quiet; then
             echo "No changes this week."
             exit 0

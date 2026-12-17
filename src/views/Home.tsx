@@ -60,7 +60,7 @@ export default function Home({ locale }: { locale: Locale }) {
                     {e.tv && <div className="text-xs text-mute">{e.tv}</div>}
                   </div>
                 </div>
-                <FightLine b={e.bouts[0]} locale={locale} big flush />
+                <FightLine b={e.bouts[0]} locale={locale} big flush date={e.date} />
               </div>
             ))}
           </div>
