@@ -12,7 +12,8 @@ and do not run commands themselves.
   `https://github.com/Selephius/corner/compare/main...<branch>` ("Create pull request" → "Merge"). Give that link
   when work is ready. Don't open pull requests unless asked.
 - Before starting, `git fetch` and merge `origin/main`: the weekly data bot and the owner (via the GitHub web UI)
-  both commit to `main`.
+  both commit to `main`. After the owner merges, fast-forward the work branch to `main` and push it, so the branch
+  holds no stale history.
 - Every push to a non-`main` branch is built by Cloudflare Workers Builds as a preview (not live):
   `https://<branch-with-dashes>-corner.selephius12.workers.dev`, e.g. `claude/more-photos` →
   https://claude-more-photos-corner.selephius12.workers.dev (ready a few minutes after the push). Send the owner this
@@ -72,6 +73,15 @@ and do not run commands themselves.
 - Partial import: `node scripts/import-wikipedia.mjs <slug> …` refreshes only those fighters and keeps the rest.
 - Photos: `upgrade-photos.mjs` swaps small photos for 1200 px versions of the same Commons file (skips hand-cropped
   ones); `fill-photos.mjs` also tries other-language Wikipedias and the fighter's Commons category.
+- Hand-picked photos: `scripts/photo-candidates.mjs "Name" …` lists Commons + Openverse files (prefix `~` for a loose
+  Openverse-only search); `scripts/set-photo.mjs slug=File:Name.jpg …` (`--preview` = don't publish) saves one with credit.
+  Run both on GitHub via `fill-photos.yml` inputs `candidates`, `photos`, `preview` (previews are printed as base64 in the
+  run log, because artifact downloads are blocked here). Checked Dec 2026, no free photo exists (deleted from Commons or only
+  namesakes): Espinoza, Bam Rodriguez, Simsri, Fundora, Cacace, Paro, Muratalla, Catterall, Ricardo López, Whitaker, Opetaia,
+  Yabuki, Sergio Mendoza, Olascuaga, CP Freshmart, F. Rodríguez Jr., Teraji, Moloney, Malajika, Nakatani, Takuma Inoue,
+  Petch, C. Medina, S. Hernandez, Casimero, Cardenas, Goodman, Nery, G. A. Russell, B. Figueroa, L. A. Lopez, Ball,
+  Carrington, Garner, Navarrete, Gholam, Charlo, Lamati, Joe Smith Jr. Don't search again unless something new appears;
+  the next step is asking the fighters' teams for a CC BY photo.
 
 ## Code map (the parts that bite)
 
@@ -82,6 +92,8 @@ and do not run commands themselves.
   run `npm run eval:rating` (replays every bout, scores predictions made from pre-fight ratings; add variants as JSON,
   e.g. `node scripts/eval-rating.mjs '{"homeEdge":30}'`) and keep the change only if log loss drops both before and after
   2019. Tuned Dec 2026: 63 % → 69 % right calls on 566 bouts. Update the Methodology texts (all 4 languages) with it.
+  The core update matches Glickman's Glicko-2 paper (worked example 1464.06 / 151.52 reproduced); each bout is its own
+  rating period, inactivity grows RD by `rdGrowthPerMonth`, start 1400 / 300.
 - Import links from `@/components/Link` (no prefetch), not `next/link`.
 - Images: `thumb(src, "s" | "p" | "belts")` and `asset()` in `src/components/ui.tsx` (base path aware).
 - Flags: `flag(code)` in `ui.tsx`; withdrawn codes (DD, CS, YU, SU, …) are mapped to today's countries.
@@ -94,7 +106,7 @@ and do not run commands themselves.
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
 - European elite titles (EBU, British, Commonwealth only): `scripts/import-regional.mjs` → `src/data/regional.json`,
   types in `src/data/regional.ts`; `regionalTitles(notes)` in `data.ts` spots them in bout notes (ignores "WBO European"
-  etc.), title fights move ratings ×`REGIONAL_TITLE_STAKES`. Badges: `RegionalBadges` in `ui.tsx`.
+  etc.), title fights move ratings ×`RATING.regionalStakes`. Badges: `RegionalBadges` in `ui.tsx`.
 - Privacy / terms / contact: one view `src/views/Legal.tsx`; `site.ts` holds `CONTACT_URL`, `LEGAL_UPDATED`
   (bump when the texts change) and `GOOGLE_SITE_VERIFICATION` (empty until the owner sends the meta-tag code).
 - Cloudflare Web Analytics beacon is in `Shell.tsx`; `public/google*.html` is Search Console verification — remove it
@@ -105,8 +117,15 @@ and do not run commands themselves.
   SQL to run by hand in the Supabase SQL Editor lives in `supabase/migrations/0002_*.sql` … `0005_*.sql` (`0001` is an old, larger
   plan and is not used). `0005_tipsters.sql`: nicknames (`profiles`, filtered by `blocked_words`, once-a-day change), public
   `tipster_board()` (opt-in, 5+ decided picks), `fight_results` written by a moderator on `/admin` ("Record results", matched from
-  the static bout data by `lib/pickMatch.ts`), reports and bans. Tested on a local Postgres 16 with a stub `auth` schema. Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it),
-  `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx` (picks are marked right/wrong from the static bout data, matched by date ±2 days and surnames; JSON export; delete asks twice).
+  the static bout data by `lib/pickMatch.ts`; press it after each weekly refresh), reports and bans. 0002–0005 have been run
+  by the owner. Test new SQL on the local Postgres 16 (`/usr/lib/postgresql/16/bin`, as user postgres) with a stub `auth`
+  schema (`auth.users`, `auth.uid()` from a setting, roles `anon` / `authenticated`) before handing it over.
+  Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it), `src/components/Account.tsx`
+  (provider, header initial, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx` + `MyListView.tsx` (pick status
+  Čeká/Trefeno/Vedle from the static bout data, matched by date ±2 days and surnames; next fight of followed fighters;
+  nickname settings; JSON export; delete asks twice); `TipsterBoard.tsx` under the upcoming fights.
+  To check signed-in pages with Playwright, put a fake session in localStorage (`sb-jsfjaccjqpzqjnguckbz-auth-token`,
+  `expires_at` far ahead) and answer every `supabase.co` request with `page.route` — never use a real account.
   Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
   Free plan e-mail sending is limited to ~2 per hour: add custom SMTP or Google sign-in before promoting the feature.
 - **Fan suggestions** (`supabase/migrations/0004_suggestions.sql`): `SuggestButton` (`components/Suggest.tsx`) on profiles
@@ -117,5 +136,6 @@ and do not run commands themselves.
   missing boxers and photos are handled by hand (photos: check the licence and who is in the picture first).
 - **Photos from the owner or other sources**: never use a photo without a written licence from its author (Instagram,
   press and agency photos are not free). Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
-- Not built yet: moderator entry of results (ratings are computed at build time from the static data), custom SMTP or
-  Google sign-in, more languages (Spanish is the next one with the most boxing fans).
+- Not built yet: Google sign-in (the owner must create a Google OAuth client and enable it in Supabase → Auth → Providers),
+  custom SMTP, picking the method (KO / points) as well as the winner, an inactivity penalty in the rankings (offered, not
+  decided), more languages (Spanish is the next one with the most boxing fans).
