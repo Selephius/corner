@@ -65,7 +65,7 @@ export function FightLine({ b, locale, big = false, flush = false, date }: { b: 
     </div>
   );
   return (
-    <div className={flush ? "py-4" : big ? "px-4 py-4 sm:px-5" : "px-4 py-2.5 sm:px-5"}>
+    <div className={flush ? (big ? "py-4" : "py-3") : big ? "px-4 py-4 sm:px-5" : "px-4 py-2.5 sm:px-5"}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mute">
         {b.title && <Belts titles={b.belts} undisputed={t.common.undisputed} />}
         <span>{stakes(b, locale)}</span>

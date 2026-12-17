@@ -174,6 +174,7 @@ const pl: Messages = {
     bestWin: "Najlepsze zwycięstwo:",
   },
   upcoming: {
+    overview: "Wszystkie gale",
     title: "Nadchodzące walki",
     metaDesc: "Kalendarz bokserski: nadchodzące walki o mistrzostwo świata i duże gale, pasy na szali i typ rankingu CORNER. dla każdej walki.",
     intro: "Duże gale najbliższych tygodni. Kliknij zawodnika, aby zobaczyć jego bilans i historię; pasek pokazuje, komu dają szansę nasze rankingi.",
