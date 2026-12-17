@@ -7,7 +7,7 @@ import { RatingChart } from "@/components/RatingChart";
 import { Avatar, Card, FormDots, asset, methodLabel, record } from "@/components/ui";
 import { HidePast } from "@/components/HidePast";
 import { PosterCorner } from "@/components/PosterCorner";
-import { PredictionPanel } from "@/components/Prediction";
+import { PredictionPanel, percent } from "@/components/Prediction";
 import { predictFight } from "@/lib/predict";
 import { compareFighters } from "@/lib/compare";
 import type { Fighter } from "@/lib/data";
@@ -145,9 +145,9 @@ export function CompareView({ options, upcoming = [], wanted = [], accuracy = nu
               <span aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 font-display text-2xl text-canvas/80 sm:text-4xl">{t.common.vs}</span>
             </div>
             <div className="flex items-baseline justify-between px-4 pb-1.5 pt-3 sm:px-8">
-              <span className="font-display text-2xl tabular">{Math.round(pred.pA * 100)} %</span>
+              <span className="font-display text-2xl tabular">{percent(Math.round(pred.pA * 100), tr.locale)}</span>
               <span className="text-xs text-mute">{t.upcoming.pick}</span>
-              <span className="font-display text-2xl tabular">{100 - Math.round(pred.pA * 100)} %</span>
+              <span className="font-display text-2xl tabular">{percent(100 - Math.round(pred.pA * 100), tr.locale)}</span>
             </div>
             <div className="flex h-2">
               <div className="bg-blood" style={{ width: `${pred.pA * 100}%` }} />
@@ -155,7 +155,7 @@ export function CompareView({ options, upcoming = [], wanted = [], accuracy = nu
             </div>
           </section>
 
-          <PredictionPanel p={pred} names={names} t={t} accuracy={accuracy} />
+          <PredictionPanel p={pred} names={names} t={t} locale={tr.locale} accuracy={accuracy} />
 
           <section>
             <h2 className="font-display text-2xl uppercase sm:text-3xl">{t.predict.tape}</h2>

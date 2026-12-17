@@ -2,7 +2,7 @@ import Link from "@/components/Link";
 import { Avatar, Belts, flag, record } from "@/components/ui";
 import type { UpcomingBout, UpcomingSide } from "@/lib/upcoming";
 import { fmt, i18n, type Locale } from "@/i18n";
-import { outcomeLabel } from "@/components/Prediction";
+import { outcomeLabel, percent } from "@/components/Prediction";
 import { predictFight } from "@/lib/predict";
 
 function Side({ s, locale, right = false, big }: { s: UpcomingSide; locale: Locale; right?: boolean; big: boolean }) {
@@ -55,7 +55,7 @@ export function FightLine({ b, locale, big = false, flush = false }: { b: Upcomi
   const pick = pred && fa && fb ? outcomeLabel(pred.likely, { a: fa.name, b: fb.name }, t) : null;
   const pickLine = pick && fa && fb && (
     <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${big ? "mt-2 text-sm" : "mt-1 text-xs"}`}>
-      <span className="font-semibold">{fmt(t.predict.pick, { text: pick })}{!big && pred && <span className="font-normal text-mute"> ({Math.round(pred.outcomes[pred.likely] * 100)} %)</span>}</span>
+      <span className="font-semibold">{fmt(t.predict.pick, { text: pick })}{!big && pred && <span className="font-normal text-mute"> ({percent(Math.round(pred.outcomes[pred.likely] * 100), locale)})</span>}</span>
       <Link href={href(`/compare?a=${fa.slug}&b=${fb.slug}`)} className="text-mute underline decoration-line underline-offset-4 hover:text-canvas">
         {t.predict.preview}
       </Link>
@@ -75,9 +75,9 @@ export function FightLine({ b, locale, big = false, flush = false }: { b: Upcomi
       {pct !== null && big && (
         <div className="mt-3" title={t.upcoming.pickNote}>
           <div className="flex justify-between text-xs font-semibold tabular">
-            <span className={pct >= 50 ? "text-white" : "text-mute"}>{pct} %</span>
+            <span className={pct >= 50 ? "text-white" : "text-mute"}>{percent(pct, locale)}</span>
             <span className="text-[11px] font-normal text-mute">{t.upcoming.pick}</span>
-            <span className={pct < 50 ? "text-white" : "text-mute"}>{100 - pct} %</span>
+            <span className={pct < 50 ? "text-white" : "text-mute"}>{percent(100 - pct, locale)}</span>
           </div>
           <div className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-line">
             <div className="bg-blood" style={{ width: `${pct}%` }} />

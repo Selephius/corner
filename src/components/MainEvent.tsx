@@ -1,3 +1,4 @@
+import { percent } from "@/components/Prediction";
 import Link from "@/components/Link";
 import { Belts, record } from "@/components/ui";
 import { PosterCorner } from "@/components/PosterCorner";
@@ -64,9 +65,9 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
       {pct !== null && (
         <div title={t.upcoming.pickNote}>
           <div className="flex items-baseline justify-between px-4 pb-1.5 text-sm tabular sm:px-8">
-            <span className="font-display text-xl">{pct} %</span>
+            <span className="font-display text-xl">{percent(pct, locale)}</span>
             <span className="text-xs text-mute">{t.upcoming.pick}</span>
-            <span className="font-display text-xl">{100 - pct} %</span>
+            <span className="font-display text-xl">{percent(100 - pct, locale)}</span>
           </div>
           <div className="flex h-2">
             <div className="bg-blood" style={{ width: `${pct}%` }} />

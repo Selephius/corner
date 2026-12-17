@@ -91,7 +91,10 @@ export function predictFight(a: PredictFighter, b: PredictFighter, scheduled?: n
   const fa = finishChance(pa.power, pb.fragile, pA);
   const fb = finishChance(pb.power, pa.fragile, 1 - pA);
   const outcomes: Outcomes = { aStop: pA * fa, aPoints: pA * (1 - fa), bPoints: (1 - pA) * (1 - fb), bStop: (1 - pA) * fb };
-  const likely = (Object.keys(outcomes) as OutcomeKey[]).reduce((x, y) => (outcomes[y] > outcomes[x] ? y : x));
+  // the likely result is how the favourite wins: a single outcome of the underdog can be bigger
+  // than either of the favourite's two (35 % + 25 % for him, 40 % for the other) and would mislead
+  const mine: OutcomeKey[] = pA >= 0.5 ? ["aStop", "aPoints"] : ["bPoints", "bStop"];
+  const likely = outcomes[mine[0]] >= outcomes[mine[1]] ? mine[0] : mine[1];
   // rounds come from the more likely finisher's stoppages and the other one's losses inside the distance
   const aFinishes = outcomes.aStop >= outcomes.bStop;
   const pool = aFinishes ? [...pa.finishRounds, ...pb.stoppedRounds] : [...pb.finishRounds, ...pa.stoppedRounds];
