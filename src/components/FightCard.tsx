@@ -54,7 +54,7 @@ export function FightLine({ b, locale, big = false, flush = false, date }: { b: 
   const pct = b.pA === null ? null : Math.round(b.pA * 100);
   const fa = b.a.fighter, fb = b.b.fighter;
   // the model's call in a few words, with a link to the full preview on the compare page
-  const pred = fa && fb ? predictFight(fa, fb, b.rounds) : null;
+  const pred = fa && fb ? predictFight(fa, fb, b.rounds, { date: b.date, country: b.country }) : null;
   const pick = pred && fa && fb ? outcomeLabel(pred.likely, { a: fa.name, b: fb.name }, t) : null;
   const pickLine = pick && fa && fb && (
     <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${big ? "mt-2 text-sm" : "mt-1 text-xs"}`}>

@@ -408,19 +408,18 @@ const en = {
   method: {
     metaTitle: "Rating Methodology",
     title: "How the rating works",
-    intro:
-      "Every fighter carries three numbers from the **Glicko-2** system: a *rating* (1500 = average pro), a *rating deviation* (RD, how uncertain we are) and a *volatility*. Each bout updates both fighters based on how surprising the result was given their ratings.",
+    intro: "Every fighter has a *rating* (1500 = an average pro; the very best are above 2500) and a measure of how sure we are about it. After each bout both move: an upset moves them a lot, an expected result only a little. The engine is **Glicko-2** with a few boxing rules on top.",
     modsH: "Boxing modifiers",
-    mov: "**Margin of victory.** The rating change is multiplied by method: {list}. No contests are not rated.",
+    mov: "**How it ended.** The rating change is multiplied by method: {list}. No contests are not rated.",
     regional: "**European, British and Commonwealth titles.** In fights for the EBU, British (Lonsdale) or Commonwealth title the rating changes {pct} % more, because these bouts are a real step up. Minor belts such as “WBO European” or “WBC Silver” don’t count.",
-    inactivity:
-      "**Inactivity.** RD grows with every month outside the ring, so a long layoff makes the next result move the rating more. After 18 months a fighter drops off the active rankings (and returns on their next bout).",
-    moveUp: "**Moving up.** A fighter stepping up in weight keeps {pct}% of their distance from the baseline, and their RD rises.",
+    world: "**World titles.** In WBA, WBC, IBF and WBO world title fights the rating changes {pct} % more.",
+    earlyKo: "**Early stoppages.** A stoppage in rounds 1–3 counts {pct} % more than a late one: it shows a bigger gap between the two.",
+    inactivity: "**Inactivity.** The longer a fighter is out of the ring, the less sure we are about the rating (counted up to today), so the next result moves it more. After 18 months a fighter drops off the active rankings and returns on their next bout.",
+    moveUp: "**Moving up.** A fighter stepping up in weight keeps {pct} % of their edge over an average pro, and we become less sure about them.",
     careersH: "Full careers",
-    careers:
-      "Every professional bout on a fighter’s Wikipedia record is replayed in date order. When both fighters have a CORNER. profile, both ratings update. Opponents without a profile get a fixed estimated rating: about 1300 for a debut opponent, rising with each fight of the tracked boxer’s career to about 1600 after 20 fights, capped at 1400 for bouts scheduled for six rounds or fewer, at least 1550 for any title or eliminator bout and at least 1700 for a WBA, WBC, IBF or WBO world title fight.",
+    careers: "Every professional bout on a fighter’s Wikipedia record is replayed in date order. When both fighters have a CORNER. profile, both ratings update. An opponent without a profile who met two or more of our boxers gets a rating of his own that moves with his results. Other opponents get an estimate: about 1300 for a debut opponent, rising with each fight of the tracked boxer’s career to about 1600 after 20 fights, capped at 1400 for bouts scheduled for six rounds or fewer, at least 1550 for any title or eliminator bout and at least 1700 for a WBA, WBC, IBF or WBO world title fight.",
     probH: "Win probability",
-    prob: "Head-to-head odds use the expected-score formula with both fighters’ RDs combined, so two uncertain ratings give a prediction closer to 50/50.",
+    prob: "The chance of winning comes from the gap between the two ratings; the less sure we are about either fighter, the closer it gets to 50/50. Two more things count: **home ground**, worth {home} rating points to a fighter boxing in his own country (crowd and judges), and **age**, which takes {age} points for every year past {from}. They change the prediction and how surprising a result is, never the rating shown, so legends don’t lose points for getting older.",
     whoH: "Who is ranked",
     who: "Every current WBA, WBC, IBF and WBO champion (men and women), a core list of leading contenders, and everyone they have fought in the last three years who has a Wikipedia article, at least ten pro bouts and a fight in the last 18 months. Interim and WBA “regular” titles are not counted as belts. The algorithm then orders them; division pages show the top 20.",
     legendsH: "Legends",
@@ -428,6 +427,8 @@ const en = {
       "Retired greats are replayed through the same engine and shown with their peak rating, reached after at least ten bouts. They never appear in the active rankings. Comparing eras is for fun: older records are thinner and opponents are estimated more roughly.",
     winsH: "Biggest wins & titles",
     wins: "Biggest wins are ranked by the opponent’s rating at the time of the fight, with a small bonus for world title fights and stoppages. Titles won are read from the notes of each bout in the record.",
+    testH: "How we check it",
+    test: "Every rule and number was tested on past fights. For each bout between two CORNER. boxers the prediction is made only from what was known before it. With today’s settings the favourite won {acc} % of {n} such bouts (63 % before the December 2026 update), and when the model says 75 %, the favourite wins about three times in four. Ideas that did not improve these predictions were left out.",
   },
   notFound: { title: "Down for the count", text: "This page doesn’t exist.", back: "← Back to the corner" },
 };

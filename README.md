@@ -45,3 +45,8 @@ npm run dev        # http://localhost:3000
 1. Supabase project (needs the owner's project URL and anon key) → run the migration → import data → implement `data.ts` against it.
 2. Watchlist, community predictions and a simple admin form for entering results (after Supabase).
 3. More free photos for well-known fighters (Commons via the "Fill missing photos" workflow).
+
+## Rating model checks
+
+`npm run eval:rating` replays every past bout and scores the predictions made from pre-fight ratings
+(log loss, accuracy, calibration). All tunable numbers are in `src/lib/rating/params.ts`.

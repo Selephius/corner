@@ -33,7 +33,7 @@ function measures(a: F, b: F, { t }: I18n): Measure[] {
   const r = t.compare.rows;
   const cm = (n: number) => fmt(t.common.cm, { n });
   return [
-    { label: r.rating, a: Math.round(a.rating), b: Math.round(b.rating), show: String, lo: 1400, hi: 2450 },
+    { label: r.rating, a: Math.round(a.rating), b: Math.round(b.rating), show: String, lo: 1400, hi: 2800 },
     { label: r.ko, a: a.koPct, b: b.koPct, show: (v) => `${v} %`, lo: 0, hi: 100 },
     { label: r.reach, a: a.reach, b: b.reach, show: cm, lo: 150, hi: 220 },
     { label: r.height, a: a.height, b: b.height, show: cm, lo: 150, hi: 210 },

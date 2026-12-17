@@ -99,3 +99,29 @@ export function place(text: string | null | undefined, locale: Locale): string {
   cache.set(key, out);
   return out;
 }
+
+const US_STATES = new Set(
+  "Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming,D.C.".split(","),
+);
+const UK = new Set(["England", "Scotland", "Wales", "Northern Ireland", "UK", "United Kingdom"]);
+const US = new Set(["U.S.", "U.S", "US", "USA", "United States"]);
+// big fight cities that schedules often give without a country
+const CITIES: Record<string, string> = {
+  "Las Vegas": "US", "New York": "US", "New York City": "US", "Los Angeles": "US", "San Francisco": "US", "San Antonio": "US",
+  Tokyo: "JP", Osaka: "JP", Yokohama: "JP", Riyadh: "SA", Jeddah: "SA", London: "GB", Manchester: "GB", Liverpool: "GB",
+  Glasgow: "GB", Cardiff: "GB", Belfast: "GB", Dublin: "IE", "Mexico City": "MX", Monterrey: "MX", Guadalajara: "MX",
+};
+
+/** ISO code of the country a fight location is in ("Las Vegas, Nevada" → US), or null when it can't be told. */
+export function countryOfPlace(text: string | null | undefined): string | null {
+  if (!text) return null;
+  const parts = text.split(",").map((s) => s.trim()).filter(Boolean);
+  const last = parts[parts.length - 1];
+  if (!last) return null;
+  if (last === "Georgia") return parts.length > 1 && GEORGIA_TOWNS.has(parts[parts.length - 2]) ? "GE" : "US";
+  if (US.has(last) || US_STATES.has(last)) return "US";
+  if (UK.has(last)) return "GB";
+  if (last === "Czech Republic") return "CZ";
+  if (last === "Republic of Ireland") return "IE";
+  return COUNTRY_CODE.get(last) ?? CITIES[parts[0]] ?? null;
+}

@@ -408,19 +408,18 @@ const pl: Messages = {
   method: {
     metaTitle: "Metodologia ratingu",
     title: "Jak działa rating",
-    intro:
-      "Każdy zawodnik ma trzy liczby z systemu **Glicko-2**: *rating* (1500 = przeciętny zawodowiec), *odchylenie ratingu* (RD, czyli jak bardzo jesteśmy niepewni) i *zmienność*. Każda walka aktualizuje obu zawodników w zależności od tego, jak zaskakujący był wynik przy ich ratingach.",
+    intro: "Każdy zawodnik ma *rating* (1500 = przeciętny zawodowiec, najlepsi mają ponad 2500) i miarę tego, jak bardzo jesteśmy go pewni. Po każdej walce obie wartości się zmieniają: niespodzianka mocno, oczekiwany wynik tylko trochę. Podstawą jest system **Glicko-2** z kilkoma bokserskimi zasadami.",
     modsH: "Modyfikacje bokserskie",
-    mov: "**Sposób zwycięstwa.** Zmiana ratingu jest mnożona zależnie od sposobu: {list}. Walki „no contest” nie są liczone.",
+    mov: "**Jak skończyła się walka.** Zmiana ratingu jest mnożona zależnie od sposobu: {list}. Walki „no contest” nie są liczone.",
     regional: "**Tytuły europejskie, brytyjskie i Wspólnoty Narodów.** W walkach o tytuł EBU, brytyjski (Pas Lonsdale’a) lub Wspólnoty Narodów rating zmienia się o {pct} % bardziej, bo to prawdziwy krok w górę. Mniejsze pasy, jak „WBO European” czy „WBC Silver”, się nie liczą.",
-    inactivity:
-      "**Bezczynność.** RD rośnie z każdym miesiącem poza ringiem, więc po długiej przerwie kolejny wynik mocniej zmienia rating. Po 18 miesiącach zawodnik wypada z aktywnych rankingów (i wraca po następnej walce).",
-    moveUp: "**Przejście wyżej.** Zawodnik przechodzący do wyższej kategorii zachowuje {pct}% swojej odległości od wartości bazowej, a jego RD rośnie.",
+    world: "**Tytuły mistrza świata.** W walkach o tytuł WBA, WBC, IBF i WBO rating zmienia się o {pct} % bardziej.",
+    earlyKo: "**Szybkie zakończenie.** Wygrana przed czasem w rundach 1–3 liczy się o {pct} % bardziej niż późna, bo pokazuje większą różnicę między zawodnikami.",
+    inactivity: "**Brak walk.** Im dłużej zawodnik nie walczy, tym mniej jesteśmy pewni jego ratingu (liczone do dziś), więc kolejny wynik zmienia go bardziej. Po 18 miesiącach bez walki zawodnik wypada z aktywnego rankingu i wraca po następnej walce.",
+    moveUp: "**Przejście wyżej.** Zawodnik przechodzący do wyższej kategorii zachowuje {pct} % przewagi nad przeciętnym zawodowcem, a jego rating staje się mniej pewny.",
     careersH: "Całe kariery",
-    careers:
-      "Każda zawodowa walka z rekordu zawodnika w Wikipedii jest odtwarzana w kolejności dat. Gdy obaj zawodnicy mają profil w CORNER., aktualizowane są oba ratingi. Rywale bez profilu dostają stały szacowany rating: około 1300 dla debiutanta, rosnący z każdą walką śledzonego boksera do około 1600 po 20 walkach; najwyżej 1400 w walkach na sześć rund lub mniej, co najmniej 1550 w walkach o dowolny tytuł lub eliminatorach i co najmniej 1700 w walkach o mistrzostwo świata WBA, WBC, IBF lub WBO.",
+    careers: "Każda zawodowa walka z rekordu na Wikipedii jest odtwarzana w kolejności dat. Gdy obaj zawodnicy mają profil w CORNER., zmienia się rating obu. Rywal bez profilu, który walczył z co najmniej dwoma naszymi zawodnikami, dostaje własny rating zmieniający się z jego wynikami. Pozostali rywale dostają szacunek: około 1300 dla rywala w debiucie, rosnący z każdą walką śledzonego zawodnika do około 1600 po 20 walkach, najwyżej 1400 w walkach na sześć rund lub mniej, co najmniej 1550 w walce o dowolny tytuł lub eliminatorze i co najmniej 1700 w walce o tytuł mistrza świata WBA, WBC, IBF lub WBO.",
     probH: "Prawdopodobieństwo wygranej",
-    prob: "Szanse w bezpośredniej walce liczone są wzorem oczekiwanego wyniku z połączonym RD obu zawodników, więc dwa niepewne ratingi dają prognozę bliższą 50/50.",
+    prob: "Szansa na wygraną wynika z różnicy ratingów; im mniej jesteśmy pewni któregoś zawodnika, tym bliżej 50 na 50. Liczą się jeszcze dwie rzeczy: **walka u siebie**, warta {home} punktów dla zawodnika walczącego we własnym kraju (kibice i sędziowie), oraz **wiek**, który za każdy rok po {from}. urodzinach odejmuje {age} punktów. Zmieniają prognozę i to, jak zaskakujący jest wynik, nigdy wyświetlany rating, więc legendy nie tracą punktów za wiek.",
     whoH: "Kto jest w rankingu",
     who: "Wszyscy obecni mistrzowie WBA, WBC, IBF i WBO (mężczyźni i kobiety), lista czołowych pretendentów oraz każdy, z kim walczyli w ostatnich trzech latach, kto ma artykuł w Wikipedii, co najmniej dziesięć walk zawodowych i walkę w ostatnich 18 miesiącach. Tytuły tymczasowe (interim) i „regularne” WBA nie są liczone jako pasy. Kolejność ustala algorytm; strony kategorii pokazują top 20.",
     legendsH: "Legendy",
@@ -428,6 +427,8 @@ const pl: Messages = {
       "Wielcy zawodnicy na emeryturze są przeliczani tym samym silnikiem i pokazywani z najwyższym ratingiem osiągniętym po co najmniej dziesięciu walkach. Nigdy nie pojawiają się w aktywnych rankingach. Porównywanie epok to zabawa: starsze rekordy są uboższe, a rywale szacowani bardziej zgrubnie.",
     winsH: "Największe zwycięstwa i tytuły",
     wins: "Największe zwycięstwa są uszeregowane według ratingu rywala w chwili walki, z małym bonusem za walki o mistrzostwo świata i przed czasem. Zdobyte tytuły są odczytywane z uwag do każdej walki w rekordzie.",
+    testH: "Jak to sprawdzamy",
+    test: "Każdą zasadę i liczbę sprawdziliśmy na dawnych walkach. Dla każdej walki dwóch zawodników z CORNER. prognoza powstaje tylko z tego, co było wiadomo przed nią. Przy obecnych ustawieniach faworyt wygrał {acc} % z {n} takich walk (przed zmianą w grudniu 2026 było to 63 %), a gdy model mówi 75 %, faworyt wygrywa mniej więcej trzy razy na cztery. Pomysły, które nie poprawiły prognoz, pominęliśmy.",
   },
   notFound: { title: "Liczony do dziesięciu", text: "Ta strona nie istnieje.", back: "← Wróć do narożnika" },
 };
