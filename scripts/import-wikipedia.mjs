@@ -172,6 +172,8 @@ function grid($, table) {
 // ───────────────────────────────────────── champions
 /** Articles whose infobox has no usable nationality / birthplace. */
 const COUNTRY_OVERRIDE = { "christian-medina": "MX" };
+// spelling the fighter uses himself, where Wikipedia differs (his official profiles write "Dekýš")
+const NAME_OVERRIDE = { "lukas-dekys": "Lukáš Dekýš" };
 
 const SECONDARY = /(interim|regular)\s*champion/i; // no \b: Wikipedia glues it to the name ("RussellInterim champion")
 
@@ -579,7 +581,7 @@ async function main() {
         slug: r.slug,
         wiki: title,
         url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
-        name: clean(summary?.title || title).replace(/\s*\([^)]*\)$/, "").replace(/^Boxing career of /, ""),
+        name: NAME_OVERRIDE[r.slug] || clean(summary?.title || title).replace(/\s*\([^)]*\)$/, "").replace(/^Boxing career of /, ""),
         description: summary?.description || null,
         sex: r.sex,
         division: champDivision || r.division,

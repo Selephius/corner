@@ -82,23 +82,30 @@ export function PredictionPanel({ p, names, t, locale, accuracy }: {
         )}
       </div>
 
-      {p.reasons.length > 0 && (
-        <div>
-          <h3 className="text-sm text-mute">{t.predict.why}</h3>
-          <ul className="mt-1 space-y-1.5">
-            {p.reasons.map((r) => {
-              const me = surname(r.side === "a" ? names.a : names.b);
-              const other = surname(r.side === "a" ? names.b : names.a);
-              return (
-                <li key={`${r.kind}-${r.side}`} className="flex items-start gap-2.5">
-                  <span className={`mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full ${r.side === "a" ? "bg-blood" : "bg-corner-blue"}`} />
-                  <span>{fmt(t.predict.reasons[r.kind], { name: me, other, n: r.n, m: r.m ?? "" })}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      <div className="grid gap-5 sm:grid-cols-2">
+        {([
+          ["reasons", p.reasons, t.predict.whyFav],
+          ["chances", p.chances, t.predict.whyDog],
+        ] as const).map(([key, list, head]) =>
+          list.length > 0 ? (
+            <div key={key}>
+              <h3 className="text-sm text-mute">{fmt(head, { name: surname(list[0].side === "a" ? names.a : names.b) })}</h3>
+              <ul className="mt-1 space-y-1.5">
+                {list.map((r) => {
+                  const me = surname(r.side === "a" ? names.a : names.b);
+                  const other = surname(r.side === "a" ? names.b : names.a);
+                  return (
+                    <li key={`${r.kind}-${r.side}`} className="flex items-start gap-2.5">
+                      <span className={`mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full ${r.side === "a" ? "bg-blood" : "bg-corner-blue"}`} />
+                      <span>{fmt(t.predict.reasons[r.kind], { name: me, other, n: r.n, m: r.m ?? "", s: r.s ?? "" })}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null,
+        )}
+      </div>
 
       <p className="max-w-2xl text-xs text-mute">
         {accuracy && accuracy.n > 0 && <>{fmt(t.predict.accuracy, accuracy)} </>}

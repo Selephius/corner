@@ -1,0 +1,3 @@
+# Cloudflare Workers uploads at most 20,000 files. Next writes extra __next.*.txt files per page only for
+# prefetching (turned off on this site); page navigation uses index.txt, so these are not uploaded.
+__next.*

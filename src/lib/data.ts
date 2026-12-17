@@ -126,7 +126,7 @@ function toMethod(result: Result, type: string): Method {
 }
 
 const WORLD_TITLE = /\b(WBA|WBC|IBF|WBO)\b[^;]*\btitle/i;
-const SECONDARY = /inter-?continental|international|silver|youth|interim|regular|regional|european|commonwealth|british|continental|asia|latino|fecarbox|nabf|nabo|usba|oriental|pan|gold|minor|vacant\s+\w+\s+title/i;
+const SECONDARY = /inter-?continental|international|silver|youth|interim|regular|regional|european|commonwealth|british|continental|asia|latino|fecarbox|fede\w*|global|africa|african|oceania|australasian|mediterranean|baltic|francophone|usnbc|caribbean|americas|nabf|nabo|usba|oriental|pan|gold|minor|vacant\s+\w+\s+title/i;
 const isWorldTitle = (notes: string | null) => !!notes && notes.split(";").some((n) => WORLD_TITLE.test(n) && !SECONDARY.test(n));
 
 /**
