@@ -21,6 +21,10 @@ on:
         description: "With photos: only download them as an artifact, change nothing"
         type: boolean
         default: false
+      notable:
+        description: "Instead: add notable opponents of tracked fighters (photo, world title or well-known); about 5 hours, run again to continue"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,9 +37,9 @@ concurrency:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: ${{ inputs.notable && 350 || 120 }}
     env:
-      AUTO: ${{ inputs.candidates == '' && inputs.photos == '' }}
+      AUTO: ${{ inputs.candidates == '' && inputs.photos == '' && !inputs.notable }}
       PUBLISH: ${{ inputs.candidates == '' && !(inputs.photos != '' && inputs.preview) }}
     steps:
       - uses: actions/checkout@v4
@@ -72,6 +76,12 @@ jobs:
       - name: Print previews into the log (base64; artifacts can't be fetched from every network)
         if: inputs.photos != '' && inputs.preview
         run: for f in photo-preview/*.jpg; do base64 -w 3000 "$f" | sed "s/^/B64 $(basename "$f") /"; done
+      - name: Notable opponents (stops in time and remembers its place; the next run carries on)
+        if: inputs.notable
+        env:
+          NOTABLE_MINUTES: "280"
+          WIKI_GAP_MS: "1000"
+        run: node scripts/import-wikipedia.mjs --notable
       - name: Find photos
         if: env.AUTO == 'true'
         run: node scripts/fill-photos.mjs
@@ -94,14 +104,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/wiki.json public/img/fighters public/thumbs
+          git add src/data/wiki.json src/data/notable.json public/img/fighters public/thumbs
           if git diff --cached --quiet; then
             echo "No new photos."
             exit 0
           fi
           git config user.name "corner-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Fighter photos: fill missing, larger versions (Wikidata / Commons)"
+          git commit -m "${{ inputs.notable && 'Notable opponents of tracked fighters (Wikipedia)' || 'Fighter photos: fill missing, larger versions (Wikidata / Commons)' }}"
           # commit back to the branch this ran on (main, or a work branch for a preview);
           # the branch may have moved while this ran: replay the photo commit on top
           git pull --rebase origin "$GITHUB_REF_NAME"

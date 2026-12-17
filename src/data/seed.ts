@@ -140,6 +140,7 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "sebastian-fundora", first: "Sebastian", last: "Fundora", nick: "The Towering Inferno", country: "US", dob: "1997-12-28", stance: "Southpaw", height: 198, reach: 203, division: "super-welterweight", record: [22, 1, 1, 14], seed: 1690, titles: ["WBC", "WBO"] },
   { slug: "xander-zayas", first: "Xander", last: "Zayas", country: "PR", dob: "2002-09-21", stance: "Orthodox", height: 178, reach: 180, division: "super-welterweight", record: [22, 0, 0, 13], seed: 1640 },
   // Welterweight
+  { slug: "lukas-dekys", first: "Lukáš", last: "Děkýš", nick: "The Czech Nightmare", country: "CZ", dob: "1996-11-16", stance: "Orthodox", height: 175, reach: 180, division: "welterweight", record: [21, 0, 0, 7], seed: 1550, wiki: "Lukáš Děkýš", aliases: ["Lukas Dekys", "Lukáš Dekýš"] },
   { slug: "errol-spence-jr", first: "Errol", last: "Spence Jr.", nick: "The Truth", country: "US", dob: "1990-03-22", stance: "Southpaw", height: 177, reach: 183, division: "welterweight", record: [28, 1, 0, 22], seed: 1800 },
   { slug: "brian-norman-jr", first: "Brian", last: "Norman Jr.", country: "US", dob: "2000-10-08", stance: "Orthodox", height: 175, reach: 178, division: "welterweight", record: [27, 0, 0, 21], seed: 1690, titles: ["WBO"] },
   // Super lightweight
