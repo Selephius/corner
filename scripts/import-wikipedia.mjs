@@ -18,7 +18,7 @@ import { restHtml, restSummary, wikiGet } from "./wiki-fetch.mjs";
 import { commonsPhoto } from "./commons-photo.mjs";
 import { FIGHTERS } from "../src/data/seed.ts";
 import { LEGENDS } from "../src/data/legends.ts";
-import { EXTRAS } from "../src/data/extras.ts";
+import { EXTRAS, TOP25 } from "../src/data/extras.ts";
 import REGIONAL_JSON from "../src/data/regional.json" with { type: "json" };
 
 const ROOT = process.cwd();
@@ -442,6 +442,14 @@ async function main() {
       roster.push({ slug, candidates: [x.wiki, ascii(x.wiki)], division: x.division, sex: "M", seed: false, extra: true });
     }
   }
+  // the owner's top-25 lists: only names with an article of an active boxer (checked in importAll)
+  for (const [division, names] of Object.entries(TOP25))
+    for (const name of names) {
+      const slug = slugify(name);
+      const candidates = [...new Set([name, ascii(name), `${name} (boxer)`, `${ascii(name)} (boxer)`])];
+      if (!roster.some((r) => r.slug === slug || candidates.some((c) => r.candidates.includes(c))))
+        roster.push({ slug, candidates, division, sex: "M", seed: false, top: true });
+    }
   for (const c of champs) {
     const slug = slugify(c.title);
     if (!roster.some((r) => r.slug === slug || r.candidates.includes(c.title))) {
@@ -493,7 +501,7 @@ async function main() {
         console.log("not a boxer / no record");
         continue;
       }
-      if (!got && r.contender) {
+      if (!got && (r.contender || r.top)) {
         console.log("skipped (no record)");
         continue;
       }
@@ -525,6 +533,14 @@ async function main() {
         }
         const recentDiv = [...bouts].sort((a, b) => b.date.localeCompare(a.date)).find((b) => b.division)?.division;
         if (recentDiv) r.division = r.sex === "F" ? `women-${recentDiv}` : recentDiv;
+      }
+      if (r.top) {
+        // a top-25 name must lead to someone active, not an old namesake
+        const last = bouts.map((b) => b.date).sort().at(-1);
+        if (!last || Date.now() - Date.parse(last) > 730 * 864e5) {
+          console.log(`skipped (last bout ${last ?? "—"}: a namesake?)`);
+          continue;
+        }
       }
       if (r.notableCheck && bouts.length < 10) {
         NOTABLE.rejected.push(r.candidates[0]);
