@@ -9,13 +9,14 @@ const URL_ = site.match(/SUPABASE_URL = "([^"]+)"/)?.[1];
 const KEY = site.match(/SUPABASE_KEY = "([^"]+)"/)?.[1];
 if (!URL_ || !KEY) throw new Error("Supabase settings not found in src/lib/site.ts");
 
+// A failure here must never stop the weekly refresh: keep the existing file and go on.
 const r = await fetch(`${URL_}/rest/v1/rpc/approved_suggestions`, {
   method: "POST",
   headers: { apikey: KEY, "Content-Type": "application/json" },
   body: "{}",
-});
-if (!r.ok) {
-  console.warn(`corrections: Supabase answered ${r.status}; keeping the existing file`);
+}).catch((e) => (console.warn(`corrections: ${e.cause?.code ?? e.message}`), null));
+if (!r?.ok) {
+  console.warn(`corrections: Supabase did not answer (${r?.status ?? "no connection"}); keeping the existing file`);
   process.exit(0);
 }
 const items = await r.json();
