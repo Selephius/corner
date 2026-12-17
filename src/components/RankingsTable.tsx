@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-table";
 import { Avatar, Belts, FormDots, Movement, RegionalBadges, flag } from "./ui";
 import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n";
 
 export interface TableRow {
   rank: number;
@@ -41,6 +42,7 @@ const REGIONS: Record<"all" | "czsk" | "europe" | "americas" | "asia", string[] 
 type Region = keyof typeof REGIONS;
 
 const h = createColumnHelper<TableRow>();
+const FIRST = 15;
 
 export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDivision?: boolean }) {
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -49,6 +51,11 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
   const [prospects, setProspects] = useState(false);
   const [champs, setChamps] = useState(false);
   const [q, setQ] = useState("");
+  const [more, setMore] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  // the plain ranking (no sort, no filter) is shown in tiers: top 5 large, 6–15, then the rest on request
+  const pristine = sorting.length === 0 && !q && region === "all" && !prospects && !champs;
+  const tiers = pristine;
 
   const data = useMemo(() => {
     const allowed = REGIONS[region];
@@ -83,9 +90,13 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
           const r = c.row.original;
           return (
             <Link href={href(`/fighters/${r.slug}`)} className="group flex items-center gap-2 sm:gap-3">
-              <span className="hidden shrink-0 sm:block"><Avatar name={r.name} image={r.image} size={36} /></span>
+              {tiers && r.rank <= 5 ? (
+                <span className="shrink-0"><Avatar name={r.name} image={r.image} size={52} /></span>
+              ) : (
+                <span className="hidden shrink-0 sm:block"><Avatar name={r.name} image={r.image} size={36} /></span>
+              )}
               <span>
-                <span className="font-semibold group-hover:text-blood"><span title={r.country}>{flag(r.country)}</span> {r.name}</span>
+                <span className={`font-semibold group-hover:text-blood ${tiers && r.rank <= 5 ? "text-lg" : ""}`}><span title={r.country}>{flag(r.country)}</span> {r.name}</span>
                 {r.titles.length > 0 && (
                   <span className="ml-2 align-middle"><Belts titles={r.titles} undisputed={t.common.undisputed} /></span>
                 )}
@@ -112,7 +123,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
         ),
       }),
     ],
-    [showDivision, t, href, div],
+    [showDivision, t, href, div, tiers],
   );
 
   const table = useReactTable({
@@ -129,7 +140,13 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 border-b border-line p-4">
+      <div className="flex items-center gap-2 border-b border-line p-4 sm:hidden">
+        <button type="button" className={chip(showFilters || !pristine)} onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters}>
+          {t.table.filters}
+        </button>
+        <span className="ml-auto text-xs text-mute">{plural(t.table.count, data.length)}</span>
+      </div>
+      <div className={`${showFilters ? "flex" : "hidden"} flex-wrap items-center gap-2 border-b border-line p-4 sm:flex`}>
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -146,7 +163,7 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
         </select>
         <button className={chip(prospects)} onClick={() => setProspects((v) => !v)} aria-pressed={prospects}>{t.table.prospects}</button>
         <button className={chip(champs)} onClick={() => setChamps((v) => !v)} aria-pressed={champs}>{t.table.champions}</button>
-        <span className="ml-auto text-xs text-mute">{plural(t.table.count, data.length)}</span>
+        <span className="ml-auto hidden text-xs text-mute sm:inline">{plural(t.table.count, data.length)}</span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left">
@@ -167,8 +184,8 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
             ))}
           </thead>
           <tbody>
-            {table.getRowModel().rows.map((r) => (
-              <tr key={r.id} className="border-t border-line hover:bg-panel-2">
+            {table.getRowModel().rows.filter((r) => !tiers || more || r.original.rank <= FIRST).map((r) => (
+              <tr key={r.id} className={`hover:bg-panel-2 ${tiers && r.original.rank === 6 ? "border-t-2 border-mute/50" : "border-t border-line"}`}>
                 {r.getVisibleCells().map((c) => (
                   <td key={c.id} className={`px-3 py-3 sm:px-4 ${cls(c.column.columnDef.meta)}`}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>
                 ))}
@@ -182,6 +199,15 @@ export function RankingsTable({ rows, showDivision }: { rows: TableRow[]; showDi
           </tbody>
         </table>
       </div>
+      {tiers && data.length > FIRST && (
+        <button
+          type="button"
+          onClick={() => setMore((v) => !v)}
+          className="w-full border-t border-line px-5 py-3 text-sm font-semibold text-mute hover:bg-panel-2 hover:text-white"
+        >
+          {more ? `${t.fighter.showLess} ▴` : `${fmt(t.table.moreRanks, { from: FIRST + 1, to: data.length })} ▾`}
+        </button>
+      )}
     </div>
   );
 }

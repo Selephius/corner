@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RankingsTable } from "@/components/RankingsTable";
 import { DivisionSelect } from "@/components/DivisionSelect";
-import { Card } from "@/components/ui";
+import { Belts, Card, flag } from "@/components/ui";
 import { WEIGHT_CLASSES, getRankings, rankingKeys } from "@/lib/data";
 import { toRows } from "@/lib/rows";
 import { alternates, fmt, i18n, type Locale } from "@/i18n";
@@ -20,7 +20,11 @@ export function rankingsMeta(locale: Locale, division: string): Metadata {
 export default function Rankings({ locale, division }: { locale: Locale; division: string }) {
   if (!KEYS.includes(division)) notFound();
   const { t, href, div } = i18n(locale);
-  const rows = toRows(getRankings(division, division === "p4p" || division === "women" ? 30 : 20));
+  const overall = division === "p4p" || division === "women";
+  const full = getRankings(division);
+  const rows = toRows(full.slice(0, overall ? 30 : 25));
+  // belt holders are always named, even when the rating puts them outside the list
+  const champs = overall ? [] : full.filter((r) => r.fighter.titles.length > 0);
   const w = WEIGHT_CLASSES.find((x) => x.slug === division);
   // men and women are separate tabs; each lists only its own divisions
   const isWomen = division === "women" || division.startsWith("women-");
@@ -75,6 +79,22 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
           {w?.limitLb ? `${fmt(t.rankings.limit, { lb: w.limitLb, kg })} · ` : ""}
           {fmt(t.rankings.sub, { n: rows.length })}
         </p>
+        {champs.length > 0 && (
+          <div className="mt-5 border-t border-mute/30 pt-3">
+            <h2 className="text-sm text-mute">{t.rankings.beltHolders}</h2>
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+              {champs.map((r) => (
+                <li key={r.fighter.slug} className="flex items-center gap-2">
+                  <Belts titles={r.fighter.titles} undisputed={t.common.undisputed} />
+                  <Link href={href(`/fighters/${r.fighter.slug}`)} className="font-semibold hover:text-gold">
+                    {flag(r.fighter.country)} {r.fighter.name}
+                  </Link>
+                  <span className="text-sm text-mute tabular">#{r.rank}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <Card className="mt-6">
           <RankingsTable rows={rows} showDivision={division === "p4p" || division === "women"} />
         </Card>

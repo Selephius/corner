@@ -7,7 +7,7 @@ import { RatingChart } from "@/components/RatingChart";
 import { Avatar, Card, FormDots, asset, methodLabel, record } from "@/components/ui";
 import { HidePast } from "@/components/HidePast";
 import { PosterCorner } from "@/components/PosterCorner";
-import { PredictionPanel, percent } from "@/components/Prediction";
+import { PredictionPanel, percent, surname } from "@/components/Prediction";
 import { predictFight } from "@/lib/predict";
 import { compareFighters } from "@/lib/compare";
 import type { Fighter } from "@/lib/data";
@@ -83,7 +83,7 @@ function SuggestionTiles({ title, list, href, vs }: { title: string; list: Sugge
               <Avatar name={s.a.name} image={s.a.image} size={40} className="ring-2 ring-blood" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold group-hover:text-blood">
-                  {s.a.name.split(" ").at(-1)} <span className="text-mute">{vs}</span> {s.b.name.split(" ").at(-1)}
+                  {surname(s.a.name)} <span className="text-mute">{vs}</span> {surname(s.b.name)}
                 </span>
                 <span className="block truncate text-xs text-mute">{s.note}</span>
               </span>
