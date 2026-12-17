@@ -102,4 +102,13 @@ and do not run commands themselves.
   `src/components/Account.tsx` (provider, header button, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx`.
   Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
   Free plan e-mail sending is limited to ~2 per hour: add custom SMTP or Google sign-in before promoting the feature.
-  Not built yet: admin entry of results (ratings are computed at build time from the static data).
+- **Fan suggestions** (`supabase/migrations/0004_suggestions.sql`): `SuggestButton` (`components/Suggest.tsx`) on profiles
+  (fact / fight / photo / missing boxer, a source link is mandatory, 10 a day per user). Moderator desk `/admin`
+  (`AdminView.tsx`, English only, noindex; moderators are rows in `public.admins`). Approved ones are public through
+  `approved_suggestions()`; `scripts/import-corrections.mjs` (weekly refresh) writes `src/data/corrections.json` and
+  `data.ts` applies **facts** (height, reach, country, date of birth, stance) over the Wikipedia values. Approved fights,
+  missing boxers and photos are handled by hand (photos: check the licence and who is in the picture first).
+- **Photos from the owner or other sources**: never use a photo without a written licence from its author (Instagram,
+  press and agency photos are not free). Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
+- Not built yet: moderator entry of results (ratings are computed at build time from the static data), custom SMTP or
+  Google sign-in, more languages (Spanish is the next one with the most boxing fans).
