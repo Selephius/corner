@@ -319,6 +319,7 @@ const cs: Messages = {
     close: "Zavřít",
     privacyNote: "E-mail používáme jen k přihlášení. Více v Ochraně soukromí.",
     follow: "Sledovat",
+    unfollow: "Přestat sledovat",
     following: "Sleduješ",
     pickTitle: "Kdo vyhraje? Tvůj tip",
     fans: "Fanoušci: {a} · {b} ({n})",

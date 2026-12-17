@@ -319,6 +319,7 @@ const en = {
     close: "Close",
     privacyNote: "We use the e-mail only to sign you in. See Privacy.",
     follow: "Follow",
+    unfollow: "Unfollow",
     following: "Following",
     pickTitle: "Who wins? Your pick",
     fans: "Fans: {a} · {b} ({n})",

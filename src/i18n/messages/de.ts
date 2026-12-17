@@ -319,6 +319,7 @@ const de: Messages = {
     close: "Schließen",
     privacyNote: "Die E-Mail nutzen wir nur zur Anmeldung. Siehe Datenschutz.",
     follow: "Folgen",
+    unfollow: "Entfolgen",
     following: "Du folgst",
     pickTitle: "Wer gewinnt? Dein Tipp",
     fans: "Fans: {a} · {b} ({n})",

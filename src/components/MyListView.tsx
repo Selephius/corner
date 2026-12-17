@@ -59,7 +59,7 @@ export function MyListView({ fighters, fights }: { fighters: ListFighter[]; figh
                     <span className="block truncate text-xs text-mute">{f.sub}</span>
                   </span>
                 </Link>
-                <button type="button" onClick={() => acc.toggleWatch(f.slug)} className="shrink-0 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:border-mute hover:text-white">{A.following}</button>
+                <button type="button" onClick={() => acc.toggleWatch(f.slug)} aria-label={`${A.unfollow}: ${f.name}`} className="shrink-0 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:border-blood hover:text-blood">{A.unfollow}</button>
               </li>
             ))}
           </ul>

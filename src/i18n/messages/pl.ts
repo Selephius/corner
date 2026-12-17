@@ -319,6 +319,7 @@ const pl: Messages = {
     close: "Zamknij",
     privacyNote: "E-mail służy tylko do logowania. Zobacz Prywatność.",
     follow: "Obserwuj",
+    unfollow: "Przestań obserwować",
     following: "Obserwujesz",
     pickTitle: "Kto wygra? Twój typ",
     fans: "Kibice: {a} · {b} ({n})",
