@@ -609,7 +609,7 @@ const FANS_WANT: [string, string][] = [
   ["david-benavidez", "jai-opetaia"],
 ];
 
-export function getDreamFights(limit = 20): DreamFight[] {
+export function getDreamFights(limit = 10): DreamFight[] {
   const p4pTop = new Set(getRankings("p4p", 10).map((r) => r.fighter.slug));
   const divTop3 = new Set(WEIGHT_CLASSES.flatMap((w) => getRankings(w.slug, 3).map((r) => r.fighter.slug)));
   const active = DB.fighters.filter((f) => f.status === "Active" && f.bouts.length >= 5);
@@ -657,12 +657,12 @@ export function getDreamFights(limit = 20): DreamFight[] {
       rate(a, b);
     }
 
-  // greedy pick: best first, each fighter at most twice so the list stays varied
+  // greedy pick: best first, each fighter once so the short list stays varied (fans' picks always make it)
   pairs.sort((x, y) => y.score - x.score);
   const used = new Map<string, number>();
   const out: DreamFight[] = [];
   for (const p of pairs) {
-    if ((used.get(p.a.slug) ?? 0) >= 2 || (used.get(p.b.slug) ?? 0) >= 2) continue;
+    if (!p.tags.includes("Fans want it") && (used.has(p.a.slug) || used.has(p.b.slug))) continue;
     used.set(p.a.slug, (used.get(p.a.slug) ?? 0) + 1);
     used.set(p.b.slug, (used.get(p.b.slug) ?? 0) + 1);
     out.push(p);

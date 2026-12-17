@@ -82,7 +82,7 @@ export const ORGANIZATIONS = [
     notes: "Youngest of the four major sanctioning bodies; gained full major status in the 2000s.",
     color: "#3b82f6",
     // photo of the world title belt (Wikimedia Commons; cropped)
-    belt: { src: "/img/belts/wbo.jpg", author: "Arvee Eco (cropped)", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" as string | null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Nonito_Donaire_2011.jpg" },
+    belt: { src: "/img/belts/wbo.jpg", author: "Arvee Eco (cropped, rotated)", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" as string | null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Nonito_Donaire_2011.jpg" },
   },
 ] as const;
 
