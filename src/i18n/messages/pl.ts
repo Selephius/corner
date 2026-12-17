@@ -298,6 +298,7 @@ const pl: Messages = {
     source: "Link do źródła",
     sourceHint: "Strona, na której można to sprawdzić: Wikipedia, strona organizacji, ESPN…",
     invalid: "Sprawdź pola: link musi zaczynać się od https://, a wartości mieć poprawny format.",
+    invalidPhoto: "Działa tu tylko link do strony pliku w Wikimedia Commons, na przykład https://commons.wikimedia.org/wiki/File:Nazwa.jpg. Zdjęcia z Instagramu i innych stron nie mają wolnej licencji.",
     send: "Wyślij propozycję",
     sent: "Dziękujemy! Moderator sprawdzi propozycję, zanim cokolwiek się zmieni na stronie.",
     error: "Nie udało się wysłać. Spróbuj później (limit to 10 propozycji dziennie).",

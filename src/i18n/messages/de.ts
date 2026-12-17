@@ -298,6 +298,7 @@ const de: Messages = {
     source: "Link zu einer Quelle",
     sourceHint: "Eine Seite, auf der man es prüfen kann: Wikipedia, Website der Organisation, ESPN…",
     invalid: "Bitte prüfe die Felder: Der Link muss mit https:// beginnen und die Werte müssen das richtige Format haben.",
+    invalidPhoto: "Hier funktioniert nur ein Link zu einer Dateiseite auf Wikimedia Commons, zum Beispiel https://commons.wikimedia.org/wiki/File:Name.jpg. Fotos von Instagram oder anderen Seiten sind nicht frei lizenziert.",
     send: "Vorschlag senden",
     sent: "Danke! Ein Moderator prüft ihn, bevor sich auf der Seite etwas ändert.",
     error: "Senden hat nicht geklappt. Versuche es später erneut (Limit: 10 Vorschläge pro Tag).",

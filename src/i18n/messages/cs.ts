@@ -298,6 +298,7 @@ const cs: Messages = {
     source: "Odkaz na zdroj",
     sourceHint: "Stránka, kde se to dá ověřit: Wikipedie, web organizace, ESPN…",
     invalid: "Zkontroluj pole: odkaz musí začínat https:// a hodnoty musí mít správný tvar.",
+    invalidPhoto: "Tady funguje jen odkaz na stránku souboru na Wikimedia Commons, například https://commons.wikimedia.org/wiki/File:Nazev.jpg. Fotky z Instagramu nebo jiných webů nejsou volně licencované.",
     send: "Odeslat návrh",
     sent: "Díky! Moderátor návrh zkontroluje, než se na webu cokoli změní.",
     error: "Odeslat se nepodařilo. Zkus to později (limit je 10 návrhů denně).",

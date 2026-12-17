@@ -161,7 +161,7 @@ function SuggestDialog({ slug, name, first, missing, onClose }: { slug?: string;
                 <span className="mt-1 block text-xs text-mute">{S.sourceHint}</span>
               </label>
             )}
-            {bad && <p className="text-blood" role="alert">{S.invalid}</p>}
+            {bad && <p className="text-blood" role="alert">{kind === "photo" ? S.invalidPhoto : S.invalid}</p>}
             {state === "error" && <p className="text-blood" role="alert">{S.error}</p>}
             <button type="submit" disabled={state === "sending"} className="w-full rounded-lg bg-canvas px-4 py-2.5 font-semibold text-ink hover:bg-white disabled:opacity-60">{state === "sending" ? t.account.sending : S.send}</button>
             <p className="text-xs text-mute">{S.terms}</p>

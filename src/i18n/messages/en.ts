@@ -298,6 +298,7 @@ const en = {
     source: "Link to a source",
     sourceHint: "A page where we can check it: Wikipedia, an organisation's website, ESPN…",
     invalid: "Please check the fields: the link must start with https:// and the values must be in the right format.",
+    invalidPhoto: "Only a link to a file page on Wikimedia Commons works here, for example https://commons.wikimedia.org/wiki/File:Name.jpg. Photos from Instagram or other sites are not freely licensed.",
     send: "Send suggestion",
     sent: "Thank you! A moderator checks it before anything on the site changes.",
     error: "It could not be sent. Try again later (the limit is 10 suggestions a day).",
