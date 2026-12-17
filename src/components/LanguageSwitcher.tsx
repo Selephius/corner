@@ -25,15 +25,13 @@ export function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
-  // First visit on an English page: follow the browser language once, if we have it.
+  // Everyone starts in English; a language picked here is remembered, so English pages lead back to it.
   useEffect(() => {
     try {
-      if (localStorage.getItem(KEY) || locale !== DEFAULT_LOCALE) return;
-      localStorage.setItem(KEY, locale);
-      const wanted = (navigator.languages ?? [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => isLocale(l));
-      if (wanted && wanted !== DEFAULT_LOCALE && isLocale(wanted)) window.location.replace(urlFor(wanted, pathname));
+      const saved = localStorage.getItem(KEY);
+      if (locale === DEFAULT_LOCALE && saved && saved !== locale && isLocale(saved)) window.location.replace(urlFor(saved, pathname));
     } catch {
-      /* storage blocked: stay on English */
+      /* storage blocked: stay where we are */
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

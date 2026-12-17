@@ -106,6 +106,12 @@ export interface Fighter {
   fame: number; // 0..1 percentile of fan interest among tracked fighters (pageviews, else article size)
 }
 
+/** Wikipedia's first sentences say "is an American former professional boxer" once a career has ended. */
+function retiredPerWikipedia(story: string[] | undefined) {
+  const lead = (story?.[0] ?? "").split(/(?<=[a-z0-9)])\.\s/).slice(0, 2).join(" ");
+  return /\bis an? [^.]*?\bformer (professional )?boxer\b/i.test(lead);
+}
+
 const divIndex = (slug: string) => WEIGHT_CLASSES.findIndex((w) => w.slug === slug.replace(/^women-/, ""));
 
 function ageOn(dob: string | null | undefined, on: string) {
@@ -462,7 +468,7 @@ function build() {
       regional,
       record,
       nc: fb.filter((b) => b.result === "NC").length,
-      status: legend ? "Retired" : !sf?.comeback && lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
+      status: legend || (!sf?.comeback && retiredPerWikipedia(w?.story)) ? "Retired" : !sf?.comeback && lastFight && days(lastFight, AS_OF) > 548 ? "Inactive" : "Active",
       legend,
       rating: st.rating,
       rd: st.rd,
@@ -544,14 +550,41 @@ export function rankingKeys(): string[] {
   return ["p4p", ...WEIGHT_CLASSES.filter((w) => w.sex === "M" || w.slug === "women" || pool(w.slug).length > 0).map((w) => w.slug)];
 }
 
+/** Within this many points the ratings count as level, and the winner of their last meeting goes first. */
+const H2H_MARGIN = 25;
+/** Pound-for-pound lists only fighters whose strength is well measured (rating deviation at most this). */
+const P4P_MAX_RD = 300;
+
+/** Who won the last decided bout between two fighters: 1 = a, -1 = b, 0 = never met or drew. */
+function lastMeeting(a: Fighter, b: Fighter) {
+  const m = a.bouts.find((x) => x.opponent.slug === b.slug && (x.result === "W" || x.result === "L" || x.result === "D"));
+  return !m ? 0 : m.result === "W" ? 1 : m.result === "L" ? -1 : 0;
+}
+
+/** By rating, then fighters level on rating are put in the order of their last head-to-head result. */
+function rankOrder(list: Fighter[], r: (f: Fighter) => number = (f) => f.rating) {
+  const out = [...list].sort((a, b) => r(b) - r(a));
+  for (let pass = 0; pass < 3; pass++) {
+    let moved = false;
+    for (let i = 0; i + 1 < out.length; i++) {
+      const [hi, lo] = [out[i], out[i + 1]];
+      if (r(hi) - r(lo) <= H2H_MARGIN && lastMeeting(lo, hi) === 1) {
+        out[i] = lo;
+        out[i + 1] = hi;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return out;
+}
+
 export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
-  const list = pool(key);
-  const now = [...list].sort((a, b) => b.rating - a.rating);
+  const all = pool(key);
+  const list = key === "p4p" || key === "women" ? all.filter((f) => f.rd <= P4P_MAX_RD) : all;
+  const now = rankOrder(list);
   const past = monthsAgo(AS_OF, 1);
-  const before = list
-    .filter((f) => f.history[0].date <= past)
-    .sort((a, b) => ratingAt(b, past) - ratingAt(a, past))
-    .map((f) => f.slug);
+  const before = rankOrder(list.filter((f) => f.history[0].date <= past), (f) => ratingAt(f, past)).map((f) => f.slug);
   return now.slice(0, limit).map((f, i) => {
     const prev = before.indexOf(f.slug);
     return { rank: i + 1, movement: prev === -1 ? null : prev - i, fighter: f };

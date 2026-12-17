@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { percent, surname } from "@/components/Prediction";
-import { useI18n } from "@/i18n/client";
+import { useI18n, useLocale } from "@/i18n/client";
 import { getSupabase, pickTotals, SESSION_KEY, type Totals } from "@/lib/supabase";
 
 type Side = "a" | "b";
@@ -37,12 +37,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [picks, setPicks] = useState<Record<string, Side>>({});
   const [dialog, setDialog] = useState(false);
   const attached = useRef(false);
+  // the language the sign-in e-mails go out in: kept in the account and set to the language the site is shown in
+  const locale = useLocale();
+  const mailLang = useRef<string | undefined>(undefined);
 
   const attach = useCallback(async () => {
     const sb = await getSupabase();
     if (!attached.current) {
       attached.current = true;
-      sb.auth.onAuthStateChange((_e, s) => setUser(s?.user ? { id: s.user.id, email: s.user.email ?? "" } : null));
+      sb.auth.onAuthStateChange((_e, s) => {
+        mailLang.current = s?.user?.user_metadata?.lang;
+        setUser(s?.user ? { id: s.user.id, email: s.user.email ?? "" } : null);
+      });
     }
     return sb;
   }, []);
@@ -52,6 +58,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     attach()
       .then(async (sb) => {
         const { data } = await sb.auth.getSession();
+        mailLang.current = data.session?.user?.user_metadata?.lang;
         setUser(data.session?.user ? { id: data.session.user.id, email: data.session.user.email ?? "" } : null);
       })
       .catch(() => {})
@@ -68,6 +75,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     }
     let live = true;
     getSupabase().then(async (sb) => {
+      if (mailLang.current !== locale) {
+        mailLang.current = locale;
+        sb.auth.updateUser({ data: { lang: locale } }).catch(() => {});
+      }
       const [w, p] = await Promise.all([sb.from("watchlist").select("fighter_slug"), sb.from("picks").select("fight_key, side")]);
       if (!live) return;
       setWatch(new Set((w.data ?? []).map((x) => x.fighter_slug as string)));
@@ -76,7 +87,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => {
       live = false;
     };
-  }, [uid]);
+  }, [uid, locale]);
 
   const openSignIn = useCallback(() => setDialog(true), []);
   const signOut = useCallback(async () => {
@@ -122,7 +133,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 }
 
 function SignInDialog({ attach, onClose }: { attach: () => ReturnType<typeof getSupabase>; onClose: () => void }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const A = t.account;
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -137,7 +148,7 @@ function SignInDialog({ attach, onClose }: { attach: () => ReturnType<typeof get
     setState("sending");
     try {
       const sb = await attach();
-      const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${location.origin}${location.pathname}` } });
+      const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${location.origin}${location.pathname}`, data: { lang: locale } } });
       setState(error ? "error" : "sent");
     } catch {
       setState("error");

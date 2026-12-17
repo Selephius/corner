@@ -145,6 +145,10 @@ and do not run commands themselves.
   To check signed-in pages with Playwright, put a fake session in localStorage (`sb-jsfjaccjqpzqjnguckbz-auth-token`,
   `expires_at` far ahead) and answer every `supabase.co` request with `page.route` — never use a real account.
   Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
+  Sign-in e-mails: `supabase/email-templates/*.html` (pasted by the owner into Supabase → Authentication → Emails; subject line
+  is in the file's comment). Language = `user_metadata.lang`, sent with `signInWithOtp` and updated to the site language after
+  sign-in (`Account.tsx`); test template changes with Go `text/template` (Go is installed).
+  Language: everyone starts in English; the switcher saves the choice (`corner-locale`) and English pages then redirect to it.
   Free plan e-mail sending is limited to ~2 per hour: add custom SMTP or Google sign-in before promoting the feature.
 - **Fan suggestions** (`supabase/migrations/0004_suggestions.sql`): `SuggestButton` (`components/Suggest.tsx`) on profiles
   (fact / fight / photo / missing boxer, a source link is mandatory, 10 a day per user). Moderator desk `/admin`
