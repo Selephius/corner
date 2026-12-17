@@ -9,13 +9,13 @@ const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCa
 const FREE = (lic) => /(CC|Public domain|PD|GFDL)/i.test(lic) && !/non-free|fair use/i.test(lic);
 const stripHtml = (h) => (h ? cheerio.load(h).text().replace(/\s+/g, " ").trim() : "");
 
-async function saveCommonsImage(ii, file, slug) {
+export async function saveCommonsImage(ii, file, slug, dir = IMG_DIR) {
   const em = ii.extmetadata || {};
   const imgUrl = (ii.thumburl || ii.url).replace("://thumb.wikimedia.org/", "://upload.wikimedia.org/").split("?")[0];
   const bin = await wikiGet(imgUrl, { binary: true, maxAgeH: 24 * 30 });
   if (!bin) return null;
-  fs.mkdirSync(IMG_DIR, { recursive: true });
-  fs.writeFileSync(path.join(IMG_DIR, `${slug}.jpg`), bin);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${slug}.jpg`), bin);
   return {
     src: `/img/fighters/${slug}.jpg`,
     file,

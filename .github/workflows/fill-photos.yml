@@ -3,13 +3,24 @@ name: Fill missing photos
 # Quick manual run: looks up free photos (Wikidata / Commons / other-language Wikipedias) for fighters
 # that have none, swaps small photos for larger versions of the same file, and publishes them.
 # The weekly refresh does the same.
+# Hand-picked photos: "photos" sets chosen Commons files ("slug=File:Name.jpg; slug2=File:Other.jpg"),
+# with "preview" they are only downloaded as a run artifact for a look. "candidates" only lists what Commons
+# and Openverse have for the given names. Neither of those runs the automatic search.
 on:
   workflow_dispatch:
     inputs:
       candidates:
-        description: "Only list Commons photo candidates for these names (comma-separated) for review; changes nothing"
+        description: "Only list photo candidates for these names (comma-separated); changes nothing"
         required: false
         default: ""
+      photos:
+        description: "Set hand-picked Commons files: slug=File:Name.jpg; slug2=File:Other.jpg"
+        required: false
+        default: ""
+      preview:
+        description: "With photos: only download them as an artifact, change nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,6 +34,9 @@ jobs:
   photos:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      AUTO: ${{ inputs.candidates == '' && inputs.photos == '' }}
+      PUBLISH: ${{ inputs.candidates == '' && !(inputs.photos != '' && inputs.preview) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,11 +58,26 @@ jobs:
           IFS=',' read -ra N <<< "$NAMES"
           for i in "${!N[@]}"; do N[$i]="$(echo "${N[$i]}" | xargs)"; done
           node scripts/photo-candidates.mjs "${N[@]}"
+      - name: Hand-picked photos
+        if: inputs.candidates == '' && inputs.photos != ''
+        env:
+          PHOTOS: ${{ inputs.photos }}
+          PREVIEW: ${{ inputs.preview && '--preview' || '' }}
+          WIKI_GAP_MS: "3000"
+        run: |
+          IFS=';' read -ra P <<< "$PHOTOS"
+          for i in "${!P[@]}"; do P[$i]="$(echo "${P[$i]}" | xargs -0 | sed 's/^ *//;s/ *$//')"; done
+          node scripts/set-photo.mjs $PREVIEW "${P[@]}"
+      - uses: actions/upload-artifact@v4
+        if: inputs.photos != '' && inputs.preview
+        with:
+          name: photo-preview
+          path: photo-preview
       - name: Find photos
-        if: inputs.candidates == ''
+        if: env.AUTO == 'true'
         run: node scripts/fill-photos.mjs
       - name: Larger versions of small photos
-        if: inputs.candidates == ''
+        if: env.AUTO == 'true'
         env:
           UPGRADE_MINUTES: "70" # Wikimedia throttles hard; whatever is done gets committed, the next run continues
           WIKI_GAP_MS: "3000"
@@ -59,10 +88,10 @@ jobs:
           path: .wiki-cache
           key: wiki-cache-${{ github.run_id }}
       - name: Build
-        if: inputs.candidates == ''
+        if: env.PUBLISH == 'true'
         run: npm run build
       - name: Commit and publish
-        if: inputs.candidates == ''
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
