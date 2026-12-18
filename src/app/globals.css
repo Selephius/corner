@@ -21,6 +21,8 @@
 
 html { background: var(--color-ink); color: var(--color-canvas); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* long single words (German "Nutzungsbedingungen", "Superweltergewicht") must not push big headings past a phone screen */
+h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 
 /* RGB-split look from the CORNER. logo */
 .rgb-split {
