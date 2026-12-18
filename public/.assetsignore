@@ -1,3 +1,6 @@
 # Cloudflare Workers uploads at most 20,000 files. Next writes extra __next.*.txt files per page only for
 # prefetching (turned off on this site); page navigation uses index.txt, so these are not uploaded.
 __next.*
+# Polish and German fighter pages: the navigation data file is left out (the page then loads in full); keeps the upload under 20,000 files
+pl/fighters/*/index.txt
+de/fighters/*/index.txt

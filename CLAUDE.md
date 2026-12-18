@@ -19,9 +19,9 @@ and do not run commands themselves.
   https://claude-more-photos-corner.selephius12.workers.dev (ready a few minutes after the push). Send the owner this
   link to look before merging.
 - Cloudflare Workers uploads at most 20,000 files. `public/.assetsignore` leaves out Next's `__next.*.txt` prefetch
-  files (~11,000 files remain at 910 fighters, ~10 per fighter). If it grows past the limit again, also ignore
-  `fighters/*/index.txt` (tested: navigation then falls back to a full page load) — check with
-  `find out -type f ! -name '__next.*' | wc -l`.
+  files and, since 1,310 fighters, `pl/` and `de/` `fighters/*/index.txt` (those pages then load in full; ~13,000 files
+  remain, ~10 per fighter). Next step if needed: the `cs/` ones too. Check with
+  `find out -type f ! -name '__next.*' | wc -l` minus the ignored ones.
 - Pushing `main` deploys automatically: GitHub Pages (https://selephius.github.io/corner/, base path `/corner`)
   and Cloudflare Workers (https://corner.selephius12.workers.dev/, a few minutes later).
 - Commit everything you change; leave no untracked files. Never put model names in commits or code.
