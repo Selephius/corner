@@ -115,6 +115,8 @@ and do not run commands themselves.
 - World titles = `WORLD_TITLE` minus `SECONDARY` in `data.ts`; a new regional belt name ("WBO Global", "WBA Fedelatin") goes
   into `SECONDARY`, else it counts as a world title (rating stakes, "world title fights" reason). Bout divisions come from
   `divisionInText()` in the importer (hyphens normalised).
+- Rankings (`getRankings` in `data.ts`): rating order, head-to-head swaps within `H2H_MARGIN`, only `rd <= MAX_RD`, a comeback after
+  `COMEBACK_YEARS` counts from the 2nd bout back, Wikipedia "former professional boxer" = retired. Belt holders: `getBeltHolders`.
 - Fight predictions: `src/lib/predict.ts` (win %, how it ends, likely rounds; `candidates()` scores every data-backed
   reason, the favourite gets `reasons`, the underdog `chances`; a new `ReasonKind` needs `predict.reasons.<kind>` in all 4
   languages; no outside analyses or CompuBox stats: not free to use; client-safe), shown by

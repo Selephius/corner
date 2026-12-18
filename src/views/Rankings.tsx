@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { RankingsTable } from "@/components/RankingsTable";
 import { DivisionSelect } from "@/components/DivisionSelect";
 import { Belts, Card, flag } from "@/components/ui";
-import { WEIGHT_CLASSES, getRankings, rankingKeys } from "@/lib/data";
+import { WEIGHT_CLASSES, getBeltHolders, getRankings, rankingKeys } from "@/lib/data";
 import { toRows } from "@/lib/rows";
 import { alternates, fmt, i18n, type Locale } from "@/i18n";
 
@@ -24,7 +24,7 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
   const full = getRankings(division);
   const rows = toRows(full.slice(0, overall ? 30 : 25));
   // belt holders are always named, even when the rating puts them outside the list
-  const champs = overall ? [] : full.filter((r) => r.fighter.titles.length > 0);
+  const champs = overall ? [] : getBeltHolders(division);
   const w = WEIGHT_CLASSES.find((x) => x.slug === division);
   // men and women are separate tabs; each lists only its own divisions
   const isWomen = division === "women" || division.startsWith("women-");
@@ -89,7 +89,7 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
                   <Link href={href(`/fighters/${r.fighter.slug}`)} className="font-semibold hover:text-gold">
                     {flag(r.fighter.country)} {r.fighter.name}
                   </Link>
-                  <span className="text-sm text-mute tabular">#{r.rank}</span>
+                  {r.rank && <span className="text-sm text-mute tabular">#{r.rank}</span>}
                 </li>
               ))}
             </ul>

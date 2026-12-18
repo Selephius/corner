@@ -552,8 +552,15 @@ export function rankingKeys(): string[] {
 
 /** Within this many points the ratings count as level, and the winner of their last meeting goes first. */
 const H2H_MARGIN = 25;
-/** Pound-for-pound lists only fighters whose strength is well measured (rating deviation at most this). */
-const P4P_MAX_RD = 300;
+/** Rankings list only fighters whose strength is well measured (rating deviation at most this). */
+const MAX_RD = 300;
+/** After a layoff this long a fighter is ranked again only from the second bout back (one win over a journeyman says little). */
+const COMEBACK_YEARS = 5;
+
+function backTooRecently(f: Fighter) {
+  const [last, prev] = f.bouts;
+  return !!last && !!prev && days(prev.date, last.date) >= COMEBACK_YEARS * 365;
+}
 
 /** Who won the last decided bout between two fighters: 1 = a, -1 = b, 0 = never met or drew. */
 function lastMeeting(a: Fighter, b: Fighter) {
@@ -581,7 +588,7 @@ function rankOrder(list: Fighter[], r: (f: Fighter) => number = (f) => f.rating)
 
 export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
   const all = pool(key);
-  const list = key === "p4p" || key === "women" ? all.filter((f) => f.rd <= P4P_MAX_RD) : all;
+  const list = all.filter((f) => f.rd <= MAX_RD && !backTooRecently(f));
   const now = rankOrder(list);
   const past = monthsAgo(AS_OF, 1);
   const before = rankOrder(list.filter((f) => f.history[0].date <= past), (f) => ratingAt(f, past)).map((f) => f.slug);
@@ -589,6 +596,15 @@ export function getRankings(key: RankingKey, limit = 100): RankingRow[] {
     const prev = before.indexOf(f.slug);
     return { rank: i + 1, movement: prev === -1 ? null : prev - i, fighter: f };
   });
+}
+
+/** Current belt holders of a ranking, with their place (null when the ranking leaves them out for now). */
+export function getBeltHolders(key: RankingKey) {
+  const ranks = new Map(getRankings(key).map((r) => [r.fighter.slug, r.rank]));
+  return pool(key)
+    .filter((f) => f.titles.length > 0)
+    .map((f) => ({ fighter: f, rank: ranks.get(f.slug) ?? null }))
+    .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
 }
 
 export function getBiggestMovers(n = 6) {
