@@ -4445,66 +4445,2204 @@
    "slug": "nordine-oubaali",
    "division": "bantamweight",
    "sex": "M"
+  },
+  {
+   "wiki": "George Chip",
+   "slug": "george-chip",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Obie Walker",
+   "slug": "obie-walker",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Bob Moha",
+   "slug": "bob-moha",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Luisito Espinosa",
+   "slug": "luisito-espinosa",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jeff Smith (boxer)",
+   "slug": "jeff-smith",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Felix Sturm",
+   "slug": "felix-sturm",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Don Fullmer",
+   "slug": "don-fullmer",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Luis Manuel Rodríguez",
+   "slug": "luis-manuel-rodriguez",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Young Stribling",
+   "slug": "young-stribling",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mike McTigue",
+   "slug": "mike-mctigue",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Leo Florian Hauck",
+   "slug": "leo-houck",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ernie Schaaf",
+   "slug": "ernie-schaaf",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mike McCallum",
+   "slug": "mike-mccallum",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Thad Spencer",
+   "slug": "thad-spencer",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sam Langford",
+   "slug": "sam-langford",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Verno Phillips",
+   "slug": "verno-phillips",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tommy Farr",
+   "slug": "tommy-farr",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Alicia Ashley",
+   "slug": "alicia-ashley",
+   "division": "women-super-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Sechew Powell",
+   "slug": "sechew-powell",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Daniel Santos (boxer)",
+   "slug": "daniel-santos",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tony Canzoneri",
+   "slug": "tony-canzoneri",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Nathaniel Fitch",
+   "slug": "nathaniel-fitch",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Scott Harrison (boxer)",
+   "slug": "scott-harrison",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Saúl Montana",
+   "slug": "saul-montana",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ayaka Miyao",
+   "slug": "ayaka-miyao",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Cassius Baloyi",
+   "slug": "cassius-baloyi",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mickey Walker (boxer)",
+   "slug": "mickey-walker",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tom Heeney",
+   "slug": "tom-heeney",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jamie McDonnell (boxer)",
+   "slug": "jamie-mcdonnell",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Enzo Maccarinelli",
+   "slug": "enzo-maccarinelli",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Johnny Tapia",
+   "slug": "johnny-tapia",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Georges Carpentier",
+   "slug": "georges-carpentier",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Florante Condes",
+   "slug": "florante-condes",
+   "division": "minimumweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Anne Sophie Mathis",
+   "slug": "anne-sophie-mathis",
+   "division": "women-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Matthew Macklin",
+   "slug": "matthew-macklin",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jhonny González",
+   "slug": "jhonny-gonzalez",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Dingaan Thobela",
+   "slug": "dingaan-thobela",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Malcolm Klassen",
+   "slug": "malcolm-klassen",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ray Mancini",
+   "slug": "ray-mancini",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Charles Murray (boxer)",
+   "slug": "charles-murray",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Benny Paret",
+   "slug": "benny-paret",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jorge Luis González",
+   "slug": "jorge-luis-gonzalez",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lauro Salas",
+   "slug": "lauro-salas",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jimmy Carter (boxer)",
+   "slug": "jimmy-carter",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Imamu Mayfield",
+   "slug": "imamu-mayfield",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Wilhelm von Homburg",
+   "slug": "wilhelm-von-homburg",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Virgil Akins",
+   "slug": "virgil-akins",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Travis Fulton",
+   "slug": "travis-fulton",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Joe Hipp",
+   "slug": "joe-hipp",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Dariusz Michalczewski",
+   "slug": "dariusz-michalczewski",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kid Norfolk",
+   "slug": "kid-norfolk",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Abner Mares",
+   "slug": "abner-mares",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mikaela Laurén",
+   "slug": "mikaela-lauren",
+   "division": "women-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Young Corbett III",
+   "slug": "young-corbett-iii",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mike Mollo",
+   "slug": "mike-mollo",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Charles Williams (boxer)",
+   "slug": "charles-williams",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Librado Andrade",
+   "slug": "librado-andrade",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Bep van Klaveren",
+   "slug": "bep-van-klaveren",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Giacobbe Fragomeni",
+   "slug": "giacobbe-fragomeni",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Roman Karmazin",
+   "slug": "roman-karmazin",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Al McCoy (boxer)",
+   "slug": "al-mccoy",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Johnny Nelson",
+   "slug": "johnny-nelson",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Rafael Márquez (boxer)",
+   "slug": "rafael-marquez",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Laurent Boudouani",
+   "slug": "laurent-boudouani",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Vuyani Bungu",
+   "slug": "vuyani-bungu",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kyotaro Fujimoto",
+   "slug": "kyotaro-fujimoto",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Simon Brown (boxer)",
+   "slug": "simon-brown",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lindell Holmes",
+   "slug": "lindell-holmes",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Byron Mitchell",
+   "slug": "byron-mitchell",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Buddy McGirt",
+   "slug": "buddy-mcgirt",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Juan Nazario",
+   "slug": "juan-nazario",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Frankie Klick",
+   "slug": "frankie-klick",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Manuel Ortiz (boxer)",
+   "slug": "manuel-ortiz",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Artem Dalakian",
+   "slug": "artem-dalakian",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Marlen Esparza",
+   "slug": "marlen-esparza",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Mika Iwakawa",
+   "slug": "mika-iwakawa",
+   "division": "women-light-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Suriyan Sor Rungvisai",
+   "slug": "suriyan-sor-rungvisai",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Xiong Chaozhong",
+   "slug": "xiong-chaozhong",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Victor Emilio Ramírez",
+   "slug": "victor-emilio-ramirez",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Billy Dib",
+   "slug": "billy-dib",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jorge Arce",
+   "slug": "jorge-arce",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Katsunari Takayama",
+   "slug": "katsunari-takayama",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tenkai Tsunami",
+   "slug": "tenkai-tsunami",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Daniel Ponce de León",
+   "slug": "daniel-ponce-de-leon",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Alejandro Berrio",
+   "slug": "alejandro-berrio",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Guillermo Jones",
+   "slug": "guillermo-jones",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Grigory Drozd",
+   "slug": "grigory-drozd",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Adam Balski",
+   "slug": "adam-balski",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "José Torres (boxer)",
+   "slug": "jose-torres",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Steve Cruz",
+   "slug": "steve-cruz",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Juan Carlos Candelo",
+   "slug": "juan-carlos-candelo",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Keith Mullings",
+   "slug": "keith-mullings",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Fidel LaBarba",
+   "slug": "fidel-labarba",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Édgar Sosa (boxer)",
+   "slug": "edgar-sosa",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Danny McIntosh",
+   "slug": "danny-mcintosh",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "BJ Flores",
+   "slug": "bj-flores",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Elio Rojas",
+   "slug": "elio-rojas",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Chris Namús",
+   "slug": "chris-namus",
+   "division": "women-super-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Freddie Mills",
+   "slug": "freddie-mills",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Manny Siaca",
+   "slug": "manny-siaca",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Carlos Tamara",
+   "slug": "carlos-tamara",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "John Tate (boxer)",
+   "slug": "john-tate",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Rubin Carter",
+   "slug": "rubin-carter",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Don Jordan",
+   "slug": "don-jordan",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sinan Şamil Sam",
+   "slug": "sinan-samil-sam",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Joan Guzmán",
+   "slug": "joan-guzman",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Aaron Davis (boxer)",
+   "slug": "aaron-davis",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Luis Santana (boxer)",
+   "slug": "luis-santana",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Matthew Saad Muhammad",
+   "slug": "matthew-saad-muhammad",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jesús Silvestre",
+   "slug": "jesus-silvestre",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Cristian Mijares",
+   "slug": "cristian-mijares",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Miguel Acosta (boxer)",
+   "slug": "miguel-acosta",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Attila Levin",
+   "slug": "attila-levin",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Fred Cochrane",
+   "slug": "freddie-red-cochrane",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tony Zale",
+   "slug": "tony-zale",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jack Delaney",
+   "slug": "jack-delaney",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Steve Little (boxer)",
+   "slug": "steve-little",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Shane Cameron",
+   "slug": "shane-cameron",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jimmy McLarnin",
+   "slug": "jimmy-mclarnin",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "José Luis López (boxer)",
+   "slug": "jose-luis-lopez",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Alejandra Oliveras",
+   "slug": "alejandra-oliveras",
+   "division": "women-super-lightweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Tiger Flowers",
+   "slug": "tiger-flowers",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Johnny Wilson (boxer)",
+   "slug": "johnny-wilson",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mike Gibbons (boxer)",
+   "slug": "mike-gibbons",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Frank Klaus",
+   "slug": "frank-klaus",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Gilberto Keb Baas",
+   "slug": "gilberto-keb-baas",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Marcelo Domínguez",
+   "slug": "marcelo-dominguez",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Markus Beyer",
+   "slug": "markus-beyer",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kenny Lane",
+   "slug": "kenny-lane",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Paul Banke",
+   "slug": "paul-banke",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Omar Niño Romero",
+   "slug": "omar-nino-romero",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Layla McCarter",
+   "slug": "layla-mccarter",
+   "division": "women-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Beibis Mendoza",
+   "slug": "beibis-mendoza",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Edis Tatli",
+   "slug": "edis-tatli",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Erika Cruz",
+   "slug": "erika-cruz",
+   "division": "women-super-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Sonny Banks",
+   "slug": "sonny-banks",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "James J. Braddock",
+   "slug": "james-j-braddock",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "John Mugabi",
+   "slug": "john-mugabi",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "J. B. Williamson",
+   "slug": "j-b-williamson",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Keith Holmes (boxer)",
+   "slug": "keith-holmes",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ricardo Torres (boxer)",
+   "slug": "ricardo-torres",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Frank Toledo",
+   "slug": "frank-toledo",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Pedro Montañez",
+   "slug": "pedro-montanez",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Benny Bass",
+   "slug": "benny-bass",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Martin Gethin",
+   "slug": "martin-gethin",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Janeth Pérez (boxer)",
+   "slug": "janeth-perez",
+   "division": "women-super-featherweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Christopher Rebrassé",
+   "slug": "christopher-rebrasse",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Doudou Ngumbu",
+   "slug": "doudou-ngumbu",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lorenzo Parra",
+   "slug": "lorenzo-parra",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Yonfrez Parejo",
+   "slug": "yonfrez-parejo",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Raúl García (boxer)",
+   "slug": "raul-garcia",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ryuya Yamanaka",
+   "slug": "ryuya-yamanaka",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Byron Rojas",
+   "slug": "byron-rojas",
+   "division": "minimumweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Muhammad Rachman",
+   "slug": "muhammad-rachman",
+   "division": "minimumweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kali Reis",
+   "slug": "kali-reis",
+   "division": "women-super-lightweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Amir Imam",
+   "slug": "amir-imam",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Justin Savi",
+   "slug": "justin-savi",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Simpiwe Vetyeka",
+   "slug": "simpiwe-vetyeka",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Volodymyr Sydorenko",
+   "slug": "volodymyr-sydorenko",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sho Kimura",
+   "slug": "sho-kimura",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mia St. John",
+   "slug": "mia-st-john",
+   "division": "women-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Tomoko Okuda",
+   "slug": "tomoko-okuda",
+   "division": "women-super-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Shannon O'Connell",
+   "slug": "shannon-o-connell",
+   "division": "women-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Momo Koseki",
+   "slug": "momo-koseki",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Mari Ando",
+   "slug": "mari-ando",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Óscar Rivas",
+   "slug": "oscar-rivas",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Silvio Branco",
+   "slug": "silvio-branco",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Gavin Rees",
+   "slug": "gavin-rees",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tervel Pulev",
+   "slug": "tervel-pulev",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jamie Moore (boxer)",
+   "slug": "jamie-moore",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jon Thaxton",
+   "slug": "jon-thaxton",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Paul Spadafora",
+   "slug": "paul-spadafora",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kenny Mitchell",
+   "slug": "kenny-mitchell",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Eduard Troyanovsky",
+   "slug": "eduard-troyanovsky",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ali Ismayilov",
+   "slug": "ali-ismailov",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Zaurbek Baysangurov",
+   "slug": "zaurbek-baysangurov",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Andrew Lewis (boxer)",
+   "slug": "andrew-lewis",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Billy Soose",
+   "slug": "billy-soose",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Howard Davis Jr.",
+   "slug": "howard-davis-jr",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Cornelius Boza-Edwards",
+   "slug": "cornelius-boza-edwards",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "José Sanabria",
+   "slug": "jose-sanabria",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Battling Shaw",
+   "slug": "battling-shaw",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Victor Terrazas",
+   "slug": "victor-terrazas",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "José Argumedo",
+   "slug": "jose-argumedo",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lukáš Konečný",
+   "slug": "lukas-konecny",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Hozumi Hasegawa",
+   "slug": "hozumi-hasegawa",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "James Warring",
+   "slug": "james-warring",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Khabib Allakhverdiev",
+   "slug": "khabib-allakhverdiev",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Danny Santiago",
+   "slug": "danny-santiago",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Carlos González (boxer, born 1972)",
+   "slug": "carlos-gonzalez",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Yenifel Vicente",
+   "slug": "yenifel-vicente",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Yessica Chávez",
+   "slug": "jessica-chavez",
+   "division": "women-super-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Ava Knight",
+   "slug": "ava-knight",
+   "division": "women-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Débora Dionicius",
+   "slug": "debora-dionicius",
+   "division": "women-super-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Krzysztof Zimnoch",
+   "slug": "krzysztof-zimnoch",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Rakhim Chakhkiev",
+   "slug": "rakhim-chakhkiev",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Denkaosan Kaovichit",
+   "slug": "denkaosan-kaovichit",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Javier Mendoza (boxer)",
+   "slug": "javier-mendoza",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Eddie Mustafa Muhammad",
+   "slug": "eddie-mustafa-muhammad",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Michael Nunn",
+   "slug": "michael-nunn",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sumbu Kalambay",
+   "slug": "sumbu-kalambay",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Fabrice Tiozzo",
+   "slug": "fabrice-tiozzo",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Frank Tate (boxer)",
+   "slug": "frank-tate",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Marvin Camel",
+   "slug": "marvin-camel",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Vassiliy Jirov",
+   "slug": "vassiliy-jirov",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lloyd Honeyghan",
+   "slug": "lloyd-honeyghan",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Loreto Garza",
+   "slug": "loreto-garza",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lee Roy Murphy",
+   "slug": "lee-roy-murphy",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sven Ottke",
+   "slug": "sven-ottke",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Marcos Villasana",
+   "slug": "marcos-villasana",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Paul Ingle",
+   "slug": "paul-ingle",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Isaac Hlatshwayo",
+   "slug": "isaac-hlatshwayo",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Irma Sánchez",
+   "slug": "irma-sanchez",
+   "division": "women-light-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Evgenyi Romanov",
+   "slug": "evgenyi-romanov",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Colin Lynes",
+   "slug": "colin-lynes",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Souleymane M'baye",
+   "slug": "souleymane-m-baye",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Yusuke Kobori",
+   "slug": "yusuke-kobori",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Wayne Braithwaite",
+   "slug": "wayne-braithwaite",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ivan Dychko",
+   "slug": "ivan-dychko",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Piotr Wilczewski",
+   "slug": "piotr-wilczewski",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Alberto Rossel",
+   "slug": "alberto-rossel",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ana María Torres",
+   "slug": "ana-maria-torres",
+   "division": "women-super-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Giuseppe Ros",
+   "slug": "giuseppe-ros",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Hugo Corro",
+   "slug": "hugo-corro",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lou Brouillard",
+   "slug": "lou-brouillard",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Anthony Hembrick",
+   "slug": "anthony-hembrick",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "O'Neil Bell",
+   "slug": "o-neil-bell",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Eric Ortiz",
+   "slug": "eric-ortiz",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Nikolay Kulpin",
+   "slug": "nikolay-kulpin",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ole Klemetsen",
+   "slug": "ole-klemetsen",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Iván Calderón (boxer)",
+   "slug": "ivan-calderon",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Wilfredo Vázquez",
+   "slug": "wilfredo-vazquez",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kallie Knoetze",
+   "slug": "kallie-knoetze",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Maxie Rosenbloom",
+   "slug": "maxie-rosenbloom",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Cristian Sanavia",
+   "slug": "cristian-sanavia",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mike Glover (boxer)",
+   "slug": "mike-glover",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Duke McKenzie",
+   "slug": "duke-mckenzie",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Victor Rabanales",
+   "slug": "victor-rabanales",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Nehomar Cermeño",
+   "slug": "nehomar-cermeno",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Freddie Steele",
+   "slug": "freddie-steele",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ralf Rocchigiani",
+   "slug": "ralf-rocchigiani",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Geard Ajetović",
+   "slug": "geard-ajetovic",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sebastian Sylvester",
+   "slug": "sebastian-sylvester",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sugar Baby Rojas",
+   "slug": "sugar-baby-rojas",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Christopher Battalino",
+   "slug": "battling-battalino",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Art Lasky",
+   "slug": "art-lasky",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Bernard Benton",
+   "slug": "bernard-benton",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Wilhelm Fischer (boxer)",
+   "slug": "wilhelm-fischer",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Quincy Taylor",
+   "slug": "quincy-taylor",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Joichiro Tatsuyoshi",
+   "slug": "joichiro-tatsuyoshi",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Carlos Zárate (boxer)",
+   "slug": "carlos-zarate-serna",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Frankie Genaro",
+   "slug": "frankie-genaro",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Julio César Miranda",
+   "slug": "julio-cesar-miranda",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Olivia Gerula",
+   "slug": "olivia-gerula",
+   "division": "women-super-middleweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Antonio Cermeño",
+   "slug": "antonio-cermeno",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Welcome Ncita",
+   "slug": "welcome-ncita",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Shawndell Winters",
+   "slug": "shawndell-winters",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Arsen Goulamirian",
+   "slug": "arsen-goulamirian",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ema Kozin",
+   "slug": "ema-kozin",
+   "division": "women-super-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "John Henry Lewis",
+   "slug": "john-henry-lewis",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Peter McNeeley",
+   "slug": "peter-mcneeley",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Wethya Sakmuangklang",
+   "slug": "wethya-sakmuangklang",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Dave Boy Green",
+   "slug": "dave-boy-green",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Tony Sibson",
+   "slug": "tony-sibson",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Andrew Maynard (boxer)",
+   "slug": "andrew-maynard",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Dennis Andries",
+   "slug": "dennis-andries",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Lonnie Smith (boxer)",
+   "slug": "lonnie-smith",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Glenn McCrory",
+   "slug": "glenn-mccrory",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Éric Lucas",
+   "slug": "eric-lucas",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Richie Woodhall",
+   "slug": "richie-woodhall",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Alfredo Layne",
+   "slug": "alfredo-layne",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "José Nápoles",
+   "slug": "jose-napoles",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "David Reid (boxer)",
+   "slug": "david-reid",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Maurice Blocker",
+   "slug": "maurice-blocker",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Enrique Sánchez (boxer)",
+   "slug": "enrique-sanchez",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Orlando Fernandez (boxer)",
+   "slug": "orlando-fernandez",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kermin Guardia",
+   "slug": "kermin-guardia",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ellyas Pical",
+   "slug": "ellyas-pical",
+   "division": "super-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Park Chan-yong (boxer)",
+   "slug": "park-chan-yong",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Muhammadkhuja Yaqubov",
+   "slug": "muhammadkhuja-yaqubov",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Daniel Matellon",
+   "slug": "daniel-matellon",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sequita Hemingway",
+   "slug": "sequita-hemingway",
+   "division": "women-heavyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Micaela Luján",
+   "slug": "micaela-lujan",
+   "division": "women-super-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Asley González (boxer)",
+   "slug": "asley-gonzalez",
+   "division": "women-super-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Seniesa Estrada",
+   "slug": "seniesa-estrada",
+   "division": "women-minimumweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Tina Rupprecht",
+   "slug": "tina-rupprecht",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Guido Vianello",
+   "slug": "guido-vianello",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Vladyslav Sirenko",
+   "slug": "vladyslav-sirenko",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Nick Kisner",
+   "slug": "nick-kisner",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Bradley Rea",
+   "slug": "bradley-rea",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Liam Cameron",
+   "slug": "liam-cameron",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Yamaguchi Falcão",
+   "slug": "yamaguchi-falcao",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kudratillo Abdukakhorov",
+   "slug": "kudratillo-abdukakhorov",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Qamil Balla",
+   "slug": "qamil-balla",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Alex Saucedo",
+   "slug": "alex-saucedo",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mark Chamberlain (boxer)",
+   "slug": "mark-chamberlain",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Michel Rivera",
+   "slug": "michel-rivera",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Eric Donovan",
+   "slug": "eric-donovan",
+   "division": "super-featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jonathan Guzmán",
+   "slug": "jonathan-guzman",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Saul Sanchez (boxer)",
+   "slug": "saul-sanchez",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Luis Alberto Lazarte",
+   "slug": "luis-alberto-lazarte",
+   "division": "super-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ewa Brodnicka",
+   "slug": "ewa-brodnicka",
+   "division": "women-super-featherweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Johnny Fisher",
+   "slug": "johnny-fisher",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Solomon Dacres",
+   "slug": "solomon-dacres",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Kash Ali",
+   "slug": "kash-ali",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Frank Buglioni",
+   "slug": "frank-buglioni",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Sebastian Formella",
+   "slug": "sebastian-formella",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Paddy Donovan (Irish boxer)",
+   "slug": "paddy-donovan",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Chris Jenkins (boxer)",
+   "slug": "chris-jenkins",
+   "division": "welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Pavel Malikov",
+   "slug": "pavel-malikov",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "James Tennyson",
+   "slug": "james-tennyson",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Gary Cully",
+   "slug": "gary-cully",
+   "division": "super-lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Evgeny Gradovich",
+   "slug": "evgeny-gradovich",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Joselito Velázquez",
+   "slug": "joselito-velazquez",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Bruno Tarimo",
+   "slug": "bruno-tarimo",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Andrés Campos (boxer)",
+   "slug": "andres-campos",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Reymart Gaballo",
+   "slug": "reymart-gaballo",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jeffrey Mathebula",
+   "slug": "jeffrey-mathebula",
+   "division": "super-bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Wilfredo Vázquez Jr.",
+   "slug": "wilfredo-vazquez-jr",
+   "division": "featherweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Erick Rosa",
+   "slug": "erick-rosa",
+   "division": "light-flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jesse Espinas",
+   "slug": "jesse-espinas",
+   "division": "flyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Myriam Lamare",
+   "slug": "myriam-lamare",
+   "division": "women-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Mary Jo Sanders",
+   "slug": "mary-jo-sanders",
+   "division": "women-super-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Christy Martin",
+   "slug": "christy-martin",
+   "division": "women-super-welterweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Rhiannon Dixon",
+   "slug": "rhiannon-dixon",
+   "division": "women-lightweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Jorgelina Guanini",
+   "slug": "jorgelina-guanini",
+   "division": "women-featherweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Ellie Scotney",
+   "slug": "ellie-scotney",
+   "division": "women-super-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Shurretta Metcalf",
+   "slug": "shurretta-metcalf",
+   "division": "women-bantamweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Kenia Enríquez",
+   "slug": "kenia-enriquez",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Eri Matsuda",
+   "slug": "eri-matsuda",
+   "division": "minimumweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Nanae Suzuki",
+   "slug": "nanae-suzuki",
+   "division": "minimumweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Katia Gutiérrez",
+   "slug": "katia-gutierrez",
+   "division": "women-flyweight",
+   "sex": "F"
+  },
+  {
+   "wiki": "Yves Ngabu",
+   "slug": "yves-ngabu",
+   "division": "cruiserweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Ahmed Elbiali",
+   "slug": "ahmed-elbiali",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Jermain Mackey",
+   "slug": "jermain-mackey",
+   "division": "light-heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Oleksandr Zakhozhyi",
+   "slug": "oleksandr-zakhozhyi",
+   "division": "heavyweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Osumanu Adama",
+   "slug": "osumanu-adama",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Joseph Agbeko",
+   "slug": "joseph-agbeko",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Apichet Petchmanee",
+   "slug": "apichet-petchmanee",
+   "division": "lightweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Mauricio Pastrana",
+   "slug": "mauricio-pastrana",
+   "division": "bantamweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Patrick Nielsen",
+   "slug": "patrick-nielsen",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Andrew Hernandez",
+   "slug": "andrew-hernandez",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Emanuele Blandamura",
+   "slug": "emanuele-blandamura",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Konstantin Ponomarev (boxer)",
+   "slug": "konstantin-ponomarev",
+   "division": "super-middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Dmitry Pirog",
+   "slug": "dmitry-pirog",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Hassan Mwakinyo",
+   "slug": "hassan-mwakinyo",
+   "division": "middleweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Anthony Fowler",
+   "slug": "anthony-fowler",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Philip Holiday",
+   "slug": "philip-holiday",
+   "division": "super-welterweight",
+   "sex": "M"
+  },
+  {
+   "wiki": "Khalid Rahilou",
+   "slug": "khalid-rahilou",
+   "division": "super-lightweight",
+   "sex": "M"
   }
  ],
  "rejected": [
+  "A. Joseph DeNucci",
   "Aaron Herrera (boxer)",
   "Aaron Wade",
   "Aarón Alameda",
   "Abel Cestac",
+  "Abraham Han",
   "Adailton de Jesus",
+  "Adam Etches",
   "Adam Kownacki",
   "Adilson Rodrigues",
   "Adolfo Viruet",
+  "Adolpho Washington",
+  "Adrian Granat",
   "Adrian Stone (boxer)",
   "Adrián Granados",
+  "Adrían Granados",
+  "Agustin Mauro Gauto",
   "Al Davis (boxer)",
   "Al Manfredo",
+  "Albert Finch",
   "Alberto Garza",
   "Alberto Guevara",
+  "Aleksandr Alekseyev (boxer)",
+  "Aleksy Kuziemski",
   "Alesia Graf",
   "Alex Buxton",
   "Alex Leapai",
   "Alexander Brand",
   "Alexander Dimitrenko",
   "Alexander Flores (boxer)",
+  "Alexander Gurov (boxer)",
   "Alexander Ustinov",
   "Alexei Papin",
   "Alexis Rocha",
+  "Alfonso López III",
   "Alfred Kotey",
+  "Alicia Napoleon",
+  "Allan Ranada",
+  "Allan Vester",
   "Almazbek Raiymkulov",
   "Alvin Lewis (boxer)",
+  "Anders Eklund (boxer)",
+  "Anderson Silva",
+  "Andoni Gago",
+  "Andreas Sidon",
+  "Andrey Sirotkin",
+  "Andrey Tsurkan",
   "Andriy Rudenko",
   "Andy Kolle",
   "Angel Robinson Garcia",
   "Anisha Basheel",
+  "Anthony Bonsante",
   "Anthony Hanshaw",
+  "Anthony Peterson",
+  "Anton Raadik",
   "Antonio Díaz (boxer)",
   "Antonio Hernández (boxer)",
   "Antonio Nieves",
   "Antonio Orozco (boxer)",
   "Antonio Pitalúa",
+  "Antonio Rivera",
   "Antwun Echols",
+  "Arash Usmanee",
   "Ardin Diale",
+  "Arely Muciño",
+  "Aristides Pérez",
   "Armand Savoie",
+  "Armando Muñíz",
   "Armando Robles",
   "Armando Torres",
+  "Art Hovhannisyan",
   "Art Sykes",
+  "Art Tucker",
   "Arthur Villanueva",
   "Arthur Williams (boxer)",
+  "Artur Akavov",
   "Artur Mann",
   "Arturo Morua",
+  "Artyom Simonyan",
   "Ashley Theophane",
+  "Ashton Sylve",
   "Aston Palicte",
+  "Augie Sanchez",
   "Azat Hovhannisyan",
+  "Baby Joe Gans",
+  "Bakhodur Usmonov",
+  "Barrington Francis",
   "Batyr Akhmedov",
+  "Belinda Laracuente",
+  "Ben Foord",
   "Ben Tackie",
+  "Ben Vaughan",
   "Benjamin Kelleher",
   "Bernardo Mercado",
   "Bert Lytell (boxer)",
   "Bill Brennan (boxer)",
+  "Billy Fox (boxer)",
   "Billy Graham (American boxer)",
   "Billy Joiner",
+  "Billy Lyell",
+  "Billy Walker (boxer)",
   "Blaise Yepmou",
   "Blake Caparello",
   "Bob Baker (boxer)",
@@ -4513,59 +6651,100 @@
   "Bob Pastor",
   "Bob Satterfield",
   "Bobby Pacho",
+  "Bobby Pacquiao",
   "Bobby Watts",
   "Bogdan Dinu",
+  "Bongani Mahlangu",
   "Boone Kirkman",
   "Boxing career of Muhammad Ali",
+  "Bradley Pryce",
+  "Bradley Skeete",
   "Branko Sobot",
+  "Brian Magee",
   "Brian Nielsen (boxer)",
   "Brian Vera",
+  "Bruce Woodcock (boxer)",
+  "Brunet Zamora",
   "Buddy Turman",
+  "Bunny Johnson",
+  "Calvin Brock",
   "Calvin Grove",
+  "Carl Baker (boxer)",
+  "Carl Davis (boxer)",
   "Carl E. Morris",
   "Carl Johanneson",
   "Carlos Adán Jerez",
+  "Carlos Bojorquez",
   "Carlos Gerena",
   "Carlos Góngora",
   "Carlos Herrera (boxer)",
+  "Carlos Molina (American boxer)",
+  "Carlos Negrón",
+  "Carlos Rios",
+  "Carlos de León",
   "Carson Jones",
   "Cedric Agnew",
+  "Cedric Boswell",
+  "Chantal Martínez",
   "Charles Adamu",
   "Charles Davis (boxer)",
   "Charles Hatley",
   "Charles Shufford",
   "Charley \"Devil\" Green",
+  "Charley Fusari",
+  "Charley Retzlaff",
   "Charley Riley",
   "Charley Weinert",
   "Charley Williams",
+  "Chauncy Welliver",
   "Chazz Witherspoon",
+  "Chevelle Hallback",
+  "Chisanda Mutti",
+  "Chloe Watson (boxer)",
   "Chris Avalos",
   "Chris Colbert",
   "Chris Eubank Jr.",
   "Christian Esquivel",
   "Chuck Davey",
   "Chuck Woods",
+  "Clarence Adams (boxer)",
   "Clarence Henry (boxer)",
+  "Claudio Marrero",
   "Cleiton Conceição",
+  "Cleotis Pendarvis",
   "Cliff Couser",
   "Clyde Gray",
+  "Cocoa Kid",
+  "Colin Kenna",
+  "Corey Sanders",
+  "Cornelius Lock",
   "Courtney Burton",
   "Craig Payne",
+  "Crawford Ashley",
   "Cristian Favela",
   "Curtis Sheppard",
   "Cyrille Delannoit",
   "César Bazán",
+  "César Canchila",
   "DaVarryl Williamson",
   "Dairo Esalas",
   "Dan Azeez",
   "Dan Flynn (boxer)",
+  "Dana Rosenblatt",
   "Danell Nicholson",
   "Danie Venter",
+  "Daniel Bispo",
+  "Daniel Brizuela (boxer)",
+  "Daniel Dawson",
+  "Daniel Sandoval (boxer)",
   "Danilo Cabrera",
   "Danny Dignum",
+  "Danny McAlinden",
   "Danny Perez Ramírez",
+  "Dante Jardón",
   "Darleys Pérez",
   "Darnell Boone",
+  "Darnell Wilson",
   "Darroll Wilson",
   "Darryl Tyson",
   "Dashon Johnson",
@@ -4574,18 +6753,29 @@
   "David Alonso López",
   "David Bey",
   "David Bostice",
+  "David Brophy (boxer)",
   "David Estrada (boxer)",
+  "David Izonritei",
   "David Kamau",
   "David Rodela",
   "David Saucedo",
+  "David Starie",
   "David Sánchez (boxer)",
+  "DeAndrey Abron",
+  "Deandre Latimore",
+  "Del Bryan",
   "Del Flanagan",
   "Delvin Rodríguez",
   "Demetrice King",
+  "Demetrius Hopkins",
   "Denis Bakhtov",
+  "Denis Douglin",
   "Denis Grachev (fighter)",
+  "Dennis Ceylan",
+  "Denton Vassell",
   "Derek Williams (boxer)",
   "Derric Rossy",
+  "Derrick Jefferson",
   "Derry Mathews",
   "Devin Vargas",
   "Dhafir Smith",
@@ -4593,76 +6783,146 @@
   "Diego Chaves (boxer)",
   "Diego Magdaleno",
   "Dierry Jean",
+  "Dillon Carew",
   "Dixon Flores",
   "Dmitry Chudinov",
   "Dmytro Kucher",
   "Domenico Ceccarelli",
+  "Dominic Boesel",
+  "Dominic Wade",
   "Dominick Guinn",
+  "Don McCorkindale",
   "Donny Lalonde",
+  "Donny McCrary",
   "Donovan Ruddock",
+  "Doug DeWitt",
   "Doug Demmings",
+  "Drake Thadzi",
+  "Dylan Bregeon",
   "Eaktwan BTU Ruaviking",
+  "Eckhard Dagge",
+  "Ed Donaldson",
   "Eddie Booker",
   "Eddie Cotton",
+  "Eddie Croft",
+  "Eddie Davis (boxer)",
+  "Eddie McGoorty",
   "Eden Sonsona",
+  "Edmund Gerber",
   "Edner Cherry",
   "Eduardo Hernández (boxer)",
   "Eduardo Lausse",
   "Edwin Viruet",
+  "Eithan James",
+  "Elia Carranza",
+  "Eliecer Castillo",
+  "Elijah Garcia (boxer)",
   "Elijah Tillery",
   "Eliseo Castillo",
+  "Elisha Obed",
+  "Ellsworth Webb",
+  "Elton Dharry",
   "Elvin Ayala",
+  "Emanuel López",
+  "Emmanuel Lucero",
   "Enrique Ornelas",
   "Eric Fields",
   "Eric Harding",
+  "Eric Mitchell (boxer)",
   "Erica Farias",
   "Erick Bone",
   "Erik Ruiz",
+  "Erik Skoglund (boxer)",
+  "Ernest Mateen",
+  "Ernest Peirce",
+  "Eromosele Albert",
+  "Esteban Bermudez",
+  "Eugene Hairston",
   "Eugene Hart",
   "Euri González",
+  "Evans Ashira",
+  "Evelyn Nazarena Bermúdez",
   "Ezequiel Maderna",
+  "Ezra Sellers",
+  "Fabio Turchi",
+  "Fabrice Aurieng",
   "Fahlan Sakkreerin Jr.",
   "Felipe Orucuta",
+  "Felipe Salguero",
   "Felix Flores",
+  "Fernand Delarge",
   "Fernando Guerrero (boxer)",
+  "Fernando Orlando Velárdez",
+  "Fidel Muñoz",
+  "Fitz Vanderpool",
+  "Florentino Fernández (boxer)",
   "Floyd Cummings",
+  "Francesco Grandelli",
   "Francesco Patera",
   "Francis Ngannou",
   "Francisco Figueroa (boxer)",
   "Francisco Fonseca (boxer)",
+  "Francisco Palacios (boxer)",
   "Francisco Sierra (boxer)",
   "Frank Androff",
+  "Frankie Archuleta",
   "Frankie Covelli",
+  "Fred Apostoli",
   "Fred Fulton",
+  "Fred Moore (boxer)",
+  "Freddie Cochrane",
+  "Freddie Mack",
   "Freddy Hernández",
   "Fres Oquendo",
+  "Friday Ahunanya",
   "Froilan Saludar",
   "Fulgencio Zúñiga",
+  "Gabriel Maestre",
   "Gairy St. Clair",
+  "Gamaliel Diaz",
+  "Garth Wood",
+  "Gary Buckland",
+  "Gary Cornish",
+  "Gary Lockett",
   "Gary Mason (boxer)",
   "Gary O'Sullivan",
   "Gary Sykes",
   "Gaspar Ortega",
+  "Gavin Gwynne",
   "Gavin McDonnell",
   "Gemma Ruegg",
   "Genesis Servania",
+  "Genisis Libranza",
+  "George Araujo",
   "George Arias (boxer)",
+  "George Benton",
   "George Blades (boxer)",
+  "George Chaplin (boxer)",
   "George Costner",
   "George Johnson (boxer)",
+  "George Kambosos Jr",
+  "George Knockout Brown",
   "Georgie Abrams",
+  "Geovana Peres",
   "Gerald Washington (boxer)",
   "Germán Meraz",
   "Gianluca Branco",
   "Giovanni Lorenzo (boxer)",
   "Giuseppe Lauri",
+  "Glen Kelly (boxer)",
+  "Glenwood Brown",
   "Golden Johnson",
+  "Gordon Wallace (boxer, born 1911)",
   "Grady Brewer",
   "Gregorio Peralta",
   "Grover Wiley",
+  "Grégory Tony",
   "Gunboat Smith",
+  "Gunnar Bärlund",
+  "Gusmyr Perdomo",
   "Gustavo Daniel Lemos",
   "Guts Ishimatsu",
+  "Hadillah Mohoumadi",
   "Hannah Rankin",
   "Hany Atiyo",
   "Harold Brazier",
@@ -4670,76 +6930,150 @@
   "Harold Weston (boxer)",
   "Harry Dublinsky",
   "Harry Haft",
+  "Harry Jeffra",
+  "Harry Joe Yorgey",
   "Harry Matthews (boxer)",
   "Harry Scarff",
+  "Harry Scott (boxer)",
+  "Hasan Al",
   "Hassan N'Dam N'Jikam",
+  "Heinz Neuhaus",
   "Helen Joseph (boxer)",
   "Henry Aurad",
   "Henry Brimm",
+  "Henry Bruseles",
   "Henry Hall (American boxer)",
+  "Henry Lundy",
+  "Henry Taylor (boxer)",
+  "Henry Wharton (boxer)",
+  "Herb Siler",
+  "Hercules Kyvelos",
   "Herman Ngoudjo",
   "Hironori Mishiro",
   "Hiroyuki Hisataka",
   "Holley Mims",
   "Howard King (boxer)",
+  "Hugo Centeno Jr.",
+  "Humberto Tapia",
   "Humberto Toledo",
+  "Hunter Sam",
+  "Héctor Camacho Jr.",
+  "Héctor López (boxer)",
   "Héctor Velázquez (boxer)",
   "Héctor Velázquez (boxing)",
+  "Ian Lewison",
   "Ihor Shevadzutskyi",
+  "Innocent Anyanwu",
+  "Inthanon Sithchamuang",
   "Irineu Beato Costa Junior",
+  "Irish Bob Murphy",
+  "Irving Berry",
+  "Isa Chaniev",
   "Isaac Lowe",
   "Isiah Thomas (boxer)",
   "Ismail Sillakh",
+  "István Bernáth",
   "Ivan Redkach",
   "Ivan Robinson",
   "Ivan Valle",
   "J'Leon Love",
+  "Jack Arnfield",
   "Jack Cullen (boxer)",
+  "Jack Kracken",
   "Jack Moran (boxer)",
   "Jack Renault",
   "Jack Wilson (boxer)",
   "Jackie Burke (boxer)",
+  "Jackie Davis (boxer)",
+  "Jackie Graves",
   "Jackie Wilson (boxer)",
   "Jackson Chauke",
   "Jackson Marinez",
+  "Jaidon Codrington",
   "Jaime Munguia",
   "Jake Rodríguez",
   "Jamal James",
+  "James Broad",
   "James Crayton",
   "James Kinchen",
+  "James Oyebola",
   "James Pritchard (boxer)",
   "James Shuler",
+  "James de la Rosa",
+  "Jamie Cox (boxer)",
+  "Jarrod Fletcher",
   "Jason Cunningham",
+  "Jason DeLisle",
+  "Jason Litzau",
   "Jason Quigley (boxer)",
+  "Jason Welborn",
   "Javier Fortuna",
+  "Javier Prieto (boxer)",
   "Jayson Vélez",
   "Jean Carlos Prada",
   "Jean-Claude Bouttier",
+  "Jean-Pierre Coopman",
+  "Jeff Lampkin",
   "Jeffrey Galero",
   "Jeo Santisima",
   "Jeremy Bates (boxer)",
+  "Jeremy Williams (boxer)",
+  "Jerome Coffee",
+  "Jerome Pampellone",
   "Jerry Belmontes",
   "Jerry Forrest",
+  "Jesse Burnett",
   "Jesse Feliciano",
   "Jesse Hart",
+  "Jessica Nery Plata",
   "Jesús Cuellar",
+  "Jesús Géles",
+  "Jesús Ruiz (boxer)",
   "Jesús Soto Karass",
+  "Jim Coffey",
+  "Jim Ellis (American football)",
+  "Jimmi Bredahl",
+  "Jimmy Doyle (boxer)",
+  "Jimmy Gardner (boxer)",
+  "Jimmy Kelly (boxer, born 1992)",
   "Jimmy Reeves",
+  "Jimmy Slattery",
   "Jimmy Thunder",
+  "Jing Xiang (boxer)",
   "Joe Baksi",
   "Joe Bygraves",
   "Joe Erskine (Welsh boxer)",
+  "Joe Hanks",
   "Joe Hughes (boxer)",
   "Joe Noynay",
+  "Joel Brunker",
   "Joey Abell",
   "Joey Archer",
+  "Joey Canoy",
+  "Joey Giambra (boxer)",
+  "Joey Hernandez",
+  "Joey Vegas",
+  "John Baldwin (boxer)",
+  "John Duddy",
+  "John Hedges (boxer)",
+  "John Jackson (Virgin Islands boxer)",
+  "John L. Gardner (boxer)",
   "John Lowey (boxer)",
   "John McDermott (heavyweight boxer)",
+  "John Simpson (boxer)",
+  "John Thompson (boxer)",
   "Johnny Bratton",
   "Johnny DuPlooy",
+  "Johnny Farr",
   "Johnny Greaves (boxer)",
+  "Johnny Greco",
+  "Johnny Halafihi",
   "Johnny Jadick",
+  "Johnny Paychek",
+  "Johnny Williams (boxer)",
+  "Johnny du Plooy",
   "Jonathan Oquendo",
+  "Jonathan Reid (boxer)",
   "Jonathan Taconing",
   "Jonathan Victor Barros",
   "Jono Carroll",
@@ -4747,31 +7081,54 @@
   "Jorge Cota",
   "Jorge Eliécer Julio",
   "Jorge Páez Jr.",
+  "Jorge Sclarandi",
   "Jorge Solís",
+  "Jorle Estrada",
   "Jose Luis Castillo",
+  "Jose Ribalta",
   "Josh Wale",
   "Joshua Franco",
   "Joshua Greer Jr.",
   "Josue Marquez",
   "José Alfredo Rodríguez",
+  "José Alfredo Zúñiga",
+  "José Celaya",
+  "José Charles",
   "José Cotto",
   "José Cuevas (boxer)",
+  "José Félix Jr.",
+  "José Luis Bueno",
   "José Ramírez (boxer)",
   "José Roman (boxer)",
+  "José Salgado",
   "José Santa Cruz (boxer)",
   "Jovanni Straffon",
   "Juan Alejo",
+  "Juan Camilo Novoa",
   "Juan Carlos Giménez Ferreyra",
   "Juan Carlos Ramírez",
+  "Juan Carlos Sánchez Jr.",
+  "Juan Hernández (boxer born 1987)",
   "Juan Laporte",
+  "Juan Martin Coggi",
+  "Juan Palacios (boxer)",
+  "Juan Polo Perez",
   "Juan Roldán",
+  "Juan Soberanes",
+  "Juanito Rubillar",
   "Julian Wheeler",
   "Julian Williams (boxer)",
+  "Julie Kogon",
   "Julio Ceja (boxer)",
+  "Julio César García",
   "Julio Gervacio",
+  "Julio Álamos",
+  "Julius Fogle",
   "Julius Long",
   "Junaid Bostan",
   "Junior Fa",
+  "Kabary Salem",
+  "Kaewfah Tor Buamas",
   "Kai Ishizawa",
   "Kaizer Mabuza",
   "Kamil Szeremeta",
@@ -4780,91 +7137,157 @@
   "Karim Mayfield",
   "Kaye Scott",
   "Keita Kurihara",
+  "Keith Tapia",
   "Kelson Pinto",
+  "Ken Overlin",
   "Kenichi Horikawa",
+  "Kerman Lejarraga",
   "Kertson Manswell",
+  "Kevin Bizier",
   "Kevin Finnegan",
   "Kevin McCauley",
   "Khoren Gevor",
   "Kid Moro",
+  "Kieron Conway",
   "Kimberly Connor",
+  "Kingsley Ibeh",
+  "Kingsley Ikeke",
   "Kirk Johnson",
+  "Kirkland Laing",
+  "Kirstie Bavington",
+  "Kirsty Hill",
+  "Koba Gogoladze",
+  "Kofi Jantuah",
   "Koki Eto",
   "Komgrich Nantapech",
   "Konstantin Airich",
   "Kristian Laight",
+  "Kudakwashe Chiwandire",
+  "LaMar Clark",
+  "Laatekwei Hammond",
   "Laddie Tonielli",
+  "Lajuan Simon",
+  "Lamont Pearson",
   "Lanardo Tyner",
   "Lance Whitaker",
+  "Larry Barnes (boxer)",
+  "Larry Boardman",
   "Larry Donald",
   "Larry LaCoursiere",
   "Lateef Kayode",
   "Laurent Dauthuille",
+  "Lawrence Tauasa",
   "Leavander Johnson",
   "Lee Purdy",
   "Lee Swaby",
+  "Leila Beaudoin",
+  "Lenin Arroyo",
   "Lenin Castillo",
+  "Lenny Mancini",
   "Lenroy Thomas",
+  "Leo Florian Hauck",
   "Leo Rodak",
   "Leonard Morrow",
   "Leroy Jones (boxer)",
   "Leslie Stewart",
+  "Lewis Ritson",
   "Liam Dillon",
   "Liam Williams (boxer)",
+  "Lindsay Garbatt",
   "Lionel Butler",
+  "Livio Minelli",
+  "Lolenga Mock",
+  "Lolita Muzeya",
   "Lou Del Valle",
   "Lou Nova",
+  "Loucif Hamani",
   "Louie Espinoza",
   "Louis Monaco",
+  "Luan Krasniqi",
   "Luciano Leonel Cuello",
   "Lucy Wildheart",
+  "Luigi Musina",
   "Luis Collazo",
   "Luis Ernesto José",
+  "Luis Grajeda",
+  "Luis Ramon Campas",
   "Luis Ramos Jr.",
   "Luis Ángel Firpo",
+  "Luke Blackledge",
   "Luke Campbell (boxer)",
+  "Luke Simpkin",
   "Lupe Aquino",
   "Luís Arias (boxer)",
   "Lyon Woodstock",
+  "László Bognár",
+  "Mahonri Montes",
   "Manuel Garnica (boxer)",
   "Manuel Pérez (boxer)",
+  "Manuel Quezada",
   "Manuel Ramos (boxer)",
   "Manuel Vargas (boxer)",
+  "Manuel Ávila",
+  "Marcel Braithwaite",
+  "Marcel Zeller",
   "Marcelino Nicolas Lopez",
   "Marcelo Nascimento",
   "Marcin Rekowski",
+  "Marco Angel Pérez",
   "Marco Antonio Peribán",
   "Marcos Geraldo",
+  "Marcus Thomas (boxer)",
+  "Maria Lindberg",
   "Maribel Ramírez",
+  "Mario Antonio Macias",
   "Mario Martínez (boxer)",
+  "Mario Rodriguez (boxer)",
   "Mario Veit",
   "Marion Wilson (boxer)",
   "Mark Anthony Geraldo",
   "Mark Flanagan (boxer)",
   "Mark Heffron",
+  "Mark de Mori",
   "Martin Joseph Ward",
+  "Martin Lindsay (boxer)",
   "Martin Mubiru",
   "Martin Murray (boxer)",
+  "Martin Rogan",
+  "Marty Jakubowski",
+  "Marvin Cordova Jr.",
   "Marvin Hagler",
   "Marvis Frazier",
   "Matt Korobov",
   "Matt Skelton",
   "Matt Vanda",
   "Matthew Hatton",
+  "Mauricio Martínez (boxer)",
+  "Max Alexander (boxer)",
   "Max Bursak",
+  "Maxim Dadashev",
   "Maxim Vlasov (boxer)",
   "McWilliams Arroyo",
+  "Mehdi Bouadla",
   "Melio Bettina",
+  "Melissa Hernandez",
+  "Melissa Hernández",
   "Melissa St. Vil",
   "Melvin Foster",
+  "Michael Farenas",
   "Michael Jennings (boxer)",
+  "Michael Simms (boxer)",
   "Michael Sprott",
   "Michael Stewart (boxer)",
   "Michael Wallisch",
+  "Michelle Preston",
   "Michi Munoz",
+  "Mick Leahy (boxer)",
+  "Midget Wolgast",
   "Miguel Acevedo",
   "Miguel Beltrán Jr.",
+  "Miguel Cartagena",
   "Miguel Román (boxer)",
+  "Miguel Ángel Castellini",
+  "Mikael Lawal",
   "Mike Alvarado",
   "Mike Arnaoutis",
   "Mike Belloise",
@@ -4873,18 +7296,36 @@
   "Mike Hunter (boxer)",
   "Mike Plania",
   "Mike Reed (boxer)",
+  "Mike Schutte (boxer)",
   "Mikkel LesPierre",
   "Mohamed Mimoune",
   "Moises Flores",
+  "Moisés Calleros",
+  "Montana Love",
+  "Monty Betham (boxer)",
+  "Morrie Sherman",
+  "Muhammad Abdullaev",
   "Nadjib Mohammedi",
   "Nagy Aguilera",
+  "Nailini Helu",
   "Nancy Franco",
   "Nedal Hussein",
+  "Neville Brown",
+  "Newfel Ouatah",
+  "Nguyễn Thị Thu Nhi",
+  "Nick Webb (boxer)",
+  "Nicky Cook",
+  "Nicola Hopewell",
   "Nicolai Firtha",
   "Nihito Arakawa",
+  "Nikodem Jeżewski",
   "Nikola Sjekloća",
+  "Nikolai Potapov",
   "Nilson Julio Tapia",
+  "Nina Hughes",
+  "Nino Valdes",
   "Niño Valdés",
+  "Noel \"Boy\" McCormick",
   "Nora Cardoza",
   "Norbelto Jimenez",
   "Norbert Dąbrowski",
@@ -4894,26 +7335,52 @@
   "Obed Sullivan",
   "Odlanier Solís",
   "Ohara Davies",
+  "Oisin Fagan",
   "Oktay Urkal",
+  "Oleg Platov",
+  "Oleksiy Mazikin",
   "Oliver Wright (boxer)",
+  "Omar Chávez",
+  "Omar Salado",
   "Omar Sheika",
+  "Ondřej Pála",
   "Orlando Cruz",
+  "Oscar León",
   "Oscar Meza",
+  "Oscar Negrete",
   "Otis Griffin",
+  "Otto von Porat",
+  "Owen Beck (boxer)",
+  "Owen Cooper (boxer)",
   "Pablo César Cano",
+  "Padraig McCrory",
+  "Paolo Vidoz",
   "Pat Cowdell",
+  "Patrick Hyland",
   "Patrick López",
+  "Patrick Mendy",
+  "Paul Briggs (boxer)",
   "Paul Butlin",
+  "Paul Fleming (boxer)",
   "Pedro Navarrete",
+  "Pelé Reid",
   "Petchbarngborn Kokietgym",
   "Pete Ranzany",
+  "Peter Buckley (boxer)",
   "Peter Manfredo Jr.",
+  "Petr Petrov (boxer)",
+  "Phil Edwards (boxer)",
   "Phil Jackson (boxer)",
   "Phil Terranova",
+  "Pierre Charles (boxer)",
   "Pierre Coetzer",
   "Prince Octopus Dzanie",
+  "Przemysław Saleta",
   "Quentin Breese",
+  "Quintin Romero Rojas",
   "Ra'eese Aleem",
+  "Radzhab Butaev",
+  "Rafael Concepción",
   "Rafael Limón",
   "Rafael Pineda (boxer)",
   "Rafael Rodriguez (boxer)",
@@ -4921,138 +7388,263 @@
   "Ralph Jones (boxer)",
   "Randy Neumann",
   "Randy Petalcorin",
+  "Raphael Butler",
   "Rau'shee Warren",
   "Ray Close",
   "Ray Lampkin",
   "Ray Oliveira",
+  "Raymond Joval",
+  "Raymond Ochieng",
+  "Raymundo Beltrán",
   "Raúl Pinzón",
   "Red Burman",
+  "Reece Mould",
+  "Reggie Ford (boxer)",
+  "Reggie Strickland",
+  "Reiya Abe",
   "Remigio Molina",
   "Rendall Munroe",
   "Rene Dacquel",
   "Renold Quinlan",
   "René Alvarado",
   "Rex Layne",
+  "Rey Loreto",
   "Reynante Jamili",
+  "Ricardo Dominguez",
+  "Ricardo Domínguez",
   "Ricardo Rafael Sandoval",
   "Richard Hall (boxer)",
+  "Richard Williams (boxer)",
+  "Richie Lemos",
   "Richie Mepranum",
   "Rick Thornberry",
+  "Ricky Parkey",
   "Ricky Quiles",
+  "Rico Hoye",
+  "Riku Kano",
+  "Rima Ayadi",
+  "River Wilson-Bent",
   "Ričards Bolotņiks",
   "Roamer Alexis Angulo",
   "Robbie Peden",
   "Robbie Sims",
   "Robert Allen (boxer)",
+  "Robert Daniels (boxer)",
   "Robert Frankel (boxer)",
   "Robert Villemain",
   "Roberto Bolonti",
+  "Roberto David Arrieta",
   "Roberto Ortiz (boxer)",
   "Rocky Juarez",
+  "Rocky Lockridge",
   "Rocky Sekorski",
+  "Rod Salka",
+  "Rodney Jones (boxer)",
   "Rodney Moore (boxer)",
   "Rodolfo Casanova",
   "Rodrigo Guerrero (boxer)",
   "Rogelio Castañeda Jr.",
+  "Roger Bernard",
+  "Roger Rouse",
+  "Rogério Lobo (boxer)",
+  "Rommel Asenjo",
   "Ron Guerrero",
   "Ron Richards (boxer)",
+  "Ronald Barrera",
   "Ronald Gavril",
+  "Ross Thompson (boxer)",
   "Ruben Castillo (boxer)",
   "Ruben Eduardo Acosta",
   "Ruben Villa",
   "Rubin Williams (boxer)",
+  "Rudie Lubbers",
+  "Ruslan Fayfer",
+  "Ryan Barrett",
+  "Ryan Doyle (boxer)",
   "Ryan Ford (fighter)",
+  "Ryan Martin (boxer)",
   "Rydell Booker",
   "Ryno Liebenberg",
+  "Ryuichi Funai",
+  "Rüdiger May",
   "Said Ouali",
   "Sal Bartolo",
   "Sam Bowen (boxer)",
+  "Sam Storey",
   "Samartlek Kokietgym",
+  "Samuel Antwi",
+  "Samuel Molina (boxer)",
   "Sana Hazuki",
   "Sandro Marcos",
   "Saoul Mamby",
+  "Sara Bailey (boxer)",
   "Saúl Román",
+  "Scott Belshaw",
+  "Scott Cardle",
   "Scott Frank (boxer)",
   "Scott Gammer",
+  "Scott Lawton (boxer)",
   "Scott LeDoux",
   "Scott Quigg",
+  "Sean Dodd",
+  "Sean Sullivan (boxer)",
   "Sebastián Luján",
   "Sefer Seferi",
   "Segundo Mercado",
+  "Sergei Kuzmin (boxer)",
   "Sergey Kovalev (boxer)",
   "Sergey Rabchenko",
+  "Sergey Tatevosyan",
+  "Sergio Thompson",
+  "Shakeel Phinn",
   "Shane Sutcliffe",
   "Shannan Taylor",
+  "Shawn Corbin",
+  "Shawn Cox",
   "Shorty Hogue",
+  "Siarhei Khamitski",
   "Silverio Ortiz",
+  "Simon Vallily",
   "Solly Krieger",
+  "Sonia Osorio (boxer)",
   "Sonny Boy West",
+  "Sonny Horne",
   "Speedy Dado",
+  "Stamp Kiatniwat",
+  "Stanley Poreda",
   "Stanyslav Kashtanov",
+  "Stephane Jamoye",
+  "Stephanie Jaramillo",
+  "Stephen Foster (boxer)",
+  "Steve Aczel",
+  "Steve Halaiko",
   "Steve Larrimore",
   "Steve Rolls",
+  "Stjepan Božić",
+  "Sugar Jackson",
+  "Sully Montgomery",
   "Syd Vanderpool",
+  "Sébastien Demers",
+  "Søren Søndergaard (boxer)",
   "Takeshi Inoue (boxer)",
   "Tamara Elisabet DeMarco",
   "Tami Mauriello",
+  "Taras Bidenko",
   "Tatsuya Fukuhara",
   "Taurus Sykes",
   "Ted Cheeseman",
   "Ted Lowry",
   "Teddy Davis",
   "Teddy Yarosz",
+  "Teiru Kinoshita",
+  "Terry McGroom",
   "Teófimo López",
   "Thabiso Mchunu",
+  "Thomas Damgaard",
+  "Thomas Ulrich",
+  "Thomas Williams Jr.",
+  "Tibo Monabesa",
   "Tiger Jones",
   "Tippy Larkin",
   "Togasilimai Letoa",
+  "Tom Bogs",
+  "Tom Dallas",
   "Tom Little (boxer)",
   "Tom McNeeley",
+  "Tom Schwarz",
+  "Tomas Barrientes",
+  "Tomasz Bonin",
   "Tommy Bell (boxer)",
   "Tommy McCarthy (boxer)",
+  "Tommy Paul (boxer)",
+  "Tomomi Takano",
   "Tomoya Tsuboi",
+  "Tony Booth (boxer)",
+  "Tony Dodson",
   "Tony Fulilangi",
+  "Tony Janiro",
+  "Tony Mundine (boxer)",
   "Tony Pep",
   "Tony Thornton",
+  "Tor Hamer",
   "Toto Landero",
+  "Travis Kauffman",
+  "Travis Walker",
   "Trish Vaka",
+  "Troy Waters",
+  "Tsubasa Koura",
+  "Tuffy Griffiths",
+  "Tunney Hunsaker",
   "Tureano Johnson",
+  "Tye Fields",
   "Tyler Denny",
+  "Tyron Woodley",
+  "Tyron Zeuge",
   "Tyrone Brunson (boxer)",
   "Tyrone Nurse",
+  "Tyrone Trice",
   "Vaughn Bean",
   "Verdell Smith",
   "Vern Escoe",
+  "Vernon Paris",
+  "Victor Bisbal",
   "Victor Claudio",
+  "Victor Vykhryst",
   "Victoria Cisneros",
+  "Vincenzo Nardiello",
+  "Vinnie Curto",
   "Vinny Maddalone",
   "Vinny Pazienza",
+  "Virginia Fuchs",
+  "Vissia Trovato",
   "Viviane Obenauf",
   "Wale Omotoso",
   "Walter Cartier",
   "Walter Estrada",
+  "Walter Matthysse",
+  "Walter Neusel",
+  "Wenfeng Ge",
+  "Wesley Mouzon",
+  "Wesley Ramey",
   "Wilf Greaves",
   "Wilfredo Rivera (boxer)",
+  "Will Rosinsky",
   "Willbeforce Shihepo",
   "Willi Besmanoff",
+  "William Abelyan",
+  "William Encarnación",
   "William Marquart",
   "Willie Monroe (boxer, born 1946)",
   "Willie Monroe Jr.",
   "Willie Nelson (boxer)",
   "Willy Wise",
+  "Wilson Alcorro",
   "Wilson Rodriguez",
+  "Wulan Tuolehazi",
   "Xavier Martinez (boxer)",
   "Yader Cardoza",
   "Yanqui Díaz",
+  "Yaqui Lopez",
+  "Yaroslav Zavorotnyi",
+  "Yodmongkol Vor Saengthep",
   "Yomar Álamo",
   "Yoshihiro Kamegai",
+  "Young Peter Jackson (boxer, born 1912)",
+  "Young Tommy",
   "Youri Kayembre Kalenga",
   "Youssef Dib",
+  "Youssouf Djibaba",
   "Yunieski Gonzalez",
+  "Yuriy Nuzhnenko",
+  "Yusaf Mack",
+  "Yuttapong Tongdee",
   "Yvan Mendy",
   "Yves Ulysse Jr.",
   "Yvon Durelle",
   "Zach Parker",
+  "Zolani Marali",
+  "Zoltán Béres",
+  "Zuri Lawrence",
   "Álvaro Robles (boxer)",
   "Ángel Chacón",
   "Ángel Hernández (boxer)",
