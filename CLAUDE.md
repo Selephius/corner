@@ -83,6 +83,8 @@ and do not run commands themselves.
   `import-wikipedia.mjs --notable`: 10+ bouts and a free photo, a world title or 1500+ monthly views; `rejected` remembers what
   was checked). Run it on GitHub: `gh workflow run fill-photos.yml -R Selephius/corner --ref claude/more-photos -f notable=true`
   (~5 h, stops in time and the next run carries on). Fighters with no Wikipedia article can't be added (bouts come from it).
+  Stopped by the owner at 1,659 fighters (Dec 2026, ~2,700 candidates left; each batch adds ~350 and new opponents). Run more only
+  when asked, and watch the Cloudflare file limit. Old-timers' Wikipedia tables are often partial (record < infobox): known, left as is.
 - Photos: `upgrade-photos.mjs` swaps small photos for 1200 px versions of the same Commons file (skips hand-cropped
   ones); `fill-photos.mjs` also tries other-language Wikipedias and the fighter's Commons category.
 - Hand-picked photos: `scripts/photo-candidates.mjs "Name" …` lists Commons + Openverse files (prefix `~` for a loose
@@ -111,7 +113,13 @@ and do not run commands themselves.
 - Flags: `flag(code)` in `ui.tsx`; withdrawn codes (DD, CS, YU, SU, …) are mapped to today's countries.
 - Fight locations: `place(text, locale)` in `src/lib/places.ts` translates countries, US states and big cities.
 - Upcoming fights: `scripts/import-upcoming.mjs` (ESPN) → `src/lib/upcoming.ts`; `HidePast` hides past cards
-  in the browser so the static page stays correct between rebuilds.
+  in the browser so the static page stays correct between rebuilds. The page is a date timeline (`views/Upcoming.tsx`,
+  `DaysUntil` counts days in the browser) with an overview list on wide screens.
+- Profile record (`RecordTable.tsx`): five-year periods (newest open) over 15 bouts, filters wins / losses / title fights.
+  Rankings table (`RankingsTable.tsx`): top 5 large, 15 shown then "places 16–25", filters behind a button on phones.
+- Site check that worked (Dec 2026): scan every `out/**/index.html` for internal hrefs without a file, then Playwright over
+  the main pages × 4 languages × 320/375/768/1280 (overflow, JS errors, 4xx, images without alt, one h1). An overflow whose
+  element rect looks fine is text wider than its box: look for `scrollWidth > clientWidth` (long German words).
 - World titles = `WORLD_TITLE` minus `SECONDARY` in `data.ts`; a new regional belt name ("WBO Global", "WBA Fedelatin") goes
   into `SECONDARY`, else it counts as a world title (rating stakes, "world title fights" reason). Bout divisions come from
   `divisionInText()` in the importer (hyphens normalised).
@@ -162,5 +170,5 @@ and do not run commands themselves.
   press and agency photos are not free; neither are "royalty-free" stock sites: Shutterstock, Getty, Dreamstime, Magnific).
   Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
 - Not built yet: Google sign-in (the owner must create a Google OAuth client and enable it in Supabase → Auth → Providers),
-  custom SMTP, picking the method (KO / points) as well as the winner, an inactivity penalty in the rankings (offered, not
-  decided), more languages (Spanish is the next one with the most boxing fans).
+  custom SMTP, picking the method (KO / points) as well as the winner, a rating decay for long layoffs (rankings hide comebacks
+  instead), more languages (Spanish is the next one with the most boxing fans).
