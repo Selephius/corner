@@ -89,7 +89,8 @@ export function FightLine({ b, locale, big = false, flush = false, date }: { b: 
         </div>
       )}
       {pickLine}
-      {date && big && fa && fb && <PickBar fightKey={fightKey(date, b.a.name, b.b.name)} a={fa.name} b={fb.name} />}
+      {/* one tracked fighter is enough: the result is read later from that fighter's bouts */}
+      {date && big && (fa || fb) && <PickBar fightKey={fightKey(date, b.a.name, b.b.name)} a={fa?.name ?? b.a.name} b={fb?.name ?? b.b.name} />}
     </div>
   );
 }

@@ -160,7 +160,8 @@ and do not run commands themselves.
   Code: `src/lib/supabase.ts` (library loaded lazily: anonymous visitors never download it), `src/components/Account.tsx`
   (provider, header initial, `WatchButton`, `PickBar`), `/account` = `views/MyList.tsx` + `MyListView.tsx` (pick status
   Čeká/Trefeno/Vedle from the static bout data, matched by date ±2 days and surnames; next fight of followed fighters;
-  nickname settings; JSON export; delete asks twice); `TipsterBoard.tsx` under the upcoming fights.
+  nickname settings; JSON export; delete asks twice); `TipsterBoard.tsx` under the upcoming fights. Fan picks need only one
+  fighter with a profile (e.g. Serrano vs Falzon): the result is read from that fighter's bouts (`pickResults.ts`).
   To check signed-in pages with Playwright, put a fake session in localStorage (`sb-jsfjaccjqpzqjnguckbz-auth-token`,
   `expires_at` far ahead) and answer every `supabase.co` request with `page.route` — never use a real account.
   Auth redirect URLs must be allowed in Supabase → Authentication → URL Configuration (workers.dev, github.io/corner, previews).
