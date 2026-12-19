@@ -7,6 +7,8 @@ import { Belts, Card, flag } from "@/components/ui";
 import { WEIGHT_CLASSES, getBeltHolders, getRankings, rankingKeys } from "@/lib/data";
 import { toRows } from "@/lib/rows";
 import { alternates, fmt, i18n, type Locale } from "@/i18n";
+import { LOCALE_META } from "@/i18n/config";
+import { ShareButton } from "@/components/ShareButton";
 
 const KEYS = rankingKeys();
 
@@ -14,7 +16,19 @@ export const rankingsParams = () => KEYS.map((division) => ({ division }));
 
 export function rankingsMeta(locale: Locale, division: string): Metadata {
   const { t, div } = i18n(locale);
-  return { title: fmt(t.rankings.metaTitle, { div: div(division) }), alternates: alternates(locale, `/rankings/${division}/`) };
+  const title = fmt(t.rankings.metaTitle, { div: div(division) });
+  const top = KEYS.includes(division) ? getRankings(division, 5).map((r) => `${r.rank}. ${r.fighter.name}`).join(", ") : "";
+  const description = fmt(t.rankings.metaDesc, { list: top });
+  const alt = alternates(locale, `/rankings/${division}/`);
+  // share card with the top five, one per division for all languages
+  const image = { url: `/og/rankings/${division}.png`, width: 1200, height: 630, alt: title };
+  return {
+    title,
+    description,
+    alternates: alt,
+    openGraph: { siteName: "CORNER.", type: "website", url: alt.canonical, locale: LOCALE_META[locale].intl.replace("-", "_"), title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: title }] },
+  };
 }
 
 export default function Rankings({ locale, division }: { locale: Locale; division: string }) {
@@ -74,7 +88,10 @@ export default function Rankings({ locale, division }: { locale: Locale; divisio
         </ul>
       </aside>
       <div className="min-w-0">
-        <h1 className="font-display text-4xl uppercase sm:text-5xl">{div(division)}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h1 className="font-display text-4xl uppercase sm:text-5xl">{div(division)}</h1>
+          <ShareButton title={fmt(t.rankings.metaTitle, { div: div(division) })} />
+        </div>
         <p className="mt-1 text-sm text-mute">
           {w?.limitLb ? `${fmt(t.rankings.limit, { lb: w.limitLb, kg })} · ` : ""}
           {fmt(t.rankings.sub, { n: rows.length })}

@@ -81,6 +81,7 @@ const pl: Messages = {
     legends: "Legendy",
   },
   rankings: {
+    metaDesc: "Najlepsi bokserzy według rankingu: {list}.",
     beltHolders: "Mistrzowie świata",
     men: "Mężczyźni",
     women: "Kobiety",
@@ -332,6 +333,9 @@ const pl: Messages = {
     error: "Nie udało się wysłać linku. Sprawdź adres i spróbuj za minutę.",
     close: "Zamknij",
     privacyNote: "E-mail służy tylko do logowania. Zobacz Prywatność.",
+    google: "Kontynuuj z Google",
+    orEmail: "lub e-mailem",
+    googleError: "Logowanie przez Google jest teraz niedostępne. Użyj linku e-mailem.",
     follow: "Obserwuj",
     unfollow: "Przestań obserwować",
     following: "Obserwujesz",
@@ -413,7 +417,7 @@ const pl: Messages = {
         { h: "Statystyki odwiedzin", p: "Odwiedziny liczymy za pomocą **Cloudflare Web Analytics**. Działa bez plików cookie, nie tworzy Twojego profilu i nie śledzi Cię na innych stronach. Widzimy tylko sumy, np. ile osób otworzyło stronę i z jakiego kraju." },
         { h: "Hosting", p: "Strona działa na **GitHub Pages** i **Cloudflare**. Jak każdy serwer WWW przetwarzają one dane techniczne, np. adres IP i typ przeglądarki, aby dostarczyć stronę i chronić ją przed atakami. Obowiązują ich własne zasady prywatności." },
         { h: "Zapisane w przeglądarce", p: "Przeglądarka zapamiętuje tylko wybrany język (w pamięci lokalnej), aby strona następnym razem otworzyła się w nim. Nie jest nigdzie wysyłany; usuniesz go, czyszcząc dane strony." },
-        { h: "Dobrowolne konto", p: "Po zalogowaniu zapisujemy Twój **adres e-mail**, obserwowanych bokserów, Twoje typy walk i propozycje, które wyślesz (z linkiem do źródła). Używamy ich tylko do pokazania Twojej listy i zliczenia głosów kibiców (sumy są publiczne, kto głosował — nie). Dane przechowuje **Supabase** (serwery w UE). Logowanie działa przez link wysłany e-mailem; przeglądarka zapamiętuje potem sesję w pamięci lokalnej. Konto i wszystko, co w nim zapisano, możesz w każdej chwili usunąć na stronie „Moja lista”. Dane przechowujemy, dopóki nie usuniesz konta; usunięcie kasuje je od razu. Jeśli wybierzesz pseudonim i włączysz ranking typujących, publiczny jest pseudonim i liczba trafionych typów." },
+        { h: "Dobrowolne konto", p: "Po zalogowaniu zapisujemy Twój **adres e-mail**, obserwowanych bokserów, Twoje typy walk i propozycje, które wyślesz (z linkiem do źródła). Używamy ich tylko do pokazania Twojej listy i zliczenia głosów kibiców (sumy są publiczne, kto głosował — nie). Dane przechowuje **Supabase** (serwery w UE). Logowanie działa przez link wysłany e-mailem lub kontem Google (Google przekazuje nam wtedy tylko e-mail, imię i zdjęcie profilowe; hasła do Google nigdy nie widzimy); przeglądarka zapamiętuje potem sesję w pamięci lokalnej. Konto i wszystko, co w nim zapisano, możesz w każdej chwili usunąć na stronie „Moja lista”. Dane przechowujemy, dopóki nie usuniesz konta; usunięcie kasuje je od razu. Jeśli wybierzesz pseudonim i włączysz ranking typujących, publiczny jest pseudonim i liczba trafionych typów." },
         { h: "Linki do innych stron", p: "Profile bokserów prowadzą do Wikipedii, Wikimedia Commons i nadawców. Po ich otwarciu obowiązują ich własne zasady." },
         { h: "Twoje prawa", p: "Nie przechowujemy danych osobowych odwiedzających, którzy się nie logują, więc nie ma czego wyszukać, poprawić ani usunąć. Jeśli masz konto, na stronie „Moja lista” możesz pobrać wszystkie jego dane albo sam je usunąć. Pytania prosimy kierować przez stronę Kontakt." },
       ],
@@ -473,6 +477,8 @@ const pl: Messages = {
     test: "Każdą zasadę i liczbę sprawdziliśmy na dawnych walkach. Dla każdej walki dwóch zawodników z CORNER. prognoza powstaje tylko z tego, co było wiadomo przed nią. Przy obecnych ustawieniach faworyt wygrał {acc} % z {n} takich walk (przed zmianą w grudniu 2026 było to 63 %), a gdy model mówi 75 %, faworyt wygrywa mniej więcej trzy razy na cztery. Pomysły, które nie poprawiły prognoz, pominęliśmy.",
   },
   notFound: { title: "Liczony do dziesięciu", text: "Ta strona nie istnieje.", back: "← Wróć do narożnika" },
+  share: { button: "Udostępnij", copied: "Link skopiowany" },
+  fight: { metaTitle: "{a} vs {b}: prognoza", metaDesc: "Kto wygra według rankingu CORNER.: {a} {pa}, {b} {pb}. Jak skończy się walka i dlaczego.", sub: "Prognoza walki według rankingu" },
 };
 
 export default pl;

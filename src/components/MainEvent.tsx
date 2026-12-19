@@ -55,7 +55,7 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
           <span>{stakes(b, locale)}</span>
         </p>
         {b.a.fighter && b.b.fighter && (
-          <Link href={href(`/compare?a=${b.a.fighter.slug}&b=${b.b.fighter.slug}`)} className="text-sm font-semibold underline decoration-line underline-offset-4 hover:decoration-canvas">
+          <Link href={href(`/fight/${b.a.fighter.slug}-vs-${b.b.fighter.slug}/`)} className="text-sm font-semibold underline decoration-line underline-offset-4 hover:decoration-canvas">
             {t.home.compareThem}
           </Link>
         )}

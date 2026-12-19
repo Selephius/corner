@@ -81,6 +81,7 @@ const de: Messages = {
     legends: "Legenden",
   },
   rankings: {
+    metaDesc: "Die besten Boxer nach Rating: {list}.",
     beltHolders: "Weltmeister",
     men: "Männer",
     women: "Frauen",
@@ -332,6 +333,9 @@ const de: Messages = {
     error: "Der Link konnte nicht gesendet werden. Prüfe die Adresse und versuche es in einer Minute erneut.",
     close: "Schließen",
     privacyNote: "Die E-Mail nutzen wir nur zur Anmeldung. Siehe Datenschutz.",
+    google: "Weiter mit Google",
+    orEmail: "oder per E-Mail",
+    googleError: "Die Anmeldung mit Google ist gerade nicht möglich. Nutze den Link per E-Mail.",
     follow: "Folgen",
     unfollow: "Entfolgen",
     following: "Du folgst",
@@ -413,7 +417,7 @@ const de: Messages = {
         { h: "Besucherstatistik", p: "Besuche zählen wir mit **Cloudflare Web Analytics**. Es arbeitet ohne Cookies, erstellt kein Profil von dir und verfolgt dich nicht auf anderen Websites. Wir sehen nur Summen, etwa wie viele Menschen eine Seite geöffnet haben und aus welchem Land." },
         { h: "Hosting", p: "Die Seite läuft auf **GitHub Pages** und **Cloudflare**. Wie jeder Webserver verarbeiten sie technische Daten wie IP-Adresse und Browsertyp, um die Seite auszuliefern und vor Angriffen zu schützen. Dafür gelten ihre eigenen Datenschutzrichtlinien." },
         { h: "In deinem Browser gespeichert", p: "Dein Browser merkt sich nur die gewählte Sprache (im lokalen Speicher), damit die Seite beim nächsten Mal darin öffnet. Sie verlässt dein Gerät nie; du löschst sie, indem du die Website-Daten löschst." },
-        { h: "Freiwilliges Konto", p: "Wenn du dich anmeldest, speichern wir deine **E-Mail-Adresse**, die Boxer, denen du folgst, deine Kampftipps und die Vorschläge, die du sendest (mit dem Link zur Quelle). Wir nutzen sie nur, um dir deine Liste zu zeigen und die Stimmen der Fans zusammenzuzählen (die Summen sind öffentlich, wer abgestimmt hat nicht). Die Daten liegen bei **Supabase** (Server in der EU). Die Anmeldung läuft über einen Link per E-Mail; dein Browser merkt sich die Sitzung dann im lokalen Speicher. Du kannst dein Konto samt allem Gespeicherten jederzeit auf der Seite „Meine Liste“ löschen. Wir speichern die Daten, bis du das Konto löschst; das Löschen entfernt sie sofort. Wenn du einen Spitznamen wählst und die Tipp-Rangliste einschaltest, sind der Spitzname und deine Trefferzahl öffentlich." },
+        { h: "Freiwilliges Konto", p: "Wenn du dich anmeldest, speichern wir deine **E-Mail-Adresse**, die Boxer, denen du folgst, deine Kampftipps und die Vorschläge, die du sendest (mit dem Link zur Quelle). Wir nutzen sie nur, um dir deine Liste zu zeigen und die Stimmen der Fans zusammenzuzählen (die Summen sind öffentlich, wer abgestimmt hat nicht). Die Daten liegen bei **Supabase** (Server in der EU). Die Anmeldung läuft über einen Link per E-Mail oder ein Google-Konto (Google gibt uns dann nur E-Mail, Namen und Profilbild weiter; dein Google-Passwort sehen wir nie); dein Browser merkt sich die Sitzung dann im lokalen Speicher. Du kannst dein Konto samt allem Gespeicherten jederzeit auf der Seite „Meine Liste“ löschen. Wir speichern die Daten, bis du das Konto löschst; das Löschen entfernt sie sofort. Wenn du einen Spitznamen wählst und die Tipp-Rangliste einschaltest, sind der Spitzname und deine Trefferzahl öffentlich." },
         { h: "Links zu anderen Seiten", p: "Boxerprofile verlinken auf Wikipedia, Wikimedia Commons und Sender. Dort gelten deren eigene Regeln." },
         { h: "Deine Rechte", p: "Von Besuchern, die sich nicht anmelden, speichern wir keine personenbezogenen Daten, es gibt also nichts nachzuschlagen, zu berichtigen oder zu löschen. Wenn du ein Konto hast, kannst du auf der Seite „Meine Liste“ alle seine Daten herunterladen oder es selbst löschen. Bei anderen Fragen schreib uns über die Kontaktseite." },
       ],
@@ -473,6 +477,8 @@ const de: Messages = {
     test: "Jede Regel und jede Zahl wurde an vergangenen Kämpfen getestet. Für jeden Kampf zweier CORNER.-Boxer entsteht die Prognose nur aus dem, was vorher bekannt war. Mit den heutigen Einstellungen gewann der Favorit {acc} % von {n} solchen Kämpfen (vor der Änderung im Dezember 2026 waren es 63 %), und wenn das Modell 75 % sagt, gewinnt der Favorit etwa dreimal von vier. Ideen, die die Prognosen nicht verbessert haben, haben wir weggelassen.",
   },
   notFound: { title: "Ausgezählt", text: "Diese Seite existiert nicht.", back: "← Zurück in die Ecke" },
+  share: { button: "Teilen", copied: "Link kopiert" },
+  fight: { metaTitle: "{a} vs {b}: Prognose", metaDesc: "Wer gewinnt laut CORNER.-Rating: {a} {pa}, {b} {pb}. Wie der Kampf endet und warum.", sub: "Kampfprognose aus dem Rating" },
 };
 
 export default de;

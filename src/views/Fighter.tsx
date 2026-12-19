@@ -27,6 +27,7 @@ import { getUpcoming } from "@/lib/upcoming";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { WatchButton } from "@/components/Account";
 import { SuggestButton } from "@/components/Suggest";
+import { ShareButton } from "@/components/ShareButton";
 import { place } from "@/lib/places";
 import { HidePast } from "@/components/HidePast";
 
@@ -267,7 +268,7 @@ export default function Fighter({
               {f.name}
             </h1>
             {f.nick && <div className="mt-1 text-lg text-mute">“{f.nick}”</div>}
-            <div className="mt-3 flex flex-wrap gap-2"><WatchButton slug={f.slug} /><SuggestButton slug={f.slug} name={f.name} hasPhoto={!!f.image} /></div>
+            <div className="mt-3 flex flex-wrap gap-2"><WatchButton slug={f.slug} /><ShareButton title={f.name} /><SuggestButton slug={f.slug} name={f.name} hasPhoto={!!f.image} /></div>
             {f.description && locale === "en" && (
               <div className="mt-1 text-sm text-mute">{f.description}</div>
             )}
