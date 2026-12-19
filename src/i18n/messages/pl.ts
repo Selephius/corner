@@ -149,11 +149,12 @@ const pl: Messages = {
     titlesWon: "Zdobyte tytuły · {n}",
     story: "Historia",
     storyLang: "Historia pochodzi na razie z angielskiej Wikipedii.",
+    storyEnglish: "Pełna historia z angielskiej Wikipedii (po angielsku)",
     source: "Źródło ↗",
     proRecord: { one: "Rekord zawodowy · {n} walka", few: "Rekord zawodowy · {n} walki", many: "Rekord zawodowy · {n} walk", other: "Rekord zawodowy · {n} walki" },
     auto: {
       record: "{name} ma zawodowy rekord {w}-{l}-{d} (wygrane przez KO: {ko}), liczba walk: {n}, w latach {from}–{to}.",
-      titles: "Liczba dużych tytułów zdobytych w karierze: {n}.",
+      titles: "Liczba dużych tytułów zdobytych w karierze: {n} ({years}).",
       best: "Według ratingu CORNER. najcenniejsze zwycięstwo to walka z {opp} ({method}, {date}), który miał wtedy rating {rating}.",
       last: "Ostatnia odnotowana walka: {opp}, {date} – {result}.",
       rating: "Najwyższy rating CORNER. wyniósł {peak} w roku {year}; obecny rating to {rating}.",

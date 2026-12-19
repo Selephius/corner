@@ -149,11 +149,12 @@ const de: Messages = {
     titlesWon: "Gewonnene Titel · {n}",
     story: "Geschichte",
     storyLang: "Die Geschichte stammt vorerst aus der englischen Wikipedia.",
+    storyEnglish: "Ganze Geschichte aus der englischen Wikipedia (Englisch)",
     source: "Quelle ↗",
     proRecord: { one: "Profibilanz · {n} Kampf", other: "Profibilanz · {n} Kämpfe" },
     auto: {
       record: "{name} hat eine Profibilanz von {w}-{l}-{d} ({ko} K.-o.-Siege) aus {n} Kämpfen zwischen {from} und {to}.",
-      titles: "Große Titel in der Karriere: {n}.",
+      titles: "Große Titel in der Karriere: {n} ({years}).",
       best: "Nach CORNER.-Rating war der wertvollste Sieg der gegen {opp} ({method}, {date}), der damals ein Rating von {rating} hatte.",
       last: "Der letzte erfasste Kampf: gegen {opp} am {date} – {result}.",
       rating: "Das höchste CORNER.-Rating lag bei {peak} im Jahr {year}; aktuell liegt es bei {rating}.",

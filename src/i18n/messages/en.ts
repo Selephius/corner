@@ -149,11 +149,12 @@ const en = {
     titlesWon: "Titles won · {n}",
     story: "Story",
     storyLang: "",
+    storyEnglish: "Full story from English Wikipedia",
     source: "Source ↗",
     proRecord: { one: "Professional record · {n} fight", other: "Professional record · {n} fights" } as Record<string, string>,
     auto: {
       record: "{name} has a professional record of {w}-{l}-{d} ({ko} wins by knockout) from {n} bouts, fought between {from} and {to}.",
-      titles: "Major titles won during the career: {n}.",
+      titles: "Major titles won during the career: {n} ({years}).",
       best: "By CORNER. rating, the biggest win came against {opp} ({method}, {date}), who was rated {rating} at the time.",
       last: "The most recent bout on record was against {opp} on {date}: {result}.",
       rating: "The CORNER. rating peaked at {peak} in {year}; the current rating is {rating}.",

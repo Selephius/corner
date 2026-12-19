@@ -149,11 +149,12 @@ const cs: Messages = {
     titlesWon: "Získané tituly · {n}",
     story: "Příběh",
     storyLang: "Příběh je zatím z anglické Wikipedie.",
+    storyEnglish: "Celý příběh z anglické Wikipedie (anglicky)",
     source: "Zdroj ↗",
     proRecord: { one: "Profesionální bilance · {n} zápas", few: "Profesionální bilance · {n} zápasy", many: "Profesionální bilance · {n} zápasu", other: "Profesionální bilance · {n} zápasů" },
     auto: {
       record: "{name} má profesionální bilanci {w}-{l}-{d} (výhry KO: {ko}), počet zápasů: {n}, v letech {from}–{to}.",
-      titles: "Počet velkých titulů získaných během kariéry: {n}.",
+      titles: "Počet velkých titulů získaných během kariéry: {n} ({years}).",
       best: "Podle ratingu CORNER. přišla nejcennější výhra proti boxerovi {opp} ({method}, {date}), který měl v té době rating {rating}.",
       last: "Poslední zaznamenaný zápas: {opp}, {date} – {result}.",
       rating: "Nejvyšší rating CORNER. dosáhl {peak} v roce {year}; aktuální rating je {rating}.",

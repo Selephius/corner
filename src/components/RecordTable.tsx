@@ -73,9 +73,9 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
   const row = (b: RecordRow) => (
     <tr key={no.get(b)} className={`border-t border-line ${b.r === "L" ? "bg-loss/[0.06]" : ""}`}>
       {/* a gold edge marks world title fights, so they stand out while scanning */}
-      <td className={`px-4 py-2.5 text-mute tabular ${b.t ? "shadow-[inset_3px_0_0_var(--color-gold)]" : ""}`}>{no.get(b)}</td>
-      <td className="px-4 py-2.5"><FormDots form={[b.r]} /></td>
-      <td className="whitespace-nowrap px-4 py-2.5">
+      <td className={`py-2.5 pl-4 pr-1 text-mute tabular sm:px-4 ${b.t ? "shadow-[inset_3px_0_0_var(--color-gold)]" : ""}`}>{no.get(b)}</td>
+      <td className="px-1 py-2.5 sm:px-4"><FormDots form={[b.r]} /></td>
+      <td className="px-2 py-2.5 sm:whitespace-nowrap sm:px-4">
         {b.o ? (
           <Link href={href(`/fighters/${b.o}`)} className="font-semibold hover:text-blood">{b.on}</Link>
         ) : b.ow ? (
@@ -85,21 +85,26 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
         ) : (
           b.on
         )}
+        {/* phones: date and place under the name instead of extra columns that would scroll sideways */}
+        <div className="mt-0.5 text-xs text-mute sm:hidden">
+          {date(b.d)}
+          {b.l && <> · {b.c && <span className="mr-1">{flag(b.c)}</span>}{b.l}</>}
+        </div>
       </td>
-      <td className="whitespace-nowrap px-4 py-2.5 tabular">
+      <td className="whitespace-nowrap px-2 py-2.5 tabular sm:px-4">
         {b.m === "Draw" ? t.common.draw : methodLabel(b.m, b.rd)}
         {b.rs && <span className="text-mute"> ({b.rs})</span>}
       </td>
-      <td className="whitespace-nowrap px-4 py-2.5 text-mute">{date(b.d)}</td>
-      <td className="min-w-48 px-4 py-2.5 text-mute">
+      <td className="hidden whitespace-nowrap px-4 py-2.5 text-mute sm:table-cell">{date(b.d)}</td>
+      <td className="hidden min-w-48 px-4 py-2.5 text-mute sm:table-cell">
         {b.c && <span className="mr-1">{flag(b.c)}</span>}
         {b.l}
       </td>
-      <td className="min-w-56 px-4 py-2.5 text-xs text-mute">
+      <td className="hidden min-w-56 px-4 py-2.5 text-xs text-mute sm:table-cell">
         {b.t && <span className="mr-1 text-gold">★</span>}
         {b.x}
       </td>
-      <td className={`px-4 py-2.5 font-semibold tabular ${b.dl > 0.5 ? "text-win" : b.dl < -0.5 ? "text-loss" : "text-mute"}`}>
+      <td className={`hidden px-4 py-2.5 font-semibold tabular sm:table-cell ${b.dl > 0.5 ? "text-win" : b.dl < -0.5 ? "text-loss" : "text-mute"}`}>
         {b.dl > 0 ? "+" : ""}
         {Math.round(b.dl)}
       </td>
@@ -133,8 +138,11 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
         <table className="w-full text-left text-sm">
           <thead className="text-xs text-mute">
             <tr>
-              {[c.no, c.result, c.opponent, c.method, c.date, c.location, c.notes, c.delta].map((x) => (
-                <th key={x} className="whitespace-nowrap px-4 py-3 font-semibold">{x}</th>
+              {[c.no, c.result, c.opponent, c.method, c.date, c.location, c.notes, c.delta].map((x, i) => (
+                <th key={x} className={`whitespace-nowrap py-3 font-semibold ${i > 3 ? "hidden px-4 sm:table-cell" : i < 2 ? "pl-4 pr-1 sm:px-4" : "px-2 sm:px-4"}`}>
+                  {i === 1 ? <span className="sm:hidden" /> : null}
+                  {i === 1 ? <span className="hidden sm:inline">{x}</span> : x}
+                </th>
               ))}
             </tr>
           </thead>

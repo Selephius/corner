@@ -136,6 +136,9 @@ and do not run commands themselves.
   (Fontsource woff, OFL) in `lib/og.ts` + `lib/og-fonts/`. Satori ignores `inset`: give overlays top/left/width/height.
   A fight page vanishes after the bout; `FightFallback` on the 404 page sends old links to `/compare/?a=&b=`.
   `ShareButton` (phone share sheet, else copies the link) sits on profiles, rankings, compare and fight pages.
+- Profile story: a story in the page's language (`stories.json`, local Wikipedia) shows as is; otherwise the profile leads with
+  the summary from our own data (`t.fighter.auto`) and puts the English Wikipedia text behind a toggle. Record table on phones:
+  4 columns, date and place under the opponent's name (no sideways scrolling).
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
 - European elite titles (EBU, British, Commonwealth only): `scripts/import-regional.mjs` → `src/data/regional.json`
   (EBU and Commonwealth from the official sites boxebu.com / commbc.com, Wikipedia as fallback and for article links; British from Wikipedia),
