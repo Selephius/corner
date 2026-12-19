@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CompareView, type Suggestion } from "@/components/CompareView";
 import { getDreamFights, getFighters, getModelAccuracy, type Fighter } from "@/lib/data";
 import { getUpcoming } from "@/lib/upcoming";
+import { getFightPages } from "@/lib/fights";
 import { place } from "@/lib/places";
 import { alternates, i18n, type Locale } from "@/i18n";
 
@@ -26,7 +27,7 @@ export default function Compare({ locale }: { locale: Locale }) {
     .map((d) => ({ a: side(d.a), b: side(d.b), note: d.divisions.map(div).join(" / ") }));
   return (
     <Suspense>
-      <CompareView options={options} upcoming={upcoming} wanted={wanted} accuracy={getModelAccuracy()} />
+      <CompareView options={options} upcoming={upcoming} wanted={wanted} accuracy={getModelAccuracy()} pages={getFightPages().map((p) => p.key)} />
     </Suspense>
   );
 }

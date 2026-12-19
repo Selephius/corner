@@ -13,6 +13,7 @@ import { compareFighters } from "@/lib/compare";
 import type { Fighter } from "@/lib/data";
 import { fmt, type I18n } from "@/i18n";
 import { useI18n } from "@/i18n/client";
+import { ShareButton } from "@/components/ShareButton";
 
 type F = Omit<Fighter, "story" | "description">;
 const cache = new Map<string, Promise<F | null>>();
@@ -96,16 +97,20 @@ function SuggestionTiles({ title, list, href, vs }: { title: string; list: Sugge
   );
 }
 
-export function CompareView({ options, upcoming = [], wanted = [], accuracy = null }: {
+export function CompareView({ options, upcoming = [], wanted = [], accuracy = null, fixed, pages }: {
   options: { slug: string; name: string }[];
   upcoming?: Suggestion[];
   wanted?: Suggestion[];
   accuracy?: { n: number; pct: number; clearPct: number } | null;
+  /** A fight page: the pair is fixed, and a scheduled bout brings its rounds, date and venue into the prediction. */
+  fixed?: { a: string; b: string; title: string; rounds?: number | null; date?: string; country?: string | null };
+  /** Fights that have their own page (and share card): "<a>-vs-<b>". */
+  pages?: string[];
 }) {
   const tr = useI18n();
   const { t, href, date, div, stance } = tr;
   const params = useSearchParams();
-  const sp = { a: params.get("a") ?? undefined, b: params.get("b") ?? undefined };
+  const sp = fixed ? { a: fixed.a, b: fixed.b } : { a: params.get("a") ?? undefined, b: params.get("b") ?? undefined };
   const [pair, setPair] = useState<[F, F] | null>(null);
   useEffect(() => {
     let live = true;
@@ -116,14 +121,19 @@ export function CompareView({ options, upcoming = [], wanted = [], accuracy = nu
     };
   }, [sp.a, sp.b]);
   const data = pair && pair[0].slug === sp.a && pair[1].slug === sp.b ? compareFighters(pair[0], pair[1]) : null;
-  const pred = data && data.a.slug !== data.b.slug ? predictFight(data.a, data.b) : null;
+  const pred = data && data.a.slug !== data.b.slug ? predictFight(data.a, data.b, fixed?.rounds, fixed?.date ? { date: fixed.date, country: fixed.country } : undefined) : null;
+  // share the fight page when the pair has one (its own share card), else this address
+  const key = sp.a && sp.b ? [`${sp.a}-vs-${sp.b}`, `${sp.b}-vs-${sp.a}`].find((k) => pages?.includes(k)) : undefined;
   const names = data ? { a: data.a.name, b: data.b.name } : null;
 
   return (
     <div className="space-y-10">
-      <div>
-        <h1 className="font-display text-4xl uppercase sm:text-5xl">{t.compare.title}</h1>
-        <p className="mt-1 text-sm text-mute">{t.compare.intro}</p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div>
+          <h1 className="font-display text-4xl uppercase sm:text-5xl">{fixed ? fixed.title : t.compare.title}</h1>
+          <p className="mt-1 text-sm text-mute">{fixed ? t.fight.sub : t.compare.intro}</p>
+        </div>
+        {names && <ShareButton title={`${names.a} ${t.common.vs} ${names.b}`} path={key ? href(`/fight/${key}/`) : undefined} />}
       </div>
       <FighterPicker options={options} a={sp.a} b={sp.b} />
 

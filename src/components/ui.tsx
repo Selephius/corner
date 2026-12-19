@@ -117,7 +117,13 @@ export function Card({ title, href, more = "View all", children, className = "" 
     <section className={`border-t border-line ${className}`}>
       {title && (
         <header className="flex items-baseline justify-between gap-4 px-4 pb-2 pt-4 sm:px-5">
-          <h2 className="font-display text-2xl uppercase">{title}</h2>
+          <h2 className="font-display text-2xl uppercase">
+            {/* "Title · 45 bouts": the count goes smaller, so long titles stay on one line on phones */}
+            {title.split(" · ")[0]}
+            {title.includes(" · ") && (
+              <span className="ml-2 text-lg text-mute">{title.split(" · ").slice(1).join(" · ")}</span>
+            )}
+          </h2>
           {href && (
             <Link href={href} className="shrink-0 text-sm text-mute underline decoration-line underline-offset-4 hover:text-canvas">
               {more}

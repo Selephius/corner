@@ -81,6 +81,7 @@ const cs: Messages = {
     legends: "Legendy",
   },
   rankings: {
+    metaDesc: "Nejlepší boxeři podle ratingu: {list}.",
     beltHolders: "Mistři světa",
     men: "Muži",
     women: "Ženy",
@@ -148,11 +149,12 @@ const cs: Messages = {
     titlesWon: "Získané tituly · {n}",
     story: "Příběh",
     storyLang: "Příběh je zatím z anglické Wikipedie.",
+    storyEnglish: "Celý příběh z anglické Wikipedie (anglicky)",
     source: "Zdroj ↗",
     proRecord: { one: "Profesionální bilance · {n} zápas", few: "Profesionální bilance · {n} zápasy", many: "Profesionální bilance · {n} zápasu", other: "Profesionální bilance · {n} zápasů" },
     auto: {
       record: "{name} má profesionální bilanci {w}-{l}-{d} (výhry KO: {ko}), počet zápasů: {n}, v letech {from}–{to}.",
-      titles: "Počet velkých titulů získaných během kariéry: {n}.",
+      titles: "Počet velkých titulů získaných během kariéry: {n} ({years}).",
       best: "Podle ratingu CORNER. přišla nejcennější výhra proti boxerovi {opp} ({method}, {date}), který měl v té době rating {rating}.",
       last: "Poslední zaznamenaný zápas: {opp}, {date} – {result}.",
       rating: "Nejvyšší rating CORNER. dosáhl {peak} v roce {year}; aktuální rating je {rating}.",
@@ -224,6 +226,8 @@ const cs: Messages = {
     beltPhotos: "Zdroj",
     vacant: "Neobsazeno / není v datech",
     regional: {
+      men: "Muži",
+      women: "Ženy",
       title: "Evropská a britská elita",
       intro: "Pod světovou úrovní mají opravdovou váhu tři tituly: mistr Evropy (EBU), britský titul s Lonsdaleovým pásem a titul Commonwealthu. Kdo některý z nich vyhraje, má obvykle blízko k zápasu o titul mistra světa.",
       byDivision: "Držitelé podle kategorií",
@@ -332,6 +336,9 @@ const cs: Messages = {
     error: "Odkaz se nepodařilo odeslat. Zkontroluj adresu a zkus to za minutu znovu.",
     close: "Zavřít",
     privacyNote: "E-mail používáme jen k přihlášení. Více v Ochraně soukromí.",
+    google: "Pokračovat přes Google",
+    orEmail: "nebo e-mailem",
+    googleError: "Přihlášení přes Google teď nejde. Použijte odkaz e-mailem.",
     follow: "Sledovat",
     unfollow: "Přestat sledovat",
     following: "Sleduješ",
@@ -413,7 +420,7 @@ const cs: Messages = {
         { h: "Statistiky návštěv", p: "Návštěvy počítáme pomocí **Cloudflare Web Analytics**. Funguje bez cookies, nevytváří o vás profil a nesleduje vás na jiných webech. Vidíme jen souhrnná čísla, třeba kolik lidí otevřelo stránku a z jaké země." },
         { h: "Hosting", p: "Web běží na **GitHub Pages** a **Cloudflare**. Jako každý webový server zpracovávají technické údaje, například IP adresu a typ prohlížeče, aby vám stránku doručily a chránily ji před útoky. Řídí se vlastními zásadami ochrany soukromí." },
         { h: "Uloženo ve vašem prohlížeči", p: "Prohlížeč si pamatuje jen zvolený jazyk (v místním úložišti), aby se web příště otevřel ve stejném jazyce. Nikam se neodesílá a smažete ho vymazáním dat webu." },
-        { h: "Dobrovolný účet", p: "Když se přihlásíte, uložíme vaši **e-mailovou adresu**, sledované boxery, vaše tipy na zápasy a návrhy, které pošlete (s odkazem na zdroj). Používáme je jen k zobrazení vašeho seznamu a k sečtení hlasů fanoušků (součty jsou veřejné, kdo hlasoval, ne). Data jsou uložena u **Supabase** (servery v EU). Přihlášení funguje odkazem zaslaným e-mailem; prohlížeč si pak pamatuje přihlášení v místním úložišti. Účet i vše v něm můžete kdykoli smazat na stránce „Můj seznam“. Data uchováváme, dokud účet nesmažete; smazáním zmizí hned. Pokud si zvolíte přezdívku a zapnete žebříček tipařů, je veřejně vidět přezdívka a kolik tipů jste trefili." },
+        { h: "Dobrovolný účet", p: "Když se přihlásíte, uložíme vaši **e-mailovou adresu**, sledované boxery, vaše tipy na zápasy a návrhy, které pošlete (s odkazem na zdroj). Používáme je jen k zobrazení vašeho seznamu a k sečtení hlasů fanoušků (součty jsou veřejné, kdo hlasoval, ne). Data jsou uložena u **Supabase** (servery v EU). Přihlásit se můžete odkazem zaslaným e-mailem nebo účtem Google (Google nám pak předá jen e-mail, jméno a profilovou fotku; heslo ke Googlu nikdy nevidíme); prohlížeč si pak pamatuje přihlášení v místním úložišti. Účet i vše v něm můžete kdykoli smazat na stránce „Můj seznam“. Data uchováváme, dokud účet nesmažete; smazáním zmizí hned. Pokud si zvolíte přezdívku a zapnete žebříček tipařů, je veřejně vidět přezdívka a kolik tipů jste trefili." },
         { h: "Odkazy na jiné weby", p: "Profily boxerů odkazují na Wikipedii, Wikimedia Commons a televize. Po jejich otevření platí jejich vlastní pravidla." },
         { h: "Vaše práva", p: "O návštěvnících, kteří se nepřihlásí, nemáme žádné osobní údaje, takže není co vyhledat, opravit ani smazat. Pokud máte účet, můžete si na stránce „Můj seznam“ stáhnout všechna jeho data nebo ho sami smazat. S jakýmkoli dalším dotazem nám napište přes stránku Kontakt." },
       ],
@@ -473,6 +480,8 @@ const cs: Messages = {
     test: "Každé pravidlo i číslo jsme otestovali na minulých zápasech. U každého zápasu dvou boxerů z CORNER. se tip spočítá jen z toho, co se vědělo před ním. Se současným nastavením vyhrál favorit {acc} % z {n} takových zápasů (před úpravou v prosinci 2026 to bylo 63 %) a když model řekne 75 %, favorit vyhraje zhruba třikrát ze čtyř. Nápady, které tipy nezlepšily, jsme vynechali.",
   },
   notFound: { title: "Počítaný knokaut", text: "Tahle stránka neexistuje.", back: "← Zpátky do rohu" },
+  share: { button: "Sdílet", copied: "Odkaz zkopírován" },
+  fight: { metaTitle: "{a} vs {b}: predikce", metaDesc: "Kdo vyhraje podle ratingu CORNER.: {a} {pa}, {b} {pb}. Jak zápas skončí a proč.", sub: "Predikce zápasu podle ratingu" },
 };
 
 export default cs;

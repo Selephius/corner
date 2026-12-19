@@ -59,7 +59,7 @@ export function FightLine({ b, locale, big = false, flush = false, date }: { b: 
   const pickLine = pick && fa && fb && (
     <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${big ? "mt-2 text-sm" : "mt-1 text-xs"}`}>
       <span className="font-semibold">{fmt(t.predict.pick, { text: pick })}{!big && pred && <span className="font-normal text-mute"> ({percent(Math.round(pred.outcomes[pred.likely] * 100), locale)})</span>}</span>
-      <Link href={href(`/compare?a=${fa.slug}&b=${fb.slug}`)} className="text-mute underline decoration-line underline-offset-4 hover:text-canvas">
+      <Link href={href(`/fight/${fa.slug}-vs-${fb.slug}/`)} className="text-mute underline decoration-line underline-offset-4 hover:text-canvas">
         {t.predict.preview}
       </Link>
     </div>

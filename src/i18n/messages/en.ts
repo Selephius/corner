@@ -81,6 +81,7 @@ const en = {
     legends: "Legends",
   },
   rankings: {
+    metaDesc: "The top boxers by rating: {list}.",
     beltHolders: "World champions",
     men: "Men",
     women: "Women",
@@ -148,11 +149,12 @@ const en = {
     titlesWon: "Titles won · {n}",
     story: "Story",
     storyLang: "",
+    storyEnglish: "Full story from English Wikipedia",
     source: "Source ↗",
     proRecord: { one: "Professional record · {n} fight", other: "Professional record · {n} fights" } as Record<string, string>,
     auto: {
       record: "{name} has a professional record of {w}-{l}-{d} ({ko} wins by knockout) from {n} bouts, fought between {from} and {to}.",
-      titles: "Major titles won during the career: {n}.",
+      titles: "Major titles won during the career: {n} ({years}).",
       best: "By CORNER. rating, the biggest win came against {opp} ({method}, {date}), who was rated {rating} at the time.",
       last: "The most recent bout on record was against {opp} on {date}: {result}.",
       rating: "The CORNER. rating peaked at {peak} in {year}; the current rating is {rating}.",
@@ -224,6 +226,8 @@ const en = {
     beltPhotos: "Source",
     vacant: "Vacant / not in dataset",
     regional: {
+      men: "Men",
+      women: "Women",
       title: "European & British elite",
       intro: "Below world level, three titles carry real weight: the European title (EBU), the British title with the Lonsdale Belt, and the Commonwealth title. Winning one of them usually opens the door to a world title shot.",
       byDivision: "Holders by division",
@@ -332,6 +336,9 @@ const en = {
     error: "The link could not be sent. Check the address and try again in a minute.",
     close: "Close",
     privacyNote: "We use the e-mail only to sign you in. See Privacy.",
+    google: "Continue with Google",
+    orEmail: "or with e-mail",
+    googleError: "Sign-in with Google is not available right now. Use the e-mail link.",
     follow: "Follow",
     unfollow: "Unfollow",
     following: "Following",
@@ -413,7 +420,7 @@ const en = {
         { h: "Visit statistics", p: "We count visits with **Cloudflare Web Analytics**. It works without cookies, does not build a profile of you and does not follow you to other websites. We only see totals, such as how many people opened a page and from which country." },
         { h: "Hosting", p: "The site is served by **GitHub Pages** and **Cloudflare**. Like any web server, they handle technical data such as your IP address and browser type to deliver the page and protect it from attacks. They act under their own privacy policies." },
         { h: "Stored in your browser", p: "Your browser remembers your chosen language (in local storage), so the site opens in it next time, and, if you sign in, your sign-in session. It stays on your device, and you can delete it by clearing the site data or signing out." },
-        { h: "Optional account", p: "If you sign in, we store your **e-mail address**, the fighters you follow, your fight picks and the suggestions you send (with the link to your source). We use them only to show you your own list and to add up how fans voted (the totals are public, who voted is not). The data is kept with **Supabase** (servers in the EU). Sign-in works with a link sent by e-mail; your browser then keeps the session in its local storage. You can delete your account and everything saved in it at any time on the “My list” page. We keep the data until you delete the account; deleting removes it at once. If you pick a nickname and switch on the tipster leaderboard, your nickname and how many picks you got right are public." },
+        { h: "Optional account", p: "If you sign in, we store your **e-mail address**, the fighters you follow, your fight picks and the suggestions you send (with the link to your source). We use them only to show you your own list and to add up how fans voted (the totals are public, who voted is not). The data is kept with **Supabase** (servers in the EU). Sign-in works with a link sent by e-mail or with a Google account (Google then gives us only your e-mail, name and profile picture; we never see your Google password); your browser then keeps the session in its local storage. You can delete your account and everything saved in it at any time on the “My list” page. We keep the data until you delete the account; deleting removes it at once. If you pick a nickname and switch on the tipster leaderboard, your nickname and how many picks you got right are public." },
         { h: "Links to other sites", p: "Fighter profiles link to Wikipedia, Wikimedia Commons and broadcasters. Their own privacy rules apply once you open them." },
         { h: "Your rights", p: "We hold no personal data about visitors who do not sign in, so there is nothing to look up, correct or delete. If you have an account, you can download all its data or delete it yourself on the “My list” page. For any other question, write to us via the contact page." },
       ],
@@ -473,6 +480,8 @@ const en = {
     test: "Every rule and number was tested on past fights. For each bout between two CORNER. boxers the prediction is made only from what was known before it. With today’s settings the favourite won {acc} % of {n} such bouts (63 % before the December 2026 update), and when the model says 75 %, the favourite wins about three times in four. Ideas that did not improve these predictions were left out.",
   },
   notFound: { title: "Down for the count", text: "This page doesn’t exist.", back: "← Back to the corner" },
+  share: { button: "Share", copied: "Link copied" },
+  fight: { metaTitle: "{a} vs {b}: prediction", metaDesc: "Who wins according to the CORNER. ratings: {a} {pa}, {b} {pb}. How the fight ends and why.", sub: "Fight prediction from the ratings" },
 };
 
 export default en;

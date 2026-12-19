@@ -130,6 +130,15 @@ and do not run commands themselves.
   languages; no outside analyses or CompuBox stats: not free to use; client-safe), shown by
   `Prediction.tsx` on the compare page and as "Tip:" on fight cards. Model accuracy is counted in `data.ts`
   from pre-fight ratings (`getModelAccuracy()`). Poster corners are shared in `PosterCorner.tsx`.
+- Sharing: fight pages `/fight/<a>-vs-<b>/` (`views/Fight.tsx`, list in `lib/fights.ts`: scheduled bouts with both fighters rated
+  + top 20 dream fights) = the compare view with the pair fixed. Share cards (1200×630, English for all languages) are built at
+  build time: `/og/<slug>.png` (fighter), `/og/fight/<key>.png`, `/og/rankings/<division>.png`; helpers and the site's fonts
+  (Fontsource woff, OFL) in `lib/og.ts` + `lib/og-fonts/`. Satori ignores `inset`: give overlays top/left/width/height.
+  A fight page vanishes after the bout; `FightFallback` on the 404 page sends old links to `/compare/?a=&b=`.
+  `ShareButton` (phone share sheet, else copies the link) sits on profiles, rankings, compare and fight pages.
+- Profile story: a story in the page's language (`stories.json`, local Wikipedia) shows as is; otherwise the profile leads with
+  the summary from our own data (`t.fighter.auto`) and puts the English Wikipedia text behind a toggle. Record table on phones:
+  4 columns, date and place under the opponent's name (no sideways scrolling).
 - Main menu: `src/views/Shell.tsx` + `NavLink` (active section). Methodology link lives in the footer.
 - European elite titles (EBU, British, Commonwealth only): `scripts/import-regional.mjs` → `src/data/regional.json`
   (EBU and Commonwealth from the official sites boxebu.com / commbc.com, Wikipedia as fallback and for article links; British from Wikipedia),
@@ -169,6 +178,7 @@ and do not run commands themselves.
 - **Photos from the owner or other sources**: never use a photo without a written licence from its author (Instagram,
   press and agency photos are not free; neither are "royalty-free" stock sites: Shutterstock, Getty, Dreamstime, Magnific).
   Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
-- Not built yet: Google sign-in (the owner must create a Google OAuth client and enable it in Supabase → Auth → Providers),
-  custom SMTP, picking the method (KO / points) as well as the winner, a rating decay for long layoffs (rankings hide comebacks
+- Google sign-in: button in the sign-in dialog, hidden until `GOOGLE_SIGN_IN` in `site.ts` is true (the owner must create a Google
+  OAuth client and enable the provider in Supabase → Auth → Providers first); `?google=1` shows it on a preview for testing.
+- Not built yet: custom SMTP, picking the method (KO / points) as well as the winner, a rating decay for long layoffs (rankings hide comebacks
   instead), more languages (Spanish is the next one with the most boxing fans).

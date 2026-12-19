@@ -108,8 +108,11 @@ export function FighterPicker({ options, a, b }: { options: Option[]; a?: string
   const router = useRouter();
   const { t, href } = useI18n();
   const sp = useSearchParams();
+  // the current pair is the base (a fight page has it in its address, not in the query)
   const set = (k: "a" | "b", v: string) => {
     const p = new URLSearchParams(sp.toString());
+    if (a) p.set("a", a);
+    if (b) p.set("b", b);
     p.set(k, v);
     router.push(href(`/compare/?${p.toString()}`));
   };

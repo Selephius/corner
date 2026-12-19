@@ -27,6 +27,7 @@ import { getUpcoming } from "@/lib/upcoming";
 import { DateBadge, FightLine } from "@/components/FightCard";
 import { WatchButton } from "@/components/Account";
 import { SuggestButton } from "@/components/Suggest";
+import { ShareButton } from "@/components/ShareButton";
 import { place } from "@/lib/places";
 import { HidePast } from "@/components/HidePast";
 
@@ -150,7 +151,9 @@ export default function Fighter({
   // Short Wikipedia articles: round the story off with a career summary from our own data,
   // so every profile's story box holds a similar amount of text.
   const summary: string[] = [];
-  if (story.join(" ").length < 1500 && f.bouts.length) {
+  // Not in the page's language: lead with the summary from our own data (always in the page's language)
+  // and keep the English Wikipedia text one tap away.
+  if ((!local || story.join(" ").length < 1500) && f.bouts.length) {
     const A = t.fighter.auto;
     const byDate = [...f.bouts].sort((a, b) => a.date.localeCompare(b.date));
     const oldest = byDate[0];
@@ -169,7 +172,12 @@ export default function Fighter({
       }),
     );
     if (f.titlesWon.length)
-      summary.push(fmt(A.titles, { n: f.titlesWon.length }));
+      summary.push(
+        fmt(A.titles, {
+          n: f.titlesWon.length,
+          years: [...new Set(f.titlesWon.map((x) => x.date.slice(0, 4)))].sort().join(", "),
+        }),
+      );
     if (best)
       summary.push(
         fmt(A.best, {
@@ -267,7 +275,7 @@ export default function Fighter({
               {f.name}
             </h1>
             {f.nick && <div className="mt-1 text-lg text-mute">“{f.nick}”</div>}
-            <div className="mt-3 flex flex-wrap gap-2"><WatchButton slug={f.slug} /><SuggestButton slug={f.slug} name={f.name} hasPhoto={!!f.image} /></div>
+            <div className="mt-3 flex flex-wrap gap-2"><WatchButton slug={f.slug} /><ShareButton title={f.name} /><SuggestButton slug={f.slug} name={f.name} hasPhoto={!!f.image} /></div>
             {f.description && locale === "en" && (
               <div className="mt-1 text-sm text-mute">{f.description}</div>
             )}
@@ -482,6 +490,25 @@ export default function Fighter({
       {(story.length > 0 || summary.length > 0) && (
         <Card title={t.fighter.story}>
           {(() => {
+            const P = ({ x }: { x: { p: string; lang: string } }) => <p lang={x.lang}>{x.p}</p>;
+            const box = "max-w-3xl space-y-4 px-4 py-3 text-[15px] leading-relaxed text-zinc-300 sm:px-5 sm:text-base";
+            const more = "cursor-pointer list-none text-sm font-semibold text-white hover:text-blood group-open:hidden";
+            if (!local && summary.length) {
+              // summary in the page's language, the English article behind a toggle
+              return (
+                <div className={box}>
+                  {/* career, then the CORNER. view of it */}
+                  <p lang={locale}>{summary.slice(0, f.titlesWon.length ? 2 : 1).join(" ")}</p>
+                  <p lang={locale}>{summary.slice(f.titlesWon.length ? 2 : 1).join(" ")}</p>
+                  {story.length > 0 && (
+                    <details className="group space-y-4">
+                      <summary className={more}>{t.fighter.storyEnglish} ▾</summary>
+                      {story.map((p, i) => <P key={i} x={{ p, lang: "en" }} />)}
+                    </details>
+                  )}
+                </div>
+              );
+            }
             // first two paragraphs up front, the rest behind "Read more" so the page stays short
             const paras = [
               ...story.map((p) => ({ p, lang: local ? locale : "en" })),
@@ -489,13 +516,12 @@ export default function Fighter({
             ];
             const head = paras.slice(0, 2);
             const tail = paras.slice(2);
-            const P = ({ x }: { x: { p: string; lang: string } }) => <p lang={x.lang}>{x.p}</p>;
             return (
-              <div className="max-w-3xl space-y-4 p-6 leading-relaxed text-zinc-300">
+              <div className={box}>
                 {head.map((x, i) => <P key={i} x={x} />)}
                 {tail.length > 0 && (
                   <details className="group space-y-4">
-                    <summary className="cursor-pointer list-none text-sm font-semibold text-white hover:text-blood group-open:hidden">
+                    <summary className={more}>
                       {t.fighter.readMore} ▾
                     </summary>
                     {tail.map((x, i) => <P key={i} x={x} />)}
@@ -504,8 +530,8 @@ export default function Fighter({
               </div>
             );
           })()}
-          <p className="flex flex-wrap justify-between gap-2 px-6 pb-3 text-[11px] text-mute">
-            <span>{local ? "" : t.fighter.storyLang}</span>
+          <p className="flex flex-wrap justify-between gap-2 px-4 pb-3 text-[11px] text-mute sm:px-5">
+            <span>{local || summary.length ? "" : t.fighter.storyLang}</span>
             {storyUrl && (
               <a
                 href={storyUrl}
