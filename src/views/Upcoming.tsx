@@ -17,8 +17,9 @@ export function upcomingMeta(locale: Locale): Metadata {
 function Event({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
   const { t, plural, date } = i18n(locale);
   const [main, ...rest] = e.bouts;
-  // with both fighters rated the main bout gets the odds bar and the fan vote; otherwise it stays one line
-  const big = !!main.a.fighter && !!main.b.fighter;
+  // main bout with at least one rated fighter (and no TBA) gets the big layout and the fan vote; the odds bar needs both
+  const tba = (n: string) => /^tba$/i.test(n);
+  const big = (!!main.a.fighter || !!main.b.fighter) && !tba(main.a.name) && !tba(main.b.name);
   return (
     <section id={`e-${e.date}-${e.bouts[0].a.name.replace(/\W+/g, "-")}`} data-fight-date={e.date} className="scroll-mt-24 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 border-t border-line pt-4 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-x-6">
       {/* the date rail: the night itself is what people plan around */}

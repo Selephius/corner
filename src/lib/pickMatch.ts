@@ -1,6 +1,6 @@
 import { slug } from "@/lib/supabase";
 
-/** A finished bout between two tracked fighters; `won` is the side that won ("a" = first named), null for a draw. */
+/** A finished bout of a tracked fighter; `won` is the side that won ("a" = first named), null for a draw. */
 export interface PickResult { pair: string; date: string; a: string; b: string; won: "a" | "b" | null }
 
 const dayDiff = (x: string, y: string) => Math.abs(Date.parse(x) - Date.parse(y)) / 864e5;
