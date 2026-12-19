@@ -170,8 +170,18 @@ export default function Organizations({ locale }: { locale: Locale }) {
                 ))}
               </tr>
             </thead>
-            <tbody>
-              {regionalRows.map((w) => {
+            {/* men and women as two separate blocks, each under its own heading row */}
+            {([["M", R.men], ["F", R.women]] as const).map(([sex, label]) => {
+              const rows = regionalRows.filter((w) => w.sex === sex);
+              if (!rows.length) return null;
+              return (
+                <tbody key={sex}>
+                  <tr className="border-t-2 border-canvas/40">
+                    <th colSpan={REGIONAL.length + 1} className="pb-1 pt-6 text-left font-display text-2xl font-normal uppercase">
+                      {label}
+                    </th>
+                  </tr>
+              {rows.map((w) => {
                 // one cell per holder: a boxer holding neighbouring titles gets one wide cell
                 const hs = REGIONAL.map((r) => regional[r.code].find((x) => x.division === w.slug) ?? null);
                 const who = (h: (typeof hs)[number]) => (h ? (h.fighter?.slug ?? h.name) : null);
@@ -183,7 +193,7 @@ export default function Organizations({ locale }: { locale: Locale }) {
                 });
                 return (
                   <tr key={w.slug} className="border-t border-line">
-                    <td className="whitespace-nowrap py-3 pr-5 font-medium">{div(w.slug)}</td>
+                    <td className="whitespace-nowrap py-3 pr-5 font-medium">{div(w.slug.replace(/^women-/, ""))}</td>
                     {cells.map(({ h, span, codes }, i) => (
                       <td key={i} colSpan={span} className={`whitespace-nowrap px-5 py-3 ${span > 1 ? "text-center" : ""}`}>
                         {!h ? (
@@ -210,7 +220,9 @@ export default function Organizations({ locale }: { locale: Locale }) {
                   </tr>
                 );
               })}
-            </tbody>
+                </tbody>
+              );
+            })}
           </table>
           <p className="border-t border-line py-2 text-[11px] text-mute">{R.note}</p>
         </div>

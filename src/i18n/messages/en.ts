@@ -226,6 +226,8 @@ const en = {
     beltPhotos: "Source",
     vacant: "Vacant / not in dataset",
     regional: {
+      men: "Men",
+      women: "Women",
       title: "European & British elite",
       intro: "Below world level, three titles carry real weight: the European title (EBU), the British title with the Lonsdale Belt, and the Commonwealth title. Winning one of them usually opens the door to a world title shot.",
       byDivision: "Holders by division",

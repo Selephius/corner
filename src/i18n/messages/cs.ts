@@ -226,6 +226,8 @@ const cs: Messages = {
     beltPhotos: "Zdroj",
     vacant: "Neobsazeno / není v datech",
     regional: {
+      men: "Muži",
+      women: "Ženy",
       title: "Evropská a britská elita",
       intro: "Pod světovou úrovní mají opravdovou váhu tři tituly: mistr Evropy (EBU), britský titul s Lonsdaleovým pásem a titul Commonwealthu. Kdo některý z nich vyhraje, má obvykle blízko k zápasu o titul mistra světa.",
       byDivision: "Držitelé podle kategorií",

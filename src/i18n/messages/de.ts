@@ -226,6 +226,8 @@ const de: Messages = {
     beltPhotos: "Quelle",
     vacant: "Vakant / nicht im Datensatz",
     regional: {
+      men: "Männer",
+      women: "Frauen",
       title: "Europäische & britische Elite",
       intro: "Unterhalb der Weltebene zählen drei Titel wirklich: der Europameistertitel (EBU), der britische Titel mit dem Lonsdale-Gürtel und der Commonwealth-Titel. Wer einen davon gewinnt, ist meist nah an einem WM-Kampf.",
       byDivision: "Titelträger nach Gewichtsklasse",

@@ -226,6 +226,8 @@ const pl: Messages = {
     beltPhotos: "Źródło",
     vacant: "Wakat / brak w danych",
     regional: {
+      men: "Mężczyźni",
+      women: "Kobiety",
       title: "Elita europejska i brytyjska",
       intro: "Poniżej poziomu światowego prawdziwe znaczenie mają trzy tytuły: mistrz Europy (EBU), tytuł brytyjski z Pasem Lonsdale’a oraz tytuł Wspólnoty Narodów. Zwycięstwo w jednym z nich zwykle otwiera drogę do walki o mistrzostwo świata.",
       byDivision: "Posiadacze według kategorii",
