@@ -398,13 +398,17 @@ export default function Fighter({
       )}
 
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        {/* no bouts on record (hand-kept profile): a flat line would say nothing */}
+        {f.bouts.length > 0 && (
         <Card title={t.fighter.history}>
-          <div className="p-4">
-            <RatingChart
-              series={[{ name: f.name, color: "#e0313b", points: f.history }]}
-            />
-          </div>
-        </Card>
+            <div className="p-4">
+              <RatingChart
+                series={[{ name: f.name, color: "#e0313b", points: f.history }]}
+              />
+            </div>
+          </Card>
+        )}
+        {f.bouts.length > 0 && (
         <Card title={t.fighter.last5}>
           <div className="p-5">
             <FormDots form={f.form} />
@@ -420,6 +424,7 @@ export default function Fighter({
             </ul>
           </div>
         </Card>
+        )}
       </div>
 
       {(f.bigWins.length > 0 || f.titlesWon.length > 0) && (
