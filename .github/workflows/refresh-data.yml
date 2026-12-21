@@ -38,6 +38,8 @@ jobs:
         run: node scripts/import-regional.mjs
       - name: Import from Wikipedia
         timeout-minutes: 240
+        env:
+          WIKI_MINUTES: "200" # stops in time when Wikipedia throttles: the rest keep last week's data
         run: npm run import:wiki
       - name: Photos missing from English Wikipedia (Wikidata / Commons)
         run: node scripts/fill-photos.mjs

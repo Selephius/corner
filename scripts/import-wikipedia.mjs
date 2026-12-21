@@ -488,13 +488,30 @@ async function main() {
   const prev = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, "utf8")) : { fighters: {} };
   const fighters = DISCOVER ? { ...prev.fighters } : {};
   const failed = [];
-  const list = DISCOVER ? roster.filter((r) => !prev.fighters[r.slug]) : ONLY.length ? roster.filter((r) => ONLY.includes(r.slug)) : roster;
-  const deadline = DISCOVER ? Date.now() + Number(process.env.NOTABLE_MINUTES || 120) * 60e3 : Infinity;
+  // Full refresh: Wikipedia throttles hard, so a run may not get through everyone in time (WIKI_MINUTES, set by
+  // the weekly workflow). The fighters who matter most go first: those on the fight schedule, then by their
+  // latest bout; whoever is left keeps last week's data.
+  const FULL = !DISCOVER && !ONLY.length;
+  const UPCOMING_JSON = path.join(ROOT, "src/data/upcoming.json");
+  const scheduled = new Set(
+    (fs.existsSync(UPCOMING_JSON) ? JSON.parse(fs.readFileSync(UPCOMING_JSON, "utf8")).events ?? [] : [])
+      .flatMap((e) => e.bouts ?? [])
+      .flatMap((b) => [b.a, b.b])
+      .map((n) => fold(n ?? "")),
+  );
+  const lastBout = (r) => prev.fighters[r.slug]?.bouts?.[0]?.date ?? "";
+  const onSchedule = (r) => [prev.fighters[r.slug]?.name, ...r.candidates].some((n) => n && scheduled.has(fold(n.replace(/\s*\(.*\)$/, ""))));
+  const byPriority = (a, b) => Number(onSchedule(b)) - Number(onSchedule(a)) || Number(!!a.legend) - Number(!!b.legend) || lastBout(b).localeCompare(lastBout(a));
+  const list = DISCOVER ? roster.filter((r) => !prev.fighters[r.slug]) : ONLY.length ? roster.filter((r) => ONLY.includes(r.slug)) : [...roster].sort(byPriority);
+  const minutes = DISCOVER ? Number(process.env.NOTABLE_MINUTES || 120) : FULL && process.env.WIKI_MINUTES ? Number(process.env.WIKI_MINUTES) : Infinity;
+  const deadline = Date.now() + minutes * 60e3;
+  let timeUp = false;
 
   async function importAll(list, label = "") {
   for (const [i, r] of list.entries()) {
     if (Date.now() > deadline) {
-      console.log(`\n• Time is up after ${i} of ${list.length}; the next run carries on.`);
+      if (!timeUp) console.log(`\n• Time is up after ${i} of ${list.length}; the rest keep last week's data, the next run carries on.`);
+      timeUp = true;
       break;
     }
     process.stdout.write(`• ${label}[${i + 1}/${list.length}] ${r.slug} … `);
@@ -681,7 +698,8 @@ async function main() {
   }
 
   // ── sanity checks before anything is written ───────────────────────────────
-  const problems = validate(fighters, prev.fighters);
+  const merged = (ONLY.length && !DISCOVER) || (FULL && timeUp) ? { ...prev.fighters, ...fighters } : fighters;
+  const problems = validate(merged, prev.fighters);
   for (const w of problems.warnings) console.log(`  ⚠ ${w}`);
   if (problems.fatal.length) {
     for (const e of problems.fatal) console.error(`  ✖ ${e}`);
@@ -692,7 +710,7 @@ async function main() {
   const out = {
     source: "English Wikipedia (CC BY-SA 4.0) and Wikimedia Commons",
     fetchedAt: new Date().toISOString().slice(0, 10),
-    fighters: ONLY.length && !DISCOVER ? { ...prev.fighters, ...fighters } : fighters,
+    fighters: merged,
   };
   fs.writeFileSync(OUT_JSON, JSON.stringify(out, null, 1) + "\n");
   console.log(`\nWrote ${Object.keys(out.fighters).length} fighters to ${path.relative(ROOT, OUT_JSON)}.`);
