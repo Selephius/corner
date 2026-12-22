@@ -78,6 +78,8 @@ const cs: Messages = {
     champions: "Top šampioni",
     mainEvent: "Hlavní zápas",
     compareThem: "Porovnat boxery",
+    featured: "Velký zápas",
+    featuredCta: "Rozbor zápasu",
     legends: "Legendy",
   },
   rankings: {
@@ -279,7 +281,7 @@ const cs: Messages = {
     fighterB: "Boxer B",
     try: "Zkuste:",
     probNote: "Pravděpodobnost výhry podle modelu z ratingů Glicko-2 a jejich odchylek. Nejde o sázkařskou radu.",
-    rows: { rating: "Rating", record: "Bilance", ko: "KO %", age: "Věk", height: "Výška", reach: "Rozpětí", stance: "Postoj", division: "Kategorie", last5: "Posledních 5" },
+    rows: { rating: "Rating", record: "Bilance", ko: "KO %", age: "Věk", height: "Výška", reach: "Rozpětí", stance: "Postoj", division: "Kategorie", last5: "Posledních 5", rounds: "Kola v ringu", debut: "Profi debut" },
     trajectories: "Vývoj kariér",
     h2h: "Vzájemné zápasy",
     never: "Nikdy se nestřetli.",

@@ -54,6 +54,7 @@ and do not run commands themselves.
 - Sections sit on the page under a hairline (`Card` in `ui.tsx`, `Section` on the home page), not in boxes.
   Boxes only for real objects with a picture (belts, legends, organisations).
 - Home opens with the next main event as a poster (`MainEvent.tsx`); keep it compact.
+  `FEATURED_FIGHT` in `site.ts` pushes one fight onto it ("Big fight" + countdown + fan vote) until it is over; `null` = off.
 
 ## Data and automation
 

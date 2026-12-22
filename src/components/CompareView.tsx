@@ -97,6 +97,39 @@ function SuggestionTiles({ title, list, href, vs }: { title: string; list: Sugge
   );
 }
 
+const DECISION = ["UD", "SD", "MD", "PTS", "TD", "Draw"];
+
+/** Rounds boxed as a pro (a stoppage counts its last round) and the year of the first pro bout, from the bouts we hold. */
+function career(f: Pick<Fighter, "bouts">) {
+  const rounds = f.bouts.reduce((n, b) => n + (b.round ?? (DECISION.includes(b.method) ? b.rounds ?? 0 : 0)), 0);
+  const first = f.bouts.at(-1)?.date;
+  return { rounds: rounds || "—", debut: first ? first.slice(0, 4) : "—" };
+}
+
+/** Last five bouts as result chips that also say how each ended: "UD 12", "TKO 2", "NC". */
+function FormMethods({ f, right = false, date }: { f: Pick<Fighter, "bouts">; right?: boolean; date: (iso: string) => string }) {
+  const last = f.bouts.slice(0, 5);
+  if (!last.length) return <span className="text-xs text-mute">—</span>;
+  return (
+    <span className={`inline-flex flex-wrap gap-1 ${right ? "justify-end" : ""}`}>
+      {last.map((b) => {
+        const n = DECISION.includes(b.method) ? b.rounds ?? b.round : b.round;
+        return (
+          <span
+            key={b.id}
+            title={`${b.opponent.name}, ${date(b.date)}`}
+            className={`rounded-sm px-1 py-0.5 font-sans text-[11px] font-bold leading-none whitespace-nowrap ${
+              b.result === "W" ? "bg-win text-ink" : b.result === "L" ? "bg-loss text-ink" : b.result === "D" ? "bg-draw text-ink" : "bg-zinc-600 text-white"
+            }`}
+          >
+            {b.method === "NC" || !n ? b.method : `${b.method} ${n}`}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export function CompareView({ options, upcoming = [], wanted = [], accuracy = null, fixed, pages }: {
   options: { slug: string; name: string }[];
   upcoming?: Suggestion[];
@@ -175,7 +208,9 @@ export function CompareView({ options, upcoming = [], wanted = [], accuracy = nu
                 { label: t.compare.rows.record, a: record(data.a.record), b: record(data.b.record) },
                 { label: t.compare.rows.stance, a: stance(data.a.stance), b: stance(data.b.stance) },
                 { label: t.compare.rows.division, a: div(data.a.division), b: div(data.b.division) },
-                { label: t.compare.rows.last5, a: <FormDots form={data.a.form} />, b: <FormDots form={data.b.form} /> },
+                { label: t.compare.rows.rounds, a: career(data.a).rounds, b: career(data.b).rounds },
+                { label: t.compare.rows.debut, a: career(data.a).debut, b: career(data.b).debut },
+                { label: t.compare.rows.last5, a: <FormMethods f={data.a} right date={date} />, b: <FormMethods f={data.b} date={date} /> },
               ].map((r) => (
                 <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-t border-line py-2.5 sm:gap-3">
                   <span className="text-right">{r.a}</span>

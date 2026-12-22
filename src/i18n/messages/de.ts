@@ -78,6 +78,8 @@ const de: Messages = {
     champions: "Top-Weltmeister",
     mainEvent: "Hauptkampf",
     compareThem: "Boxer vergleichen",
+    featured: "Der große Kampf",
+    featuredCta: "Kampfanalyse",
     legends: "Legenden",
   },
   rankings: {
@@ -279,7 +281,7 @@ const de: Messages = {
     fighterB: "Boxer B",
     try: "Probier:",
     probNote: "Siegwahrscheinlichkeit des Modells aus Glicko-2-Ratings und Rating-Abweichungen. Keine Wettempfehlung.",
-    rows: { rating: "Rating", record: "Bilanz", ko: "KO %", age: "Alter", height: "Größe", reach: "Reichweite", stance: "Auslage", division: "Klasse", last5: "Letzte 5" },
+    rows: { rating: "Rating", record: "Bilanz", ko: "KO %", age: "Alter", height: "Größe", reach: "Reichweite", stance: "Auslage", division: "Klasse", last5: "Letzte 5", rounds: "Runden im Ring", debut: "Debüt" },
     trajectories: "Karriereverläufe",
     h2h: "Direkte Duelle",
     never: "Sie haben sich nie getroffen.",

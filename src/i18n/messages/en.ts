@@ -78,6 +78,8 @@ const en = {
     champions: "Top champions",
     mainEvent: "Main event",
     compareThem: "Compare the fighters",
+    featured: "Big fight",
+    featuredCta: "Fight breakdown",
     legends: "Legends",
   },
   rankings: {
@@ -279,7 +281,7 @@ const en = {
     fighterB: "Fighter B",
     try: "Try:",
     probNote: "Model win probability from Glicko-2 ratings and rating deviations. Not betting advice.",
-    rows: { rating: "Rating", record: "Record", ko: "KO %", age: "Age", height: "Height", reach: "Reach", stance: "Stance", division: "Division", last5: "Last 5" },
+    rows: { rating: "Rating", record: "Record", ko: "KO %", age: "Age", height: "Height", reach: "Reach", stance: "Stance", division: "Division", last5: "Last 5", rounds: "Rounds boxed", debut: "Pro debut" },
     trajectories: "Career trajectories",
     h2h: "Head-to-head",
     never: "They have never met.",
