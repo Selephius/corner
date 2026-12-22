@@ -329,7 +329,11 @@ function refreshTotals(key: string) {
 }
 
 /** "Who wins?" for a scheduled fight: two buttons and what fans picked so far. */
-export function PickBar({ fightKey, a, b }: { fightKey: string; a: string; b: string }) {
+/** Fan totals are shown only once enough people have picked: "100 % (1)" says nothing. */
+const MIN_FANS = 10;
+
+/** Who wins? Full block on the featured poster; `compact` = one quiet row under the many cards of a list. */
+export function PickBar({ fightKey, a, b, compact = false }: { fightKey: string; a: string; b: string; compact?: boolean }) {
   const { t, locale } = useI18n();
   const acc = useAccount();
   const [, tick] = useState(0);
@@ -354,6 +358,31 @@ export function PickBar({ fightKey, a, b }: { fightKey: string; a: string; b: st
       {names[s]}
     </button>
   );
+  const fans = n >= MIN_FANS && (
+    <div className={`${compact ? "" : "mt-2 "}text-xs text-mute tabular`}>
+      {t.account.fans.replace("{a}", `${names.a} ${pct(pa)}`).replace("{b}", `${names.b} ${pct(100 - pa)}`).replace("{n}", String(n))}
+    </div>
+  );
+  if (compact) {
+    const small = (s: Side, tone: string) => (
+      <button
+        type="button" aria-pressed={mine === s} onClick={() => acc.setPick(fightKey, s)}
+        className={`min-w-0 max-w-32 flex-1 truncate rounded-md border px-2 py-1 text-xs font-semibold ${mine === s ? `${tone} text-white` : "border-line text-zinc-300 hover:border-mute hover:text-white"}`}
+      >
+        {names[s]}
+      </button>
+    );
+    return (
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-xs text-mute">{t.account.pickShort}</span>
+        <div className="flex min-w-0 flex-1 gap-1.5">
+          {small("a", "border-blood bg-blood/25")}
+          {small("b", "border-corner-blue bg-corner-blue/25")}
+        </div>
+        {fans}
+      </div>
+    );
+  }
   return (
     <div className="mt-3 border-t border-line pt-3">
       <div className="mb-1.5 text-xs text-mute">{t.account.pickTitle}</div>
@@ -361,11 +390,7 @@ export function PickBar({ fightKey, a, b }: { fightKey: string; a: string; b: st
         {btn("a", "border-blood bg-blood/25")}
         {btn("b", "border-corner-blue bg-corner-blue/25")}
       </div>
-      {n > 0 && (
-        <div className="mt-2 text-xs text-mute tabular">
-          {t.account.fans.replace("{a}", `${names.a} ${pct(pa)}`).replace("{b}", `${names.b} ${pct(100 - pa)}`).replace("{n}", String(n))}
-        </div>
-      )}
+      {fans}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { tvName } from "@/lib/notes";
 import Link from "@/components/Link";
 import { Avatar, Belts, FormDots, Movement, Stars, flag, record } from "@/components/ui";
 import { getChampions, getDreamFights, getRankings } from "@/lib/data";
@@ -63,7 +64,7 @@ export default function Home({ locale }: { locale: Locale }) {
                   <DateBadge iso={e.date} locale={locale} />
                   <div className="min-w-0 text-sm">
                     <div className="truncate font-semibold">{place(e.place, locale)}</div>
-                    {e.tv && <div className="text-xs text-mute">{e.tv}</div>}
+                    {e.tv && <div className="text-xs text-mute">{tvName(e.tv, locale)}</div>}
                   </div>
                 </div>
                 <FightLine b={e.bouts[0]} locale={locale} big flush date={e.date} />

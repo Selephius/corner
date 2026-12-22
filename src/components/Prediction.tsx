@@ -85,7 +85,7 @@ export function PredictionPanel({ p, names, t, locale, accuracy }: {
       </div>
 
       {/* the two corners face each other: red (first-named) on the left, blue mirrored on the right */}
-      <div className="grid max-w-4xl gap-6 border-t border-mute/30 pt-5 sm:grid-cols-2 sm:gap-10">
+      <div className="grid gap-6 border-t border-mute/30 pt-5 sm:grid-cols-2 sm:gap-10">
         {(["a", "b"] as const).map((corner) => {
           const fav = (p.pA >= 0.5 ? "a" : "b") === corner;
           const list = fav ? p.reasons : p.chances;

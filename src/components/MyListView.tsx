@@ -35,6 +35,12 @@ export function MyListView({ fighters, fights, results, next }: { fighters: List
     return (
       <div className="space-y-4">
         <p className="text-zinc-300">{A.signedOut}</p>
+        {/* what an account gives, so the empty page is an invitation */}
+        <ul className="max-w-xl">
+          {[A.perkWatch, A.perkPicks, A.perkScore].map((x) => (
+            <li key={x} className="border-t border-line py-2.5 text-sm text-zinc-300">{x}</li>
+          ))}
+        </ul>
         <button type="button" onClick={acc.openSignIn} className="rounded-lg bg-canvas px-5 py-2.5 font-semibold text-ink hover:bg-white">{A.signIn}</button>
       </div>
     );

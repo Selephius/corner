@@ -1,3 +1,4 @@
+import { tvName } from "@/lib/notes";
 import { percent } from "@/components/Prediction";
 import Link from "@/components/Link";
 import { Belts, record } from "@/components/ui";
@@ -58,7 +59,7 @@ export function MainEvent({ e, locale, featured = false }: { e: UpcomingEvent; l
         <p className="font-display text-xl uppercase leading-none sm:text-2xl">{when}</p>
         <p className="text-sm text-mute">
           {place(e.place, locale)}
-          {e.tv && <> · {e.tv}</>}
+          {e.tv && <> · {tvName(e.tv, locale)}</>}
         </p>
         <p className="flex flex-wrap items-center justify-center gap-2 text-sm">
           {b.title && <Belts titles={b.belts} undisputed={t.common.undisputed} />}

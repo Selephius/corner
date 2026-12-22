@@ -72,9 +72,9 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
                 <LanguageSwitcher />
               </div>
             </div>
-            <nav aria-label="Main" className="no-scrollbar mx-auto flex max-w-7xl snap-x gap-1 overflow-x-auto pb-2 pl-2 pr-10 text-xs font-semibold text-mute [mask-image:linear-gradient(to_right,black_85%,transparent)] xl:hidden">
+            <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap gap-x-1 gap-y-0.5 px-2 pb-2 text-xs font-semibold text-mute xl:hidden">
               {NAV.map((n) => (
-                <NavLink key={n.href} href={href(n.href)} section={"/" + n.href.split("/")[1]} className="shrink-0 snap-start whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-panel hover:text-white" activeClassName="bg-panel text-white shadow-[inset_0_-2px_0_var(--color-blood)]">
+                <NavLink key={n.href} href={href(n.href)} section={"/" + n.href.split("/")[1]} className="whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-panel hover:text-white" activeClassName="bg-panel text-white shadow-[inset_0_-2px_0_var(--color-blood)]">
                   {n.label}
                 </NavLink>
               ))}
