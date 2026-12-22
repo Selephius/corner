@@ -78,6 +78,8 @@ const de: Messages = {
     champions: "Top-Weltmeister",
     mainEvent: "Hauptkampf",
     compareThem: "Boxer vergleichen",
+    featured: "Der große Kampf",
+    featuredCta: "Kampfanalyse",
     legends: "Legenden",
   },
   rankings: {

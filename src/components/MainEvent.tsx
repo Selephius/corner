@@ -6,6 +6,9 @@ import { stakes } from "@/components/FightCard";
 import type { UpcomingEvent, UpcomingSide } from "@/lib/upcoming";
 import { place } from "@/lib/places";
 import { i18n, type Locale } from "@/i18n";
+import { DaysUntil } from "@/components/DaysUntil";
+import { PickBar } from "@/components/Account";
+import { fightKey } from "@/lib/supabase";
 
 /**
  * The home page opens like a fight poster: both fighters face each other from their corners,
@@ -29,13 +32,20 @@ function Corner({ s, side, locale }: { s: UpcomingSide; side: "red" | "blue"; lo
   );
 }
 
-export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
+export function MainEvent({ e, locale, featured = false }: { e: UpcomingEvent; locale: Locale; featured?: boolean }) {
   const { t, href, date } = i18n(locale);
   const b = e.bouts[0];
   const pct = b.pA === null ? null : Math.round(b.pA * 100);
   const when = date(e.date, { weekday: "long", day: "numeric", month: "long" });
   return (
-    <section aria-label={t.home.mainEvent} className="overflow-hidden rounded-2xl bg-panel">
+    <section aria-label={featured ? t.home.featured : t.home.mainEvent} className="overflow-hidden rounded-2xl bg-panel">
+      {/* a fight pushed by the owner (FEATURED_FIGHT in site.ts): named and counted down above the poster */}
+      {featured && (
+        <div className="flex items-baseline justify-between gap-3 border-b border-gold/40 px-4 py-2 sm:px-8">
+          <span className="font-display text-lg uppercase text-gold sm:text-xl">{t.home.featured}</span>
+          <DaysUntil iso={e.date} className="text-sm text-gold" />
+        </div>
+      )}
       <div className="relative grid grid-cols-2">
         <Corner s={b.a} side="red" locale={locale} />
         <Corner s={b.b} side="blue" locale={locale} />
@@ -56,7 +66,7 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
         </p>
         {b.a.fighter && b.b.fighter && (
           <Link href={href(`/fight/${b.a.fighter.slug}-vs-${b.b.fighter.slug}/`)} className="text-sm font-semibold underline decoration-line underline-offset-4 hover:decoration-canvas">
-            {t.home.compareThem}
+            {featured ? t.home.featuredCta : t.home.compareThem}
           </Link>
         )}
       </div>
@@ -73,6 +83,12 @@ export function MainEvent({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
             <div className="bg-blood" style={{ width: `${pct}%` }} />
             <div className="flex-1 bg-corner-blue" />
           </div>
+        </div>
+      )}
+      {/* the fan vote right on the poster (signed-in visitors only) */}
+      {featured && (
+        <div className="px-4 pb-4 sm:px-8">
+          <PickBar fightKey={fightKey(e.date, b.a.name, b.b.name)} a={b.a.fighter?.name ?? b.a.name} b={b.b.fighter?.name ?? b.b.name} />
         </div>
       )}
     </section>

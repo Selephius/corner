@@ -78,6 +78,8 @@ const pl: Messages = {
     champions: "Najlepsi mistrzowie",
     mainEvent: "Walka wieczoru",
     compareThem: "Porównaj zawodników",
+    featured: "Wielka walka",
+    featuredCta: "Analiza walki",
     legends: "Legendy",
   },
   rankings: {

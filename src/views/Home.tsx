@@ -7,6 +7,7 @@ import { MainEvent } from "@/components/MainEvent";
 import { getUpcoming } from "@/lib/upcoming";
 import { place } from "@/lib/places";
 import { i18n, type Locale } from "@/i18n";
+import { FEATURED_FIGHT } from "@/lib/site";
 
 export default function Home({ locale }: { locale: Locale }) {
   const { t, href, div } = i18n(locale);
@@ -24,7 +25,12 @@ export default function Home({ locale }: { locale: Locale }) {
   // the poster: the next main event with both fighters rated, photos preferred; spares follow in case it passes before the next build
   const posterPool = upcoming.filter((e) => e.bouts[0].a.fighter && e.bouts[0].b.fighter);
   const withPhotos = posterPool.filter((e) => e.bouts[0].a.fighter?.image && e.bouts[0].b.fighter?.image);
-  const posters = (withPhotos.length ? withPhotos : posterPool).slice(0, 3);
+  const next = (withPhotos.length ? withPhotos : posterPool).slice(0, 3);
+  // a fight the owner wants to push goes on the poster first; once it is over (HidePast) the next main event shows
+  const pair = (e: (typeof upcoming)[number]) => [e.bouts[0].a.fighter?.slug, e.bouts[0].b.fighter?.slug].sort().join("|");
+  const ff = FEATURED_FIGHT;
+  const featured = ff ? getUpcoming().find((e) => e.date === ff.date && pair(e) === [ff.a, ff.b].sort().join("|")) : undefined;
+  const posters = featured ? [featured, ...next.filter((e) => e !== featured)] : next;
   // the fight on the poster is not repeated in the list below it
   const list = upcoming.filter((e) => e !== posters[0]);
 
@@ -42,7 +48,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <div data-fight-max={1} className="-mt-6">
           {posters.map((e, i) => (
             <div key={e.date + e.place} hidden={i > 0} data-fight-date={e.date}>
-              <MainEvent e={e} locale={locale} />
+              <MainEvent e={e} locale={locale} featured={e === featured} />
             </div>
           ))}
         </div>

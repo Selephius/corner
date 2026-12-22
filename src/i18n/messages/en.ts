@@ -78,6 +78,8 @@ const en = {
     champions: "Top champions",
     mainEvent: "Main event",
     compareThem: "Compare the fighters",
+    featured: "Big fight",
+    featuredCta: "Fight breakdown",
     legends: "Legends",
   },
   rankings: {

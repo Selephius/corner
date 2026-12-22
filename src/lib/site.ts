@@ -12,3 +12,9 @@ export const SUPABASE_KEY = "sb_publishable_QQfmfsW789-pfsZJdG9hqw_t0zHhkrv";
 /** Google sign-in: switch on once the owner has enabled the Google provider in Supabase (Auth → Providers).
  *  Until then the button shows only with ?google=1 in the address, for testing on a preview. */
 export const GOOGLE_SIGN_IN = false;
+
+/**
+ * The fight pushed to the top of the home page (poster with "Big fight", countdown and the fan vote) until it is over;
+ * null = the poster shows the next main event. Slugs of both fighters and the date from the schedule (upcoming.json).
+ */
+export const FEATURED_FIGHT: { date: string; a: string; b: string } | null = { date: "2027-02-06", a: "ryan-garcia", b: "teofimo-lopez" };

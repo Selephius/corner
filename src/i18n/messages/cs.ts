@@ -78,6 +78,8 @@ const cs: Messages = {
     champions: "Top šampioni",
     mainEvent: "Hlavní zápas",
     compareThem: "Porovnat boxery",
+    featured: "Velký zápas",
+    featuredCta: "Rozbor zápasu",
     legends: "Legendy",
   },
   rankings: {
