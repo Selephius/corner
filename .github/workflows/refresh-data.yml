@@ -39,21 +39,28 @@ jobs:
       - name: Import from Wikipedia
         timeout-minutes: 240
         env:
-          WIKI_MINUTES: "200" # stops in time when Wikipedia throttles: the rest keep last week's data
+          WIKI_MINUTES: "180" # stops in time when Wikipedia throttles: the rest keep last week's data
         run: npm run import:wiki
-      - name: Photos missing from English Wikipedia (Wikidata / Commons)
-        run: node scripts/fill-photos.mjs
-      - name: Larger versions of small photos
-        env:
-          UPGRADE_MINUTES: "70" # Wikimedia throttles hard; whatever is done gets committed, the next run continues
-          WIKI_GAP_MS: "3000"
-        run: node scripts/upgrade-photos.mjs
       - name: Upcoming fights schedule
         run: node scripts/import-upcoming.mjs
       - name: Approved fan corrections (Supabase)
         run: node scripts/import-corrections.mjs
       - name: Stories (English, Czech, Polish, German)
         run: node scripts/import-stories.mjs
+      # photo steps are capped and may not fail the run: the data above must always get built and committed
+      - name: Photos missing from English Wikipedia (Wikidata / Commons)
+        timeout-minutes: 50
+        continue-on-error: true
+        env:
+          FILL_MINUTES: "40"
+        run: node scripts/fill-photos.mjs
+      - name: Larger versions of small photos
+        timeout-minutes: 50
+        continue-on-error: true
+        env:
+          UPGRADE_MINUTES: "40" # Wikimedia throttles hard; whatever is done gets committed, the next run continues
+          WIKI_GAP_MS: "3000"
+        run: node scripts/upgrade-photos.mjs
       - uses: actions/cache/save@v4
         if: always()
         with:

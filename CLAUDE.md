@@ -61,8 +61,10 @@ and do not run commands themselves.
   scripts — edit the scripts, not the generated data (except one-off fixes).
 - **Weekly data refresh** (`.github/workflows/refresh-data.yml`, Mondays, or "Run workflow" by hand: takes hours)
   re-imports Wikipedia, missing photos, the ESPN fight schedule and stories, builds, and commits to `main`.
-  The Wikipedia step stops after `WIKI_MINUTES` (200): fighters on the schedule and with recent bouts go first, the rest keep
-  last week's data (Dec 2026 run timed out at 735/1639 when throttled).
+  The whole job may run 350 min. The Wikipedia step stops after `WIKI_MINUTES` (180): fighters on the schedule and with recent
+  bouts go first, the rest keep last week's data. Schedule, corrections and stories come next; the photo steps run last, capped
+  (`FILL_MINUTES` / `UPGRADE_MINUTES` 40) and `continue-on-error`, so slow photos can never stop the data being committed
+  (Dec 2026: one run timed out in the Wikipedia step, the next one in the photo steps).
   Do not add a daily or more frequent auto-pushing workflow (it was refused before).
 - Wikipedia/Commons rate-limit hard (429). Scripts cache in `.wiki-cache/`; don't run full imports locally
   for long — let the weekly workflow do it.
