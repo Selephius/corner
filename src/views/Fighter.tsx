@@ -1,3 +1,4 @@
+import { boutNote, titleName, tvName } from "@/lib/notes";
 import { surname } from "@/components/Prediction";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
@@ -115,7 +116,7 @@ const toRecordRows = (bouts: BoutView[], locale: Locale): RecordRow[] =>
     d: b.date,
     c: b.country,
     l: place(b.location, locale) || null,
-    x: b.notes,
+    x: boutNote(b.notes, locale) || null,
     t: b.titleFight,
     dl: Math.round((b.ratingAfter - b.ratingBefore) * 10) / 10,
   }));
@@ -389,7 +390,7 @@ export default function Fighter({
               <DateBadge iso={next.e.date} locale={locale} />
               <div className="min-w-0 text-sm">
                 <div className="truncate font-semibold">{place(next.e.place, locale)}</div>
-                {next.e.tv && <div className="text-xs text-mute">{next.e.tv}</div>}
+                {next.e.tv && <div className="text-xs text-mute">{tvName(next.e.tv, locale)}</div>}
               </div>
             </div>
             <FightLine b={next.b} locale={locale} big date={next.e.date} />
@@ -452,7 +453,7 @@ export default function Fighter({
                       <div className="truncate text-xs text-mute">
                         {methodLabel(b.method)}
                         {b.round ? ` R${b.round}` : ""} · {date(b.date)}
-                        {b.notes ? ` · ${b.notes}` : ""}
+                        {b.notes ? ` · ${boutNote(b.notes, locale)}` : ""}
                       </div>
                     </div>
                     <span className="shrink-0 text-right text-xs text-mute">
@@ -479,7 +480,7 @@ export default function Fighter({
                       {x.date.slice(0, 4)}
                     </span>
                     <div className="min-w-0">
-                      <div className="font-semibold">{x.title}</div>
+                      <div className="font-semibold">{titleName(x.title, locale)}</div>
                       <div className="text-xs text-mute">
                         {t.common.vs} {x.opponent}
                       </div>

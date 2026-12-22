@@ -117,6 +117,8 @@ and do not run commands themselves.
 - Images: `thumb(src, "s" | "p" | "belts")` and `asset()` in `src/components/ui.tsx` (base path aware).
 - Flags: `flag(code)` in `ui.tsx`; withdrawn codes (DD, CS, YU, SU, …) are mapped to today's countries.
 - Fight locations: `place(text, locale)` in `src/lib/places.ts` translates countries, US states and big cities.
+- Bout notes and title names (English from Wikipedia): `boutNote()` / `titleName()` in `src/lib/notes.ts` rebuild the usual
+  shapes ("Retained WBO cruiserweight title") in cs/pl/de (~70 %); anything else stays English. `tvName()` translates "and" in broadcasters.
 - Upcoming fights: `scripts/import-upcoming.mjs` (ESPN) → `src/lib/upcoming.ts`; `HidePast` hides past cards
   in the browser so the static page stays correct between rebuilds. The page is a date timeline (`views/Upcoming.tsx`,
   `DaysUntil` counts days in the browser) with an overview list on wide screens.

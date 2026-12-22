@@ -1,3 +1,4 @@
+import { tvName } from "@/lib/notes";
 import type { Metadata } from "next";
 import { Card } from "@/components/ui";
 import { FightLine } from "@/components/FightCard";
@@ -31,7 +32,7 @@ function Event({ e, locale }: { e: UpcomingEvent; locale: Locale }) {
       <div className="min-w-0 pb-4">
         <div className="flex flex-wrap items-baseline gap-x-3">
           <h3 className="font-semibold">{place(e.place, locale)}</h3>
-          {e.tv && <span className="text-sm text-mute">{e.tv}</span>}
+          {e.tv && <span className="text-sm text-mute">{tvName(e.tv, locale)}</span>}
         </div>
         <FightLine b={main} locale={locale} big={big} flush date={e.date} />
         {rest.length > 0 && (
