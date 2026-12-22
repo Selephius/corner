@@ -281,7 +281,7 @@ const pl: Messages = {
     fighterB: "Zawodnik B",
     try: "Spróbuj:",
     probNote: "Prawdopodobieństwo wygranej według modelu z ratingów Glicko-2 i ich odchyleń. To nie jest porada bukmacherska.",
-    rows: { rating: "Rating", record: "Rekord", ko: "KO %", age: "Wiek", height: "Wzrost", reach: "Zasięg", stance: "Pozycja", division: "Kategoria", last5: "Ostatnie 5" },
+    rows: { rating: "Rating", record: "Rekord", ko: "KO %", age: "Wiek", height: "Wzrost", reach: "Zasięg", stance: "Pozycja", division: "Kategoria", last5: "Ostatnie 5", rounds: "Stoczone rundy", debut: "Debiut" },
     trajectories: "Przebieg karier",
     h2h: "Bezpośrednie walki",
     never: "Nigdy się nie spotkali.",
