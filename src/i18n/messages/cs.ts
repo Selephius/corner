@@ -163,6 +163,7 @@ const cs: Messages = {
     noBouts: "Zatím žádné importované zápasy.",
     cols: { no: "Č.", result: "Výsledek", opponent: "Soupeř", method: "Způsob", date: "Datum", location: "Místo", notes: "Poznámky", delta: "Δ ratingu" },
     recordNote: "★ zápas o titul mistra světa (WBA/WBC/IBF/WBO). Bilance převzata z {wiki} (CC BY-SA 4.0).",
+    recordNoteManual: "Bilance zapsaná ručně podle zveřejněných výsledků (článek na Wikipedii zatím neexistuje).",
     compare: "⚔ Porovnat: {name}",
     checkpoint: "Kontrolní bod ratingu",
     titleNotesNote: "Poznámky k zápasům a názvy titulů jsou uvedeny tak, jak jsou v anglické Wikipedii.",

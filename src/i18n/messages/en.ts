@@ -163,6 +163,7 @@ const en = {
     noBouts: "No bouts imported yet.",
     cols: { no: "No.", result: "Result", opponent: "Opponent", method: "Method", date: "Date", location: "Location", notes: "Notes", delta: "Rating Δ" },
     recordNote: "★ world title fight (WBA/WBC/IBF/WBO). Record imported from {wiki} (CC BY-SA 4.0).",
+    recordNoteManual: "Record entered by hand from published results (no Wikipedia article yet).",
     compare: "⚔ Compare {name}",
     checkpoint: "Rating checkpoint",
     titleNotesNote: "Bout notes and titles are shown as written in the English Wikipedia.",

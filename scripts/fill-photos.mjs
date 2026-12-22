@@ -26,6 +26,11 @@ const missing = Object.values(data.fighters).filter(
 console.log(`${missing.length} fighters without a photo`);
 if (!missing.length) process.exit(0);
 
+// CI: stop after FILL_MINUTES so the weekly run can still build and commit; whatever is found is saved, the next run continues
+const deadline = process.env.FILL_MINUTES ? Date.now() + Number(process.env.FILL_MINUTES) * 60e3 : Infinity;
+let timeUp = false;
+const late = () => (Date.now() > deadline ? (timeUp || console.log("Time is up; saving what was found so far."), (timeUp = true)) : false);
+
 const chunks = (a, n = 50) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const api = (host, params) => `https://${host}/w/api.php?format=json&formatversion=2&${new URLSearchParams(params)}`;
 const strip = (h) => (h ? cheerio.load(h).text().replace(/\s+/g, " ").trim() : "");
@@ -34,6 +39,7 @@ const FREE = (lic) => /(CC|Public domain|PD|GFDL)/i.test(lic) && !/non-free|fair
 // 1. Wikidata item and the article's free page image, by English Wikipedia title
 const info = new Map(); // wiki title -> { qid, free }
 for (const batch of chunks(missing)) {
+  if (late()) break;
   const t = await wikiGet(
     api("en.wikipedia.org", { action: "query", prop: "pageprops", ppprop: "wikibase_item|page_image_free", redirects: "1", titles: batch.map((f) => f.wiki).join("|") }),
     { maxAgeH: MONTH },
@@ -54,6 +60,7 @@ const p373 = new Map(); // qid -> Commons category
 const sitelinks = new Map(); // qid -> { lang: title }
 const qids = [...new Set([...info.values()].map((v) => v.qid).filter(Boolean))];
 for (const batch of chunks(qids)) {
+  if (late()) break;
   const t = await wikiGet(api("www.wikidata.org", { action: "wbgetentities", props: "claims|sitelinks", ids: batch.join("|") }), { maxAgeH: MONTH });
   for (const [id, e] of Object.entries(t ? JSON.parse(t).entities ?? {} : {})) {
     const file = e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
@@ -73,8 +80,10 @@ for (const batch of chunks(qids)) {
 const LANGS = ["es", "de", "fr", "it", "pl", "pt", "ru", "uk", "ja", "ko", "th", "tl", "kk", "uz", "hu", "cs", "nl", "sv", "tr", "ro", "hy", "ka", "az"];
 const foreign = new Map(); // qid -> [files]
 for (const lang of LANGS) {
+  if (late()) break;
   const pairs = [...sitelinks].filter(([q, l]) => l[lang] && !p18.has(q)).map(([q, l]) => [q, l[lang]]);
   for (const batch of chunks(pairs)) {
+    if (late()) break;
     const t = await wikiGet(api(`${lang}.wikipedia.org`, { action: "query", prop: "pageprops", ppprop: "page_image_free", titles: batch.map(([, x]) => x).join("|") }), { maxAgeH: MONTH }).catch(() => null);
     const q = t ? JSON.parse(t).query ?? {} : {};
     const norm = new Map((q.normalized ?? []).map((r) => [r.to, r.from]));
@@ -90,6 +99,7 @@ for (const lang of LANGS) {
 // candidates: Wikidata image first (a chosen portrait), then the article's free image
 const want = new Map(); // slug -> [files]
 for (const f of missing) {
+  if (late()) break;
   const v = info.get(f.wiki);
   const files = [v?.qid && p18.get(v.qid), v?.free, ...((v?.qid && foreign.get(v.qid)) || [])].filter(Boolean).map((x) => x.replace(/_/g, " "));
   if (files.length) want.set(f.slug, [...new Set(files)]);
@@ -99,6 +109,7 @@ for (const f of missing) {
 const meta = new Map(); // "File:x" -> imageinfo
 const titles = [...new Set([...want.values()].flat().map((x) => `File:${x}`))];
 for (const batch of chunks(titles)) {
+  if (late()) break;
   const t = await wikiGet(
     api("commons.wikimedia.org", { action: "query", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "480", titles: batch.join("|") }),
     { maxAgeH: MONTH },
@@ -116,6 +127,7 @@ for (const batch of chunks(titles)) {
 // 4. Download the first free candidate per fighter
 let found = 0;
 for (const f of missing) {
+  if (late()) break;
   for (const file of want.get(f.slug) ?? []) {
     const ii = meta.get(`File:${file}`);
     const em = ii?.extmetadata ?? {};
@@ -142,6 +154,7 @@ for (const f of missing) {
 
 // 4b. Still nothing: the fighter's own category on Commons (Wikidata P373); take a photo whose name has the surname
 for (const f of missing) {
+  if (late()) break;
   if (data.fighters[f.slug].image) continue;
   const cat = p373.get(info.get(f.wiki)?.qid);
   if (!cat) continue;
@@ -171,6 +184,7 @@ for (const f of missing) {
 // 5. Still nothing: search Commons by name (strict: name in the file name, boxing context, free licence)
 let searched = 0;
 for (const f of missing) {
+  if (late()) break;
   if (data.fighters[f.slug].image) continue;
   const img = await commonsPhoto(f.name, f.slug).catch((e) => (console.log(`  (commons skipped for ${f.slug}: ${e.message.slice(0, 60)})`), null));
   if (img) {

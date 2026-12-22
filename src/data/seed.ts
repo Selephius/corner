@@ -174,7 +174,6 @@ export const FIGHTERS: SeedFighter[] = [
   { slug: "amanda-serrano", first: "Amanda", last: "Serrano", nick: "The Real Deal", country: "PR", sex: "F", dob: "1988-10-09", stance: "Southpaw", height: 165, reach: 168, division: "women", record: [47, 3, 1, 31], seed: 1760 },
   { slug: "chantelle-cameron", first: "Chantelle", last: "Cameron", country: "GB", sex: "F", dob: "1991-01-20", stance: "Orthodox", height: 170, reach: 170, division: "women", record: [20, 1, 0, 8], seed: 1720 },
   { slug: "claressa-shields", first: "Claressa", last: "Shields", nick: "GWOAT", country: "US", sex: "F", dob: "1995-03-17", stance: "Orthodox", height: 173, reach: 175, division: "women", record: [16, 0, 0, 3], seed: 1790, titles: ["WBC", "WBA", "IBF", "WBO"] },
-  // No Wikipedia article yet: profile from hand-kept facts (story in src/data/manualStories.ts), no bouts, so no ranking place.
-  // Seed = what stubRating() gives an untracked opponent with 14 bouts and a regional title.
+  // No Wikipedia article yet: bouts in src/data/manualFighters.ts, story in src/data/manualStories.ts.
   { slug: "skye-falzon", first: "Skye", last: "Falzon", country: "AU", sex: "F", stance: "Orthodox", division: "women-featherweight", record: [12, 2, 0, 7], seed: 1550 },
 ];

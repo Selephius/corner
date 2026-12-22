@@ -559,8 +559,14 @@ export default function Fighter({
           <RecordTable rows={toRecordRows(f.bouts, locale)} />
         )}
         <p className="border-t border-line px-5 py-2 text-[11px] text-mute">
-          {fmt(t.fighter.recordNote, { wiki: "Wikipedia" })}
-          {locale !== "en" ? ` ${t.fighter.titleNotesNote}` : ""}
+          {f.wikiUrl ? (
+            <>
+              {fmt(t.fighter.recordNote, { wiki: "Wikipedia" })}
+              {locale !== "en" ? ` ${t.fighter.titleNotesNote}` : ""}
+            </>
+          ) : (
+            t.fighter.recordNoteManual /* hand-kept record (src/data/manualFighters.ts) */
+          )}
         </p>
       </Card>
 
