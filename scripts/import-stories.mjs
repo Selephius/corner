@@ -119,13 +119,26 @@ const fighters = Object.values(db.fighters).filter((f) => !ONLY.length || ONLY.i
 const out = { source: "Wikipedia (CC BY-SA 4.0)", fetchedAt: new Date().toISOString().slice(0, 10) };
 for (const l of ALL) if (prev[l] && !LANGS.includes(l)) out[l] = prev[l]; // languages not refreshed this run
 
+// CI: stop fetching after STORIES_MINUTES; fighters not reached keep last week's story, and the file is still written
+const deadline = process.env.STORIES_MINUTES ? Date.now() + Number(process.env.STORIES_MINUTES) * 60e3 : Infinity;
+let timeUp = false;
+
 for (const lang of LANGS) {
+  if (Date.now() > deadline) {
+    if (prev[lang]) out[lang] = { ...prev[lang], ...(out[lang] || {}) };
+    continue;
+  }
   const links = lang === "en" ? Object.fromEntries(fighters.map((f) => [f.wiki, f.wiki])) : await langlinks(fighters.map((f) => f.wiki), lang);
   out[lang] = ONLY.length ? { ...(prev[lang] || {}) } : {};
   let ok = 0,
     short = 0,
     failed = 0;
   for (const f of fighters) {
+    if (!timeUp && Date.now() > deadline) (timeUp = true), console.log(`Time is up in ${lang}; the rest keep last week's stories.`);
+    if (timeUp) {
+      if (prev[lang]?.[f.slug] && !out[lang][f.slug]) out[lang][f.slug] = prev[lang][f.slug];
+      continue;
+    }
     const title = links[f.wiki];
     if (!title) continue;
     try {
