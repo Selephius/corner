@@ -61,6 +61,8 @@ and do not run commands themselves.
   scripts — edit the scripts, not the generated data (except one-off fixes).
 - **Weekly data refresh** (`.github/workflows/refresh-data.yml`, Mondays, or "Run workflow" by hand: takes hours)
   re-imports Wikipedia, missing photos, the ESPN fight schedule and stories, builds, and commits to `main`.
+  The Wikipedia step stops after `WIKI_MINUTES` (200): fighters on the schedule and with recent bouts go first, the rest keep
+  last week's data (Dec 2026 run timed out at 735/1639 when throttled).
   Do not add a daily or more frequent auto-pushing workflow (it was refused before).
 - Wikipedia/Commons rate-limit hard (429). Scripts cache in `.wiki-cache/`; don't run full imports locally
   for long — let the weekly workflow do it.
@@ -179,6 +181,8 @@ and do not run commands themselves.
 - **Photos from the owner or other sources**: never use a photo without a written licence from its author (Instagram,
   press and agency photos are not free; neither are "royalty-free" stock sites: Shutterstock, Getty, Dreamstime, Magnific).
   Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
+- Boxers with no Wikipedia article (e.g. Skye Falzon): a `seed.ts` entry (record, seed rating = stubRating level) + a hand-written
+  story in all 4 languages in `src/data/manualStories.ts`; no bouts, so no rankings place and no rating chart.
 - Google sign-in: button in the sign-in dialog, hidden until `GOOGLE_SIGN_IN` in `site.ts` is true (the owner must create a Google
   OAuth client and enable the provider in Supabase → Auth → Providers first); `?google=1` shows it on a preview for testing.
 - Not built yet: custom SMTP, picking the method (KO / points) as well as the winner, a rating decay for long layoffs (rankings hide comebacks

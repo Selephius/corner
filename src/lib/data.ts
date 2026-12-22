@@ -539,7 +539,8 @@ export interface RankingRow {
 }
 
 function pool(key: RankingKey) {
-  const active = DB.fighters.filter((f) => f.status === "Active");
+  // fighters kept by hand without any bouts (e.g. no Wikipedia article yet) have no measured rating to rank
+  const active = DB.fighters.filter((f) => f.status === "Active" && f.bouts.length > 0);
   if (key === "p4p") return active.filter((f) => f.sex === "M");
   if (key === "women") return active.filter((f) => f.sex === "F");
   return active.filter((f) => f.division === key);
