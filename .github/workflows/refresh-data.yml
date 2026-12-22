@@ -39,13 +39,17 @@ jobs:
       - name: Import from Wikipedia
         timeout-minutes: 240
         env:
-          WIKI_MINUTES: "180" # stops in time when Wikipedia throttles: the rest keep last week's data
+          WIKI_MINUTES: "160" # stops in time when Wikipedia throttles: the rest keep last week's data
         run: npm run import:wiki
       - name: Upcoming fights schedule
         run: node scripts/import-upcoming.mjs
       - name: Approved fan corrections (Supabase)
         run: node scripts/import-corrections.mjs
       - name: Stories (English, Czech, Polish, German)
+        timeout-minutes: 50
+        continue-on-error: true
+        env:
+          STORIES_MINUTES: "40" # throttled Wikipedia made this step run for hours (Dec 2026)
         run: node scripts/import-stories.mjs
       # photo steps are capped and may not fail the run: the data above must always get built and committed
       - name: Photos missing from English Wikipedia (Wikidata / Commons)
