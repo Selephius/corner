@@ -163,6 +163,7 @@ const pl: Messages = {
     noBouts: "Brak zaimportowanych walk.",
     cols: { no: "Nr", result: "Wynik", opponent: "Rywal", method: "Sposób", date: "Data", location: "Miejsce", notes: "Uwagi", delta: "Δ ratingu" },
     recordNote: "★ walka o mistrzostwo świata (WBA/WBC/IBF/WBO). Rekord zaimportowany z {wiki} (CC BY-SA 4.0).",
+    recordNoteManual: "Rekord wpisany ręcznie na podstawie opublikowanych wyników (brak jeszcze artykułu w Wikipedii).",
     compare: "⚔ Porównaj: {name}",
     checkpoint: "Punkt kontrolny ratingu",
     titleNotesNote: "Uwagi do walk i nazwy tytułów podano tak, jak w angielskiej Wikipedii.",

@@ -1,5 +1,6 @@
 /** Shape of src/data/wiki.json, produced by `npm run import:wiki`. */
 import raw from "./wiki.json";
+import { MANUAL_FIGHTERS } from "./manualFighters";
 
 export interface WikiBout {
   no: number | null;
@@ -52,4 +53,6 @@ export interface WikiFighter {
   bouts: WikiBout[];
 }
 
-export const WIKI = raw as unknown as { source: string; fetchedAt: string; fighters: Record<string, WikiFighter> };
+const imported = raw as unknown as { source: string; fetchedAt: string; fighters: Record<string, WikiFighter> };
+// hand-kept fighters without an article (src/data/manualFighters.ts); an imported article wins
+export const WIKI = { ...imported, fighters: { ...MANUAL_FIGHTERS, ...imported.fighters } };

@@ -163,6 +163,7 @@ const de: Messages = {
     noBouts: "Noch keine Kämpfe importiert.",
     cols: { no: "Nr.", result: "Ergebnis", opponent: "Gegner", method: "Art", date: "Datum", location: "Ort", notes: "Anmerkungen", delta: "Rating Δ" },
     recordNote: "★ WM-Kampf (WBA/WBC/IBF/WBO). Bilanz übernommen aus {wiki} (CC BY-SA 4.0).",
+    recordNoteManual: "Bilanz von Hand nach veröffentlichten Ergebnissen eingetragen (noch kein Wikipedia-Artikel).",
     compare: "⚔ {name} vergleichen",
     checkpoint: "Rating-Kontrollpunkt",
     titleNotesNote: "Kampfanmerkungen und Titel werden wie in der englischen Wikipedia angezeigt.",

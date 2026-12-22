@@ -181,8 +181,11 @@ and do not run commands themselves.
 - **Photos from the owner or other sources**: never use a photo without a written licence from its author (Instagram,
   press and agency photos are not free; neither are "royalty-free" stock sites: Shutterstock, Getty, Dreamstime, Magnific).
   Ask for CC BY and credit the author in the "Zdroj ⓘ" toggle.
-- Boxers with no Wikipedia article (e.g. Skye Falzon): a `seed.ts` entry (record, seed rating = stubRating level) + a hand-written
-  story in all 4 languages in `src/data/manualStories.ts`; no bouts, so no rankings place and no rating chart.
+- Boxers with no Wikipedia article (e.g. Skye Falzon): a `seed.ts` entry + bouts typed by hand in `src/data/manualFighters.ts`
+  (merged into `WIKI` in `data/wiki.ts`; an imported article wins) + a story in all 4 languages in `src/data/manualStories.ts`.
+  Only facts the owner sends (date, opponent, result, method, round, place) for single fighters; never scrape BoxRec
+  (login and bot protection, its terms forbid it, and copying its database wholesale is not allowed in the EU).
+  Fighters with no bouts at all are left out of rankings.
 - Google sign-in: button in the sign-in dialog, hidden until `GOOGLE_SIGN_IN` in `site.ts` is true (the owner must create a Google
   OAuth client and enable the provider in Supabase → Auth → Providers first); `?google=1` shows it on a preview for testing.
 - Not built yet: custom SMTP, picking the method (KO / points) as well as the winner, a rating decay for long layoffs (rankings hide comebacks
